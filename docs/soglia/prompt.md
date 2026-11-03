@@ -380,7 +380,7 @@ Stato al 3/11: Step 0 completato (commit 7cde125 sul branch soglia) e STOP 1 sup
 - **Etichette di fase.** Carry, Grasp, Intertrial, Orient, Orient2, Presentation, Reach, Release, Shape, SnapTo, più un bin con etichetta vuota. In 1a togli anche quel bin. Intertrial vale 53, 92 e 45 bin; Presentation 6672, 6358 e 6364, circa il 55% della sessione. Il documento parla di 8 fasi e caso al 12,5%, ma qui ci sono 9 etichette oltre a Intertrial: allo Step 3 usa le stesse classi della replica e controlla come sono trattate. Se non torna, fermati e chiedi.
 - **Durata dei trial.** Mediana 15,6, 15,0 e 15,7 s (da 13,2 a 19,3 s): per il nullo usa la mediana di ogni sessione.
 - **R1 senza Intertrial.** 51,4, 52,0 e 54,4%: cambia di 0,1 punti al massimo rispetto a tutti i bin.
-- **Tempi.** Una FA con 90 canali e K = 14 richiede 1,7 s, quindi le circa 3.140 FA di 1c e 1d stanno intorno ai 90 minuti (stima su dati smussati). I 2.400 surrogati dello Step 2 richiedono circa 1 minuto. Fai prima 1a, 1b, 1e e lo Step 2, poi 1c e 1d, infine 1f.
+- **Tempi.** Una FA con 90 canali e K = 14 richiede 1,7 s, quindi le circa 3.140 FA di 1c e 1d stanno intorno ai 90 minuti (stima su dati smussati). I 2.400 surrogati dello Step 2 richiedono circa 1 minuto. Fai prima 1a, 1b, 1e e lo Step 2, poi 1c e 1d, infine 1f e 1g.
 
 ### Step 1 · Confronti di dimensionalità alla pari (autonomo)
 
@@ -403,9 +403,28 @@ Tutto in `src/tesi_h1/soglia.py`, con funzioni piccole e testate. Per ogni sessi
 
 Anticipo del 3/11, non registrato e con le stesse limitazioni di sopra (dati / nullo, S1, S2, S5): pipeline di Gallego 16 / 18, 16 / 18, 15 / 18; pipeline di Silvernagel 20 / 22, 18 / 21, 18 / 22. Con tutti i canali, pipeline di Gallego: 33 / 41 su 160 canali, 33 / 42 su 166, 31 / 41 su 165.
 
-**1f · Due gruppi di canali (esplorativa, aggiunta il 3/11, dopo aver visto i risultati).** Falla per ultima, dopo 1d. Con il nullo, 1e e 1f lo Step 1 cresce di circa 30-60 minuti, per lo più per 1f (stima). Dividi i canali attivi in due gruppi: indice originale sotto 88 e da 88 in su. Per ciascun gruppo e per tutti i canali insieme, usa 66 canali, 20 estrazioni e la pipeline di 1a. Riporta la frequenza mediana, la quota di varianza dei 5 canali più variabili, e R1 su dati e nullo con la differenza dati − nullo per estrazione: senza z-score, con z-score e senza i 10 canali più variabili. Il verdetto R1 resta calcolato su tutti i canali attivi: non scegliere mai un gruppo per raggiungere la soglia. Non scrivere che i gruppi sono i due array: il taglio a 88 è un'ipotesi, e i file NWB non hanno una tabella degli elettrodi.
+**1f · Due gruppi di canali (esplorativa, aggiunta il 3/11, dopo aver visto i risultati).** Falla dopo 1d. Con il nullo, 1e e 1f lo Step 1 cresce di circa 30-60 minuti, per lo più per 1f (stima). Dividi i canali attivi in due gruppi: indice originale sotto 88 e da 88 in su. Per ciascun gruppo e per tutti i canali insieme, usa 66 canali, 20 estrazioni e la pipeline di 1a. Riporta la frequenza mediana, la quota di varianza dei 5 canali più variabili, e R1 su dati e nullo con la differenza dati − nullo per estrazione: senza z-score, con z-score e senza i 10 canali più variabili. Il verdetto R1 resta calcolato su tutti i canali attivi: non scegliere mai un gruppo per raggiungere la soglia. Non scrivere che i gruppi sono i due array: il taglio a 88 è un'ipotesi, e i file NWB non hanno una tabella degli elettrodi. Output: results/soglia/step1f.csv e .md.
 
 Anticipo del 3/11, non registrato e con le stesse limitazioni di sopra (S1, S2, S5). Sotto 88: frequenza mediana 3,9 / 4,0 / 4,1 Hz; dati 66,7 / 67,8 / 66,6%; nullo 58,7 / 62,2 / 58,6%; differenza senza i 10 canali 1,3 / 1,7 / 0,8. Da 88 in su: frequenza mediana 14,7 / 15,7 / 17,1 Hz; dati 44,2 / 44,3 / 50,3%; nullo 35,7 / 35,7 / 37,8%; differenza senza i 10 canali 6,8 / 7,7 / 8,5. Quindi il gruppo che supera il 60% ha il nullo quasi alla soglia e la sua struttura sta in pochi canali. Mescolare i due gruppi non spiega la distanza da Gallego: 33+33 sta tra i due valori.
+
+**1g · Truffatore e Frankenstein (esplorativa, aggiunta il 3/11, dopo aver visto i risultati).** Falla per ultima, dopo 1f. Non cambia nessun verdetto R1-R7 e non è nelle regole committate: dillo così nel riepilogo. Usa la pipeline di 1a, senza Intertrial e senza il bin con etichetta vuota, su S1, S2 e S5, con tutti i bin dei trial e nessun taglio a lunghezza fissa. Il nullo usa 20 surrogati per estrazione, con i criteri dello Step 2 e la durata mediana del trial di ogni sessione. Tempo stimato per tutta la 1g: pochi minuti. Se supera 30 minuti, riduci a 10 le estrazioni del Frankenstein e a 100 quelle del Truffatore (regola 8) e annotalo.
+
+**Truffatore.** Scegli i canali guardando solo la loro varianza, mai le correlazioni. Gruppo A: i 12 canali più variabili più i 54 meno variabili. Gruppo B: i 66 canali contigui, in ordine di varianza, con il rapporto tra massimo e minimo più piccolo. Per ciascuno riporta la quota di varianza dei 12 canali più variabili del gruppo, R1 sui dati e R1 sul nullo a circular shift di 1a. Poi, su 200 estrazioni casuali di 66 canali, riporta l'r² tra quella quota e R1. Non presentare mai il gruppo A o B come valore di H1: servono solo a mostrare quanto R1 dipende dalle differenze di varianza.
+
+**Frankenstein.** Dividi ogni trial in segmenti contigui della stessa fase e scarta il primo segmento se è Release. La chiave di un segmento è il nome della fase, più il numero di occorrenza nel trial. Per Presentation il nome è seguito dalla prima fase successiva diversa da Presentation, oppure da "fine". Con 66 canali e 20 estrazioni confronta:
+
+- **Dati veri:** i canali come sono stati registrati.
+- **Fasi da trial diversi:** per ogni canale e segmento, prendi il segmento con la stessa chiave da un altro trial estratto a caso, ricampionato alla stessa durata. Se la chiave manca in tutti gli altri trial, usa un segmento con lo stesso nome di fase; se manca anche quello, tieni il segmento del trial stesso. Riporta quante volte succede ciascun caso.
+- **Frankenstein:** 66 indici distinti estratti tra i canali attivi in tutte e tre le sessioni, 22 assegnati a caso a ciascuna sessione, così nessun elettrodo compare due volte. La struttura è quella dei trial di S1. Per ogni canale, compresi quelli assegnati a S1, e per ogni segmento di S1, prendi da un trial a caso della sessione assegnata il segmento con la stessa chiave e ricampionalo alla durata del segmento di S1. Se la chiave manca, usa un segmento con lo stesso nome di fase; se manca anche quello, riempi con la media del canale in quella sessione. Riporta quante volte succede ciascun caso. Alla fine sottrai la media di ogni canale.
+- **Nullo:** circular shift di 1a sui dati veri (per il Frankenstein, sulla matrice Frankenstein).
+
+Riporta R1 con e senza z-score: mediana, \[min, max\] e differenze per estrazione rispetto al nullo. Riporta anche (fasi da trial diversi − nullo) / (dati − nullo). Precisa che questa quota non è lineare: nel collaudo uno scenario a metà tra compito e struttura interna dà circa il 30%. Non contare le dimensioni sopra il nullo nelle versioni mescolate: canali che pescano lo stesso trial conservano una piccola correlazione, e nel collaudo il conteggio risulta gonfiato.
+
+**Controllo.** Per ogni canale, stima la covarianza tra la media dei trial pari e quella dei trial dispari, divisa per la varianza del singolo trial. Riporta la mediana tra canali, con l'allineamento fase per fase e con quello dal solo inizio del trial. L'allineamento dal solo inizio del trial non va usato per il Frankenstein: nel collaudo fa sparire il compito e produce un falso risultato.
+
+**Parole.** Scrivi "la parte che richiede la registrazione simultanea", non "attività interna" o "dinamica intrinseca". Mescolando i trial si perde anche il segnale specifico di ogni condizione, e la deriva lenta comune e il rumore comune tra canali restano possibili. Output: `results/soglia/step1g.csv` e `.md`.
+
+Anticipo del 3/11, non registrato: non va in tabelle né in slide (S1, S2, S5, un nullo da 20 surrogati). Truffatore, calcolato sui primi 662 bin di ogni trial (13,24 s, il trial più corto), per avere trial di uguale lunghezza. La specifica usa invece tutti i bin, quindi i numeri possono cambiare un po': vale il run registrato. Gruppo A: nullo 79,2 / 82,0 / 81,4%, dati 79,4 / 82,4 / 81,8%. Gruppo B: nullo 29,3 / 29,4 / 30,5%, dati 39,2 / 40,0 / 45,7%. r² 0,87 / 0,84 / 0,65. Frankenstein, R1 senza z-score: dati 51,4 / 52,0 / 54,4%; fasi da trial diversi 47,2 / 48,1 / 47,1%; nullo 45,2 / 45,9 / 45,1%; Frankenstein 46,6%, con il suo nullo a 44,6%. Con z-score: dati 31,2 / 31,9 / 33,3%; fasi da trial diversi 26,8 / 28,1 / 27,5%; nullo 24,5 / 24,5 / 24,9%; Frankenstein 27,6%, con il suo nullo a 24,4%. Quota: 33 / 37 / 22% senza z-score e 35 / 49 / 31% con z-score. Controllo: 2,4 / 4,0 / 2,5% fase per fase, 1,3 / 1,3 / 1,0% dal solo inizio del trial.
 
 **Test in `tests/test_soglia.py`, da far passare prima dei dati veri:**
 
@@ -416,8 +435,13 @@ Anticipo del 3/11, non registrato e con le stesse limitazioni di sopra (S1, S2, 
 | T3 | 10 latenti con la stessa varianza che spiegano il 90% + rumore, N = 96 | componenti per l'80% ≤ 10 |
 | T4 | spike casuali in 60 s | il ribinning a 45 ms conserva il numero totale di spike |
 | T9 | conteggi di Poisson indipendenti con frequenze diverse tra i canali, senza latenti, N = 160, T = 12.000 | pipeline 1a e 1b: la mediana delle differenze dati − nullo è circa 0 (entro 1 punto percentuale in 1a, entro 1 componente in 1b) |
+| T10 | 3 sessioni sintetiche da 15 trial ciascuna, con la stessa sequenza di fasi, gli stessi pesi dei canali e le stesse frequenze di base; cambiano solo durate e rumore (semi diversi). Conteggi di Poisson con 4 latenti che dipendono solo dalla fase e dal tempo dentro la fase; durate di fase variabili di ±40-50%, due varianti della sequenza | 1g: quota ≥ 90%; il controllo fase per fase è molto più alto di quello dal solo inizio del trial; Frankenstein entro 3 punti dai dati veri |
+| T11 | come T10 (3 sessioni), ma con 4 latenti lisci indipendenti dal compito e diversi in ogni sessione | 1g: quota ≤ 10%; Frankenstein entro 1 punto dal suo nullo (senza z-score) |
+| T12 | conteggi di Poisson indipendenti con frequenze diverse tra i canali, senza latenti | 1g, gruppo A: R1 sui dati entro 1 punto dal nullo e molto sopra la mediana delle estrazioni casuali |
 
 Output: `results/soglia/step1_confronti.csv` e `.md`, con una tabella fonte · valore della fonte · H1 S1/S2/S5 mediana \[min-max\] · nullo e differenza dati − nullo (solo 1a e 1b) · verdetto R1-R4. Più la figura `results/soglia/step1_saturazione.png`.
+
+Le analisi esplorative hanno file propri: `results/soglia/step1f.csv` e `.md`, `results/soglia/step1g.csv` e `.md`.
 
 ### Step 2 · Parallel Analysis (autonomo)
 
@@ -433,11 +457,11 @@ Output: `results/soglia/step1_confronti.csv` e `.md`, con una tabella fonte · v
 
 Output: `results/soglia/step2_pa.csv` e `.md`: k\_PA e k\_PA/N per sessione, pipeline e nullo; verdetto R5.
 
-**STOP 2: riepiloga gli Step 1 e 2 (tabelle, verdetti R1-R6, figura) e attendi OK.** Il verdetto decide il messaggio delle slide 6 e 7.
+**STOP 2: riepiloga gli Step 1 e 2 (tabelle, verdetti R1-R6, figura) e attendi OK.** Il verdetto decide il messaggio delle slide 6 e 7. Elenca 1e, 1f e 1g come analisi a posteriori, separate dai verdetti.
 
 ### Step 3 · Orologio + neuroni (autonomo)
 
-- Usa gli stessi trial, gli stessi fold e lo stesso classificatore del riconoscimento delle fasi nella replica con i bin di FALCON (`rep/19250108T110520`). Ingressi: (a) solo l'orologio; (b) 25 latenti GPFA; (c) orologio + 25 latenti GPFA. Metrica: accuratezza bilanciata, caso 12,5%.
+- Usa gli stessi trial, gli stessi fold e lo stesso classificatore del riconoscimento delle fasi nella replica con i bin di FALCON (`rep/19250108T110520`). Ingressi: (a) solo l'orologio; (b) 25 latenti GPFA; (c) orologio + 25 latenti GPFA. Metrica: accuratezza bilanciata; il caso è 1 / numero di classi usate dalla replica (12,5% solo se sono 8).
 - Nullo per (c) − (a): nei trial di test permuta i latenti GPFA tra trial interi, tenendo l'orologio, 200 volte.
 - Facoltativo: accuratezza di (b) dentro i decili del tempo dall'inizio del trial.
 
@@ -499,7 +523,7 @@ La presentazione copre tutto il lavoro in 15 slide, per un totale di 15 minuti. 
 
 1. **Titolo** (0:15). "Neural manifolds for brain computer interface applications", Valerio Berardocco, Roma Tre, relatore, 10/11/2026.
 2. **Le domande** (0:45). Messaggio: "Tre domande: il manifold c'è? Come si confronta con la letteratura? Quale metodo descrive meglio i dati e regge tra i giorni?" Uno schema con le tre domande e dove si trova la risposta nella presentazione.
-3. **Il dataset FALCON H1** (1:00). Messaggio: "Un partecipante umano, un compito a 7 gradi di libertà fatto di 8 fasi". Contenuto: 2 Utah array nell'area della mano, 176 multi-unit (il paper FALCON dice 172: nota a piè di pagina), movimento tentato open-loop, 16 condizioni, 13 sessioni held-in e 14 held-out a 6-20 giorni. Figure: `figures/01_task_phases.png` e `figures/01_neural_vs_kinematics.png`.
+3. **Il dataset FALCON H1** (1:00). Messaggio: "Un partecipante umano, un compito a 7 gradi di libertà fatto di 8 fasi". Da correggere dopo lo Step 3: il numero di fasi deve essere quello delle classi della replica (le etichette sono 8 senza Presentation, 9 con Presentation). Contenuto: 2 Utah array nell'area della mano, 176 multi-unit (il paper FALCON dice 172: nota a piè di pagina), movimento tentato open-loop, 16 condizioni, 13 sessioni held-in e 14 held-out a 6-20 giorni. Figure: `figures/01_task_phases.png` e `figures/01_neural_vs_kinematics.png`.
 4. **Metodi e metriche** (1:00). Messaggio: "Sette metodi, confrontati con le stesse metriche". Uno schema a tre colonne: lineari (PCA, FA, GPFA), geometrici (Isomap, UMAP), deep (CEBRA, LFADS). Sotto, le metriche: dimensionalità, riconoscimento delle fasi, co-smoothing, R² del decoder, angoli principali.
 5. **Il segnale c'è ma è distribuito** (1:00). Messaggio: "Nel singolo trial domina il rumore privato: la struttura condivisa è a bassa dimensionalità". Numeri: PR 106 single-trial; \~21 mediando 7 ripetizioni allineate, \~50 con finestre casuali; FA: 14 dimensioni per il 95% della varianza condivisa in S1, S2 e S5; quota condivisa da 3,8% a 16,7% con lo smoothing. Figure dal notebook 02 (§6.1 e §8). Fonte: Yu 2009, "PCA has the worst performance because it has no explicit noise model".
 6. **Esiste un manifold? Test contro il caso** (1:30). Messaggio: "La struttura condivisa supera tutti i nulli: nel senso debole il manifold c'è". Numeri: k\_PA e k\_PA/N per sessione e pipeline (Step 2), non un sì/no; 42 angoli principali su 42 sotto il 5° percentile di tre nulli; indice di allineamento 0,50 contro 0,10-0,18; CEBRA e LFADS al caso sui gemelli senza struttura. Fonti: Cunningham & Yu 2014 sul nullo degli angoli; Perich 2025, "merely applying these methods does not necessarily imply the existence of a neural manifold".
@@ -513,7 +537,7 @@ La presentazione copre tutto il lavoro in 15 slide, per un totale di 15 minuti. 
 14. **Conclusioni** (1:00). Tre risposte, una per domanda della slide 2, con la frase di Cunningham & Yu 2014 sulle affermazioni relative.
 15. **Limiti e lavoro futuro** (0:45). Un solo partecipante, open-loop; 2 trial di adattamento; non è la valutazione nascosta di FALCON; iperparametri di LFADS fissi; CEBRA multi-sessione non provato; jPCA e tangling rimandati.
 
-**Slide di riserva**, da tenere dopo la 15 per le domande: regole di decisione (Step 0); dettagli della Parallel Analysis (Step 2); tabella completa del cross-sessione; citazioni testuali principali con pagina.&#32;
+**Slide di riserva**, da tenere dopo la 15 per le domande: regole di decisione (Step 0); dettagli della Parallel Analysis (Step 2); tabella completa del cross-sessione; citazioni testuali principali con pagina; Truffatore e Frankenstein (Step 1g), solo dopo OK allo STOP 2, contro l'obiezione "è solo il compito".&#32;
 
 ## Dati che mancano
 
