@@ -222,6 +222,31 @@ def test_extra_punti_e_combina():
 
 
 # --------------------------------------------------------------------------------------------
+# Step 5a
+# --------------------------------------------------------------------------------------------
+def test_5a_cca():
+    rng = np.random.default_rng(0)
+    A = gaussian_filter1d(rng.normal(size=(2000, 10)), 3, axis=0)
+    R = np.linalg.qr(rng.normal(size=(10, 10)))[0]
+    B = A @ R + 0.05 * rng.normal(size=A.shape)                        # stessa dinamica ruotata: allineata ≈ 1
+    cc = soglia.correlazioni_canoniche(A, B)
+    assert cc.min() > 0.95 and soglia.correlazioni_non_allineate(A, B).mean() < 0.7
+    C = gaussian_filter1d(rng.normal(size=(2000, 10)), 3, axis=0)     # dinamiche indipendenti
+    assert soglia.correlazioni_canoniche(A, C).mean() < 0.3
+    assert np.allclose(soglia.correlazioni_canoniche(A, -A), 1) and np.allclose(soglia.correlazioni_non_allineate(A, -A), 1)
+
+
+def test_5a_finestre_e_blocchi():
+    import pandas as pd
+    ep = pd.DataFrame({"start_time": [0.1, 0.5, 1.0, 1.3], "tag": ["Presentation3", "Reach", "Grasp", "Reach"]})
+    w = soglia.finestre_fase(ep, lambda t: 1 if t < 1 else 2, 0.0, 0.03, 10, 50)
+    assert [(x["cond"], x["start"]) for x in w] == [(("Reach", "dispari"), 16), (("Grasp", "pari"), 33)]
+    L = np.arange(50.0)[:, None]                                       # la finestra Reach di 1,3 s esce: scartata
+    out = soglia.blocco_condizioni(L, w, {("Grasp", "pari"): [0], ("Reach", "dispari"): [0]})
+    assert out[:, 0].tolist() == list(range(33, 43)) + list(range(16, 26))
+
+
+# --------------------------------------------------------------------------------------------
 # Extra: pezzi su esempi fatti a mano
 # --------------------------------------------------------------------------------------------
 def test_extra_spostamenti_ammessi():

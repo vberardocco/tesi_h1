@@ -824,3 +824,48 @@ def orologio_neuroni(clock, lat_blocco: dict, phase, trial, n_perm: int = 200, s
         m = q == i
         out.update({f"decile{i + 1}_{k}": _bacc(y[m], pred[k][m]) for k in ("a", "b", "c")})
     return out
+
+
+# --------------------------------------------------------------------------------------------
+# Step 5a: CCA alla Gallego 2020
+# --------------------------------------------------------------------------------------------
+def correlazioni_canoniche(A, B) -> np.ndarray:
+    """Correlazioni canoniche tra le colonne di A e di B (stesse righe), in ordine decrescente."""
+    A = np.asarray(A, float) - np.mean(A, 0)
+    B = np.asarray(B, float) - np.mean(B, 0)
+    qa, qb = np.linalg.qr(A)[0], np.linalg.qr(B)[0]
+    return np.clip(np.linalg.svd(qa.T @ qb, compute_uv=False), 0, 1)
+
+
+def correlazioni_non_allineate(A, B) -> np.ndarray:
+    """|correlazione| tra la colonna i di A e la colonna i di B (il segno delle PC è arbitrario)."""
+    A = np.asarray(A, float)
+    B = np.asarray(B, float)
+    return np.array([abs(np.corrcoef(A[:, i], B[:, i])[0, 1]) for i in range(A.shape[1])])
+
+
+def finestre_fase(epochs, trial_di, t0: float, bin_s: float, n_bin: int, n_tot: int, fasi=FASI_MOVIMENTO) -> list:
+    """Finestre di n_bin bin (da bin_s secondi, a partire da t0) dall'inizio di ogni fase di movimento.
+
+    epochs: DataFrame con start_time e tag; trial_di(t): trial dell'istante t. Condizione = (fase, dispari/pari)
+    come nel par. 8 del notebook 02. Si scartano le finestre che escono dalla sessione."""
+    out = []
+    for _, e in epochs.iterrows():
+        tag = nome_base(e.tag)
+        if tag not in fasi:
+            continue
+        a = int(np.floor((e.start_time - t0) / bin_s + 1e-9))
+        if a < 0 or a + n_bin > n_tot:
+            continue
+        tr = int(trial_di(e.start_time))
+        out.append(dict(cond=(tag, "dispari" if tr % 2 == 1 else "pari"), trial=tr, start=a, stop=a + n_bin))
+    return out
+
+
+def blocco_condizioni(L, finestre, scelta: dict) -> np.ndarray:
+    """Concatena le finestre scelte: scelta[cond] = lista di indici di ripetizione della condizione; condizioni
+    nell'ordine delle chiavi di `scelta`. L: latenti di tutta la sessione (bin × d)."""
+    per = defaultdict(list)
+    for w in finestre:
+        per[w["cond"]].append(w)
+    return np.concatenate([L[per[c][i]["start"]:per[c][i]["stop"]] for c in scelta for i in scelta[c]])
