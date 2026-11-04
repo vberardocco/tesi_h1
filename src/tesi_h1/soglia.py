@@ -683,3 +683,144 @@ def truffatore(Y, maschera, durata_trial, n_surr: int = 20, n_casuali: int = 200
     out["casuali_quota12_mediana"], out["casuali_dati_mediana"] = float(np.median(q)), float(np.median(r))
     out["r2"] = float(np.corrcoef(q, r)[0, 1] ** 2)
     return out
+
+
+# --------------------------------------------------------------------------------------------
+# Step 3: orologio + neuroni (regola R7)
+# --------------------------------------------------------------------------------------------
+FASI_MOVIMENTO = ("Reach", "Orient", "SnapTo", "Shape", "Grasp", "Carry", "Orient2", "Release")   # io.MOVEMENT_PHASES
+PESI = (0.0, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0, np.inf)   # peso dell'orologio rispetto al blocco dei latenti in (c)
+
+
+def punti_fase(phase, step: int = 5) -> np.ndarray:
+    """Punti di valutazione della replica (notebook 04, par. 1.2): bin delle 8 fasi di movimento con indice multiplo di 5."""
+    b = np.flatnonzero(np.isin(np.asarray(phase).astype(str), FASI_MOVIMENTO))
+    return b[b % step == 0]
+
+
+def blocchi_trial(b, trial, n: int = 5) -> list:
+    """I 5 blocchi della replica: GroupKFold sui trial dei punti (3 trial di test per blocco)."""
+    from sklearn.model_selection import GroupKFold
+    return list(GroupKFold(n_splits=n).split(b, groups=np.asarray(trial)[b]))
+
+
+def _knn():
+    from sklearn.neighbors import KNeighborsClassifier
+    return KNeighborsClassifier(n_neighbors=10)
+
+
+def _bacc(y, p) -> float:
+    import warnings
+    from sklearn.metrics import balanced_accuracy_score
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        return float(balanced_accuracy_score(y, p) * 100)
+
+
+def combina(clock, lat, rif, w: float) -> np.ndarray:
+    """Ingresso (c): orologio standardizzato × w, latenti standardizzati / √d; medie e deviazioni dai bin `rif`.
+
+    w = inf: solo l'orologio; w = 0: solo i latenti (standardizzati)."""
+    clock = np.asarray(clock, float).reshape(-1, 1)
+    lat = np.asarray(lat, float)
+    c = (clock - clock[rif].mean()) / clock[rif].std()
+    L = (lat - lat[rif].mean(0)) / lat[rif].std(0) / np.sqrt(lat.shape[1])
+    if np.isinf(w):
+        return c
+    if w == 0:
+        return L
+    return np.hstack([w * c, L])
+
+
+def scegli_peso(clock, lat, phase, trial, b_tr, pesi=PESI, n_interni: int = 4) -> float:
+    """Peso dell'orologio per cross-validation interna sui soli punti di training (blocchi di trial).
+    A parità di accuratezza vince il peso più alto (più vicino all'orologio da solo)."""
+    from sklearn.model_selection import GroupKFold
+    phase = np.asarray(phase)
+    folds = list(GroupKFold(n_splits=n_interni).split(b_tr, groups=np.asarray(trial)[b_tr]))
+    acc = {}
+    for w in pesi:
+        X = combina(clock, lat, b_tr, w)
+        pred = np.empty(len(b_tr), dtype=object)
+        for trn, tst in folds:
+            pred[tst] = _knn().fit(X[b_tr[trn]], phase[b_tr[trn]]).predict(X[b_tr[tst]])
+        acc[w] = _bacc(phase[b_tr], pred)
+    best = max(acc.values())
+    return max(w for w, a in acc.items() if a >= best - 1e-9)
+
+
+def latenti_permutati(lat, trial, clock, perm: dict, bin_s: float = BIN_S) -> np.ndarray:
+    """Latenti con i trial scambiati: ogni bin del trial i prende il latente del trial perm[i] allo stesso istante
+    dall'inizio del trial (l'orologio resta); se quel trial è più corto, il suo ultimo bin."""
+    lat = np.asarray(lat)
+    trial = np.asarray(trial)
+    out = lat.copy()
+    inizio = {t: int(np.flatnonzero(trial == t)[0]) for t in np.unique(trial)}
+    lung = {t: int((trial == t).sum()) for t in np.unique(trial)}
+    for i, j in perm.items():
+        idx = np.flatnonzero(trial == i)
+        u = np.rint(np.asarray(clock)[idx] / bin_s).astype(int)
+        out[idx] = lat[inizio[j] + np.minimum(u, lung[j] - 1)]
+    return out
+
+
+def orologio_neuroni(clock, lat_blocco: dict, phase, trial, n_perm: int = 200, seme: int = 0,
+                     pesi_fissi=(1.0, 0.2)) -> dict:
+    """Step 3: accuratezza bilanciata (%) con (a) solo l'orologio, (b) i latenti come nella replica, (c) orologio +
+    latenti con il peso scelto sui trial di training; nullo di (c) − (a): latenti permutati tra trial interi di
+    test (dentro ogni blocco), orologio fermo, n_perm volte; p = (1 + #{nullo ≥ osservato}) / (1 + n_perm).
+
+    lat_blocco[k]: latenti di tutta la sessione dal modello del blocco k (T × d). pesi_fissi: varianti di (c) con
+    peso fisso (1 = orologio e blocco dei latenti con la stessa varianza; 0.2 = z-score di tutte le colonne)."""
+    phase = np.asarray(phase).astype(str)
+    trial = np.asarray(trial)
+    b = punti_fase(phase)
+    folds = blocchi_trial(b, trial)
+    y = phase[b]
+    pred = {k: np.empty(len(b), dtype=object) for k in ("a", "b", "c", *[f"c_w{w:g}" for w in pesi_fissi])}
+    modelli, scelti = [], []
+    for k, (trn, tst) in enumerate(folds):
+        lat = lat_blocco[k]
+        btr, bte = b[trn], b[tst]
+        Xa = np.asarray(clock, float)[:, None]
+        pred["a"][tst] = _knn().fit(Xa[btr], phase[btr]).predict(Xa[bte])
+        pred["b"][tst] = _knn().fit(lat[btr], phase[btr]).predict(lat[bte])
+        w = scegli_peso(clock, lat, phase, trial, btr)
+        scelti.append(w)
+        fit = {}
+        for nome, ww in (("c", w), *[(f"c_w{x:g}", x) for x in pesi_fissi]):
+            X = combina(clock, lat, btr, ww)
+            fit[nome] = (ww, _knn().fit(X[btr], phase[btr]))
+            pred[nome][tst] = fit[nome][1].predict(X[bte])
+        modelli.append((btr, bte, fit))
+    acc = {k: _bacc(y, p) for k, p in pred.items()}
+    rng = np.random.default_rng(seme)
+    nulli = {k: [] for k in acc if k.startswith("c")}
+    test_trials = [np.unique(trial[b[tst]]) for _, tst in folds]
+    for _ in range(n_perm):
+        pp = {k: np.empty(len(b), dtype=object) for k in nulli}
+        for k, ((trn, tst), (btr, bte, fit)) in enumerate(zip(folds, modelli)):
+            tt = test_trials[k]
+            latp = latenti_permutati(lat_blocco[k], trial, clock, dict(zip(tt, rng.permutation(tt))))
+            for nome, (ww, clf) in fit.items():
+                X = combina(clock, latp, btr, ww)            # latp cambia solo i bin dei trial di test
+                pp[nome][tst] = clf.predict(X[bte])
+        for nome in nulli:
+            nulli[nome].append(_bacc(y, pp[nome]))
+    out = {"acc_a": acc["a"], "acc_b": acc["b"], "n_punti": len(b), "n_classi": len(np.unique(y)),
+           "caso": 100 / len(np.unique(y)), "n_perm": n_perm}
+    for nome, v in nulli.items():
+        v = np.array(v)
+        suff = "" if nome == "c" else nome[1:]
+        out.update({f"acc_c{suff}": acc[nome], f"diff_c_a{suff}": acc[nome] - acc["a"],
+                    f"nullo_c_mediana{suff}": float(np.median(v)), f"nullo_c_p95{suff}": float(np.percentile(v, 95)),
+                    f"nullo_c_max{suff}": float(v.max()),
+                    f"p{suff}": float((1 + (v >= acc[nome] - 1e-9).sum()) / (1 + n_perm))})
+    out.update({f"peso_blocco{k}": float(w) for k, w in enumerate(scelti)})
+    # facoltativo: accuratezza dentro i decili dell'orologio
+    dec = np.quantile(np.asarray(clock)[b], np.linspace(0, 1, 11))
+    q = np.clip(np.searchsorted(dec, np.asarray(clock)[b], side="right") - 1, 0, 9)
+    for i in range(10):
+        m = q == i
+        out.update({f"decile{i + 1}_{k}": _bacc(y[m], pred[k][m]) for k in ("a", "b", "c")})
+    return out

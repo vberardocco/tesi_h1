@@ -76,3 +76,37 @@ def sessioni_1g(compito=True, semi=(1, 2, 3), **kw):
         out[nome] = soglia.Dati1g(Y=soglia.pipeline_gallego(counts), fase=fase, trial=trial,
                                   attivi=np.arange(counts.shape[1]))
     return out
+
+
+SEQ_OROLOGIO = ["Presentation", "Reach", "Presentation", "Orient", "SnapTo", "Presentation", "Shape", "Presentation",
+                "Grasp", "Presentation", "Carry", "Presentation", "Orient2", "Presentation", "Release"]
+
+
+def sessione_orologio(seme, informativi, n_trial=15, d=25, variazione=0.4):
+    """Step 3: 15 trial con la sequenza di fasi di H1; restituisce (clock, latenti T × d, fase, trial).
+
+    informativi=False (T7): durate di fase uguali in tutti i trial, quindi la fase è una funzione del solo
+    tempo dall'inizio del trial; i latenti sono funzioni lisce dell'orologio (uguali in ogni trial) più rumore.
+    informativi=True (T8): durate variabili di ±variazione, quindi l'orologio non basta; ogni fase ha un suo
+    vettore medio nei latenti (più rumore liscio), quindi i latenti portano la fase."""
+    rng = np.random.default_rng(seme)
+    rf = np.random.default_rng(1000)                           # struttura fissa: forme e medie per fase
+    freq, fase0 = rf.uniform(0.05, 0.6, d), rf.uniform(0, 2 * np.pi, d)
+    medie = {f: rf.normal(size=d) for f in sorted(set(SEQ_OROLOGIO))}   # sorted: l'ordine di un set di stringhe cambia tra processi
+    clock, fase, trial = [], [], []
+    for t in range(1, n_trial + 1):
+        n = 0
+        for f in SEQ_OROLOGIO:
+            L = DURATA[f] if not informativi else max(3, int(round(DURATA[f] * (1 + rng.uniform(-variazione, variazione)))))
+            fase += [f] * L
+            trial += [t] * L
+            clock += list((n + np.arange(L)) * soglia.BIN_S)
+            n += L
+    clock, fase, trial = np.array(clock), np.array(fase, dtype=object), np.array(trial)
+    rumore = gaussian_filter1d(rng.normal(size=(len(clock), d)), 5, axis=0)
+    rumore /= rumore.std(0)
+    if informativi:
+        lat = np.stack([medie[f] for f in fase]) + 1.5 * rumore
+    else:
+        lat = np.sin(2 * np.pi * freq[None, :] * clock[:, None] + fase0[None, :]) + 1.0 * rumore
+    return clock, lat, fase, trial

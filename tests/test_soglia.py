@@ -172,6 +172,56 @@ def test_T6_parallel_analysis_cinque_latenti(t2):
 
 
 # --------------------------------------------------------------------------------------------
+# Step 3
+# --------------------------------------------------------------------------------------------
+def test_T7_etichette_solo_dal_tempo():
+    clock, lat, fase, trial = ss.sessione_orologio(0, informativi=False)
+    out = soglia.orologio_neuroni(clock, {k: lat for k in range(5)}, fase, trial, n_perm=200)
+    print(f"T7: (a) {out['acc_a']:.1f}, (b) {out['acc_b']:.1f}, (c) {out['acc_c']:.1f}, (c) - (a) {out['diff_c_a']:+.2f}, "
+          f"p {out['p']:.3f}; pesi {[out[f'peso_blocco{k}'] for k in range(5)]}")
+    assert abs(out["diff_c_a"]) <= 2, out["diff_c_a"]
+    assert out["p"] > 0.05, out["p"]
+
+
+def test_extra_T7_con_etichette_rumorose():
+    """Come T7, ma con il 30% delle etichette estratte a caso: l'orologio non arriva al 100% e i latenti, che
+    portano solo il tempo, non devono aggiungere niente."""
+    clock, lat, fase, trial = ss.sessione_orologio(0, informativi=False)
+    rng = np.random.default_rng(10)
+    fase = fase.copy()
+    via = rng.random(len(fase)) < 0.3
+    fase[via] = rng.choice(soglia.FASI_MOVIMENTO, via.sum())
+    out = soglia.orologio_neuroni(clock, {k: lat for k in range(5)}, fase, trial, n_perm=200)
+    print(f"T7 con etichette rumorose: (a) {out['acc_a']:.1f}, (c) {out['acc_c']:.1f}, p {out['p']:.3f}")
+    assert abs(out["diff_c_a"]) <= 2 and out["p"] > 0.05, (out["diff_c_a"], out["p"])
+
+
+def test_T8_informazione_in_piu_nei_latenti():
+    clock, lat, fase, trial = ss.sessione_orologio(0, informativi=True)
+    out = soglia.orologio_neuroni(clock, {k: lat for k in range(5)}, fase, trial, n_perm=200)
+    print(f"T8: (a) {out['acc_a']:.1f}, (b) {out['acc_b']:.1f}, (c) {out['acc_c']:.1f}, (c) - (a) {out['diff_c_a']:+.2f}, "
+          f"p {out['p']:.3f}; pesi {[out[f'peso_blocco{k}'] for k in range(5)]}")
+    assert out["diff_c_a"] > 0 and out["p"] < 0.05, (out["diff_c_a"], out["p"])
+
+
+def test_extra_latenti_permutati():
+    trial = np.array([1] * 4 + [2] * 3 + [3] * 5)
+    clock = np.concatenate([np.arange(4), np.arange(3), np.arange(5)]) * soglia.BIN_S
+    lat = np.arange(12, dtype=float)[:, None]
+    out = soglia.latenti_permutati(lat, trial, clock, {1: 2, 2: 3, 3: 1})
+    assert out[:, 0].tolist() == [4, 5, 6, 6, 7, 8, 9, 0, 1, 2, 3, 3]    # stesso istante; il trial corto ripete l'ultimo bin
+
+
+def test_extra_punti_e_combina():
+    fase = np.array(["Presentation"] * 7 + ["Reach"] * 13, object)
+    assert soglia.punti_fase(fase).tolist() == [10, 15]
+    clock, lat = np.arange(20.0), np.random.default_rng(0).normal(size=(20, 25))
+    X = soglia.combina(clock, lat, np.arange(20), 2.0)
+    assert X.shape == (20, 26) and np.isclose(X[:, 0].std(), 2) and np.isclose((X[:, 1:] ** 2).sum(1).mean(), 1, atol=0.05)
+    assert soglia.combina(clock, lat, np.arange(20), np.inf).shape == (20, 1)
+
+
+# --------------------------------------------------------------------------------------------
 # Extra: pezzi su esempi fatti a mano
 # --------------------------------------------------------------------------------------------
 def test_extra_spostamenti_ammessi():
