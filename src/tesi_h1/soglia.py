@@ -877,3 +877,50 @@ def medie_condizioni(L, finestre, scelta: dict) -> np.ndarray:
     for w in finestre:
         per[w["cond"]].append(w)
     return np.concatenate([np.mean([L[per[c][i]["start"]:per[c][i]["stop"]] for i in scelta[c]], 0) for c in scelta])
+
+
+# --------------------------------------------------------------------------------------------
+# Step 5d: GPFA con meno canali (confronto con Yu 2009)
+# --------------------------------------------------------------------------------------------
+def sequenze_gpfa(X, finestre, colonne=None):
+    """Formato di elephant: per ogni finestra (T, radice dei conteggi canali × bin), come nel notebook 02 (par. 10)."""
+    X = np.asarray(X)
+    colonne = np.arange(X.shape[1]) if colonne is None else np.asarray(colonne)
+    return np.array([(w["stop"] - w["start"], np.sqrt(X[w["start"]:w["stop"]][:, colonne].T.astype(float)))
+                     for w in finestre], dtype=[("T", int), ("y", "O")])
+
+
+def gpfa_fit(seqs, d: int, iters: int = 500, tau_init: float = 100.0, bin_ms: float = 20.0):
+    """GPFA di elephant (gpfa_core.fit) con seme fisso e messaggi nascosti, come fit_gpfa del notebook 02."""
+    import contextlib
+    import logging
+    import os
+    import warnings
+    import elephant.utils
+    from elephant.gpfa import gpfa_core
+    elephant.utils.logger.setLevel(logging.ERROR)
+    np.random.seed(0)
+    with warnings.catch_warnings(), open(os.devnull, "w") as dn, contextlib.redirect_stdout(dn):
+        warnings.simplefilter("ignore")
+        params, _ = gpfa_core.fit(seqs, x_dim=d, bin_width=bin_ms, em_max_iters=iters, tau_init=tau_init)
+    return params
+
+
+def gpfa_ll_per_bin(params, seqs) -> float:
+    """Log-likelihood media per bin su finestre intere (gpfa_ll_per_bin del notebook 02)."""
+    import warnings
+    from elephant.gpfa import gpfa_core
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        _, ll = gpfa_core.exact_inference_with_ll(seqs, params, get_ll=True)
+    return float(ll / sum(int(s[0]) for s in seqs))
+
+
+def scegli_d(ll_test, griglia) -> tuple[int, int]:
+    """Regola del notebook 02 (par. 10.2) su ll_test (len(griglia) × blocchi): (d con il voto medio più alto,
+    d più piccolo ≤ di quello che il migliore non batte in tutti i blocchi)."""
+    ll_test = np.asarray(ll_test, float)
+    i_best = int(np.argmax(ll_test.mean(1)))
+    batte = (ll_test[i_best][None, :] > ll_test).sum(1)
+    d_gp = min(d for d, b in zip(griglia, batte) if d <= griglia[i_best] and b < ll_test.shape[1])
+    return int(griglia[i_best]), int(d_gp)

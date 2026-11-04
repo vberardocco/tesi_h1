@@ -250,6 +250,54 @@ def test_5a_finestre_e_blocchi():
 
 
 # --------------------------------------------------------------------------------------------
+# Step 5d
+# --------------------------------------------------------------------------------------------
+def test_5d_scegli_d():
+    griglia = [2, 5, 10, 15]
+    ll = np.array([[1.0, 1.0, 1.0], [2.0, 2.1, 1.9], [2.2, 2.0, 2.3], [2.1, 1.9, 2.0]])
+    assert soglia.scegli_d(ll, griglia) == (10, 5)                     # 10 non batte 5 nel secondo blocco
+
+
+def _cv_gpfa_sintetica(X, griglia=(1, 2, 3, 5, 8)):
+    from joblib import Parallel, delayed
+    from sklearn.model_selection import KFold
+    fin = [dict(start=i * 50, stop=(i + 1) * 50) for i in range(60)]
+    folds = list(KFold(n_splits=5, shuffle=False).split(np.arange(60)))
+
+    def uno(d, tr, te):
+        p = soglia.gpfa_fit(soglia.sequenze_gpfa(X, [fin[i] for i in tr]), d, iters=200)
+        return soglia.gpfa_ll_per_bin(p, soglia.sequenze_gpfa(X, [fin[i] for i in te]))
+    ll = np.array(Parallel(n_jobs=-1)(delayed(uno)(d, tr, te) for d in griglia for tr, te in folds))
+    return soglia.scegli_d(ll.reshape(len(griglia), 5), list(griglia))
+
+
+def _tre_latenti(seme):
+    rng = np.random.default_rng(seme)
+    lat = gaussian_filter1d(rng.normal(size=(3000, 3)), 6, axis=0)
+    return rng, lat / lat.std(0), rng.normal(size=(3, 30))
+
+
+def test_5d_gpfa_tre_latenti():
+    """Il modello della GPFA: radice dei conteggi = d + C x + rumore gaussiano (30 canali, 3 latenti lisci, 60 finestre
+    da 50 bin). La cross-validation deve scegliere 3. (La prima versione del test usava conteggi di Poisson con
+    un'esponenziale e si aspettava 2-4: falliva con 8 perché il modello è lineare; vedi il test seguente.)"""
+    rng, lat, C = _tre_latenti(0)
+    Y = 3 + 0.5 * lat @ C + 0.5 * rng.normal(size=(3000, 30))
+    best, d = _cv_gpfa_sintetica(np.clip(Y, 0, None) ** 2)
+    print(f"5d, GPFA su dati lineari-gaussiani con 3 latenti: d migliore {best}, scelto {d}")
+    assert best == 3 and d == 3, (best, d)
+
+
+def test_5d_gpfa_sovrastima_con_dati_non_lineari():
+    """Con conteggi di Poisson ed esponenziale dei 3 latenti, la GPFA (lineare sulla radice) sceglie più di 3
+    fattori: la d scelta per cross-validation è un tetto, non la dimensione dei latenti."""
+    rng, lat, C = _tre_latenti(0)
+    best, d = _cv_gpfa_sintetica(rng.poisson(0.3 * np.exp(0.6 * lat @ C)))
+    print(f"5d, GPFA su Poisson-esponenziale con 3 latenti: d migliore {best}, scelto {d}")
+    assert d > 3, (best, d)
+
+
+# --------------------------------------------------------------------------------------------
 # Extra: pezzi su esempi fatti a mano
 # --------------------------------------------------------------------------------------------
 def test_extra_spostamenti_ammessi():
