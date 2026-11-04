@@ -113,6 +113,7 @@ for nome in NOMI:                                                       # verdet
     cod = {"più bassa": -1.0, "sotto": -1.0, "in linea": 0.0, "più alta": 1.0}
     results.log_run({"R1_gallego": cod[v["R1_Gallego 2018"]], "R2_silvernagel": cod[v["R2_Silvernagel 2026"]],
                      "R3_oby": cod[v["R3_Oby 2019"]], "R3_degenhart": cod[v["R3_Degenhart 2020"]],
+                     "R3_entrambe_in_linea": float(v["R3_Oby 2019"] == "in linea" and v["R3_Degenhart 2020"] == "in linea"),
                      "R1_in_73_4_pm_2sd": float(60.4 <= val("1a_gallego", nome, "var12_mediana") <= 86.4)},
                     esperimento="soglia", method=None, latent_dim=None, decoder=None, session=soglia.CHIAVI[nome],
                     bins="falcon", split="sessione", condition="1_verdetti", fold=None, k_shot=None, H_ms=None,
@@ -141,7 +142,7 @@ for (regola, fonte, criterio, vf, cond, m, nullo, vfun) in SPEC:
     if regola not in ("R1", "R2", "R3", "R4"):
         continue
     d = df[(df.condizione == cond) & (df.misura == m)].set_index("sessione")
-    f = "{:.3f}" if m.startswith("quota") else "{:.1f}"
+    f = "{:.1%}" if m.startswith("quota") else "{:.1f}"
     nul = " / ".join(f.format(d.loc[n, "nullo_mediana"]) for n in NOMI) if nullo else "—"
     dif = " / ".join(fmt((d.loc[n, "diff_mediana"], d.loc[n, "diff_min"], d.loc[n, "diff_max"]), "{:+.1f}")
                      for n in NOMI) if nullo else "—"
@@ -150,6 +151,10 @@ for (regola, fonte, criterio, vf, cond, m, nullo, vfun) in SPEC:
     md.append(f"| {regola} | {fonte} | {criterio}{extra} | {vf} | " +
               " | ".join(cella(d.loc[n], "", f) for n in NOMI) + f" | {nul} | {dif} | {ver} |")
 d = df[(df.condizione == "1a_gallego") & (df.misura == "var12")].set_index("sessione")
+r3 = {n: verdetti[n]["R3_Oby 2019"] == "in linea" and verdetti[n]["R3_Degenhart 2020"] == "in linea" for n in NOMI}
+md += ["", "R3 richiede entrambe le condizioni (Oby 5-11 a 90 canali e Degenhart 4-8 a 75 canali): " + ", ".join(
+    f"{n} {'in linea' if r3[n] else 'non in linea'}" for n in NOMI) + ". K* è il massimo della curva di "
+    "cross-validation media su 5 estrazioni (semi 0-4); i K* delle singole estrazioni sono in step1c_cv.csv."]
 md += ["", "R1, banda 73,4 ± 2 × 6,5% (60,4-86,4%): " + ", ".join(
     f"{n} {'dentro' if d.loc[n, 'in_73_4_pm_2sd'] else 'fuori'}" for n in NOMI) + ".", "",
     "## Varianti (senza verdetto)", "",
@@ -159,7 +164,7 @@ for (regola, fonte, criterio, vf, cond, m, nullo, vfun) in SPEC:
     if regola != "—":
         continue
     d = df[(df.condizione == cond) & (df.misura == m) & (df.criterio == criterio)].set_index("sessione")
-    f = "{:.3f}" if m.startswith("quota") else "{:.1f}"
+    f = "{:.1%}" if m.startswith("quota") else "{:.1f}"
     nul = " / ".join(f.format(d.loc[n, "nullo_mediana"]) for n in NOMI) if nullo else "—"
     dif = " / ".join(f"{d.loc[n, 'diff_mediana']:+.1f}" for n in NOMI) if nullo else "—"
     md.append(f"| {fonte} | {criterio} | " + " | ".join(cella(d.loc[n], "", f) for n in NOMI) + f" | {nul} | {dif} |")
