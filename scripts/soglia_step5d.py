@@ -16,6 +16,7 @@ Uscite: ~/tesi_h1_work/results/soglia/step5d_gpfa.csv e step5d_gpfa.md; righe ne
 Uso: OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=~/tesi_h1_git/src python scripts/soglia_step5d.py
 """
 import pickle
+import sys
 import time
 
 import numpy as np
@@ -29,6 +30,7 @@ OUT = results.RESULTS / "soglia"
 OUT.mkdir(parents=True, exist_ok=True)
 GRIGLIA = [2, 5, 8, 10, 12, 15, 20, 25]
 SEMI, N_CANALI, N_JOBS = range(10), 61, 6
+SOLO_TABELLA = "--solo-tabella" in sys.argv    # riscrive solo step5d_gpfa.md da step5d_gpfa.csv (niente stime, niente registro)
 T0 = time.time()
 
 
@@ -51,23 +53,28 @@ folds = list(KFold(n_splits=5, shuffle=False).split(np.arange(len(fin))))
 cols = {seme: soglia.estrai(X.shape[1], N_CANALI, np.random.default_rng(seme)) for seme in SEMI}
 log(f"S1: {X.shape[1]} canali attivi, {len(fin)} finestre; riferimento della replica con tutti i canali: d = {d_rif}")
 
-compiti = [(seme, d, k) for seme in SEMI for d in GRIGLIA for k in range(5)]
-ll = Parallel(n_jobs=N_JOBS, verbose=0)(delayed(uno)(X, fin, cols[seme], d, *folds[k]) for seme, d, k in compiti)
-LL = np.array(ll).reshape(len(SEMI), len(GRIGLIA), 5)
-log("stime finite")
-
-righe = []
-for i, seme in enumerate(SEMI):
-    best, d = soglia.scegli_d(LL[i], GRIGLIA)
-    righe.append(dict(seme=seme, n_canali=N_CANALI, d_migliore=best, d_scelto=d,
-                      **{f"ll_d{g}": float(v) for g, v in zip(GRIGLIA, LL[i].mean(1))}))
-    log(f"estrazione {seme}: d migliore {best}, d scelto {d}")
-df = pd.DataFrame(righe)
-df.to_csv(OUT / "step5d_gpfa.csv", index=False)
-summ = soglia.registra(righe, ["d_migliore", "d_scelto", "n_canali"] + [f"ll_d{g}" for g in GRIGLIA],
-                       esperimento="soglia", method="GPFA", latent_dim=None, decoder=None, session=s.chiave,
-                       bins="falcon", split="cv5_finestre", condition="5d_gpfa_61canali", fold=None, k_shot=None,
-                       H_ms=None)
+if SOLO_TABELLA:
+    df = pd.read_csv(OUT / "step5d_gpfa.csv")
+else:
+    compiti = [(seme, d, k) for seme in SEMI for d in GRIGLIA for k in range(5)]
+    ll = Parallel(n_jobs=N_JOBS, verbose=0)(delayed(uno)(X, fin, cols[seme], d, *folds[k]) for seme, d, k in compiti)
+    LL = np.array(ll).reshape(len(SEMI), len(GRIGLIA), 5)
+    log("stime finite")
+    righe = []
+    for i, seme in enumerate(SEMI):
+        best, d = soglia.scegli_d(LL[i], GRIGLIA)
+        righe.append(dict(seme=seme, n_canali=N_CANALI, d_migliore=best, d_scelto=d,
+                          **{f"ll_d{g}": float(v) for g, v in zip(GRIGLIA, LL[i].mean(1))}))
+        log(f"estrazione {seme}: d migliore {best}, d scelto {d}")
+    df = pd.DataFrame(righe)
+    df.to_csv(OUT / "step5d_gpfa.csv", index=False)
+    soglia.registra(righe, ["d_migliore", "d_scelto", "n_canali"] + [f"ll_d{g}" for g in GRIGLIA],
+                    esperimento="soglia", method="GPFA", latent_dim=None, decoder=None, session=s.chiave,
+                    bins="falcon", split="cv5_finestre", condition="5d_gpfa_61canali", fold=None, k_shot=None,
+                    H_ms=None)
+summ = {f"{m}_{k}": f(df[m]) for m in ("d_migliore", "d_scelto")
+        for k, f in (("mediana", np.median), ("min", np.min), ("max", np.max))}
+al_bordo = int((df.d_migliore == GRIGLIA[-1]).sum())
 md = ["# Step 5d · GPFA su 61 canali (opzionale, solo S1)", "",
       f"Commit {results.code_version()[0]}. Procedura del notebook 02 (par. 10.2) su {N_CANALI} canali estratti a caso "
       f"tra i 160 attivi, 10 estrazioni; {len(fin)} finestre da 1 s, radice dei conteggi, 500 iterazioni, 5 blocchi "
@@ -85,5 +92,10 @@ md = ["# Step 5d · GPFA su 61 canali (opzionale, solo S1)", "",
       "lasciate fuori; Yu stima un target alla volta, qui tutte le fasi insieme. Nei test (tests/test_soglia.py) la "
       "stessa procedura su conteggi di Poisson con un'esponenziale di 3 latenti sceglie 8 fattori: con dati non "
       "lineari la d scelta per cross-validation è un tetto per la dimensione dei latenti, non una stima."]
+if al_bordo:
+    md += ["", f"**Al bordo della griglia**: il voto medio più alto è a d = {GRIGLIA[-1]} in {al_bordo} estrazioni su "
+           f"{len(df)}, e la curva sale ancora tra d = {GRIGLIA[-2]} e {GRIGLIA[-1]}. La d di H1 con 61 canali è quindi "
+           "almeno quella riportata: un limite inferiore, non una stima chiusa. Per trovare il massimo servono valori "
+           "più alti (il notebook 02 arrivava a 50)."]
 (OUT / "step5d_gpfa.md").write_text("\n".join(md) + "\n")
 print("\n".join(md))
