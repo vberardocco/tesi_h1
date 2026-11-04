@@ -87,6 +87,15 @@ def test_T4_ribinning_conserva_gli_spike():
     assert completo[:-1].all() and not completo[-1]                    # 60 / 0,045 non è intero: l'ultimo è parziale
 
 
+def test_extra_maschera_ribinnata():
+    m20 = np.zeros(100, bool)
+    m20[10:50] = True                                                  # 0,2-1,0 s dopo t0
+    bordi = -0.02 + np.arange(46) * 0.045
+    m = soglia.maschera_ribinnata(m20, -0.02, bordi)
+    centri = bordi[:-1] + 0.0225
+    assert np.array_equal(m, (centri - -0.02 >= 0.2) & (centri - -0.02 < 1.0))
+
+
 def test_T9_poisson_indipendenti_nullo_circa_zero():
     counts = poisson_indipendenti(1)
     m = np.ones(len(counts), bool)

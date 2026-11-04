@@ -226,6 +226,23 @@ def ribinna(spike_times, t0: float, t1: float, bin_s: float):
     return out, bordi, completo
 
 
+def maschera_ribinnata(maschera, t0: float, bordi, bin_s: float = BIN_S) -> np.ndarray:
+    """Per bin nuovi con `bordi`: vero se il centro del bin cade in un bin da bin_s secondi (da t0) con maschera vera."""
+    centri = (np.asarray(bordi)[:-1] + np.asarray(bordi)[1:]) / 2
+    k = np.floor((centri - t0) / bin_s + 1e-9).astype(int)
+    ok = (k >= 0) & (k < len(maschera))
+    out = np.zeros(len(centri), bool)
+    out[ok] = np.asarray(maschera, bool)[k[ok]]
+    return out
+
+
+def conteggi_45ms(s: "Sessione"):
+    """1c: conteggi a 45 ms ribinnati dagli istanti degli spike; solo bin interi con il centro nei bin dei trial."""
+    c, bordi, completo = ribinna(s.spike_times, s.t0, s.t1, 0.045)
+    m = completo & maschera_ribinnata(s.maschera, s.t0, bordi)
+    return c[m].astype(float), m
+
+
 def fa_fit(X, K: int):
     from sklearn.decomposition import FactorAnalysis
     return FactorAnalysis(n_components=K, svd_method="lapack", random_state=0).fit(X)
