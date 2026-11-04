@@ -1,4 +1,7 @@
-# Step 6 · Diff proposto per il documento dei risultati (STOP 4: non ancora applicato)
+# Step 6 · Diff per il documento dei risultati
+
+**Applicato il 4/11** dopo l'OK allo STOP 4 ("Sì, con 5a e 5d"): punti 1-4, dalla revisione 44 alla 51 del documento,
+senza altre modifiche nel frattempo. Non applicati: il punto 5 (figura) e i tre ritocchi in fondo.
 
 **Documento**: "Risultati tesi — Neural manifolds for BCI (FALCON H1)", https://claude.ai/artifact/LW13sSXHP7FDYZiyezocit,
 scheda "Tab 1", letta alla revisione 44 (4/11). Prima di applicare si rilegge: se nel frattempo è cambiato, valgono le
