@@ -7,7 +7,9 @@ del notebook 02). Per ogni estrazione (semi 0-19), in ogni sessione e condizione
 ne prendono due metà disgiunte da 3 (A e B):
 - stesso giorno: CCA tra la metà A e la metà B della stessa sessione (riferimento per la normalizzazione);
 - tra sessioni: CCA tra la metà A di una sessione e la metà A dell'altra, stesse condizioni nello stesso ordine;
-- controllo: tra sessioni con le condizioni della seconda scambiate (permutazione senza punti fissi).
+- controllo: tra sessioni con le condizioni della seconda scambiate (permutazione senza punti fissi);
+- variante a posteriori (aggiunta dopo aver visto i valori sui singoli trial): le stesse CCA sulle medie delle 3
+  ripetizioni di ogni condizione (16 finestre medie per metà), per separare il rumore dei singoli trial.
 Misure: media delle 10 correlazioni canoniche (allineate) e media delle |correlazioni| tra la PC i di una sessione
 e la PC i dell'altra (non allineate); normalizzate = tra sessioni / media dei due valori dentro lo stesso giorno.
 Si confrontano con 0,93 ± 0,03 (allineate, normalizzate) e 0,38 ± 0,14 (non allineate) di Gallego 2020: il
@@ -68,11 +70,15 @@ for seme in SEMI:
         for c in CONDS:
             p = rng.permutation(d["n_rip"][c])
             A[c], B[c] = list(p[:N_REP]), list(p[N_REP:2 * N_REP])
-        meta[nome] = (soglia.blocco_condizioni(d["L"], d["W"], A), soglia.blocco_condizioni(d["L"], d["W"], B), A)
+        meta[nome] = (soglia.blocco_condizioni(d["L"], d["W"], A), soglia.blocco_condizioni(d["L"], d["W"], B), A,
+                      soglia.medie_condizioni(d["L"], d["W"], A), soglia.medie_condizioni(d["L"], d["W"], B))
         cc = soglia.correlazioni_canoniche(meta[nome][0], meta[nome][1])
         nc = soglia.correlazioni_non_allineate(meta[nome][0], meta[nome][1])
         righe.append(dict(seme=seme, tipo="stesso giorno", coppia=nome, giorni=0, allineate=cc.mean(),
-                          non_allineate=nc.mean(), **{f"cc{i + 1}": v for i, v in enumerate(cc)}))
+                          non_allineate=nc.mean(),
+                          medie_allineate=soglia.correlazioni_canoniche(meta[nome][3], meta[nome][4]).mean(),
+                          medie_non_allineate=soglia.correlazioni_non_allineate(meta[nome][3], meta[nome][4]).mean(),
+                          **{f"cc{i + 1}": v for i, v in enumerate(cc)}))
     for x, y in itertools.combinations(dati, 2):
         Ax, Ay = meta[x][0], meta[y][0]
         cc = soglia.correlazioni_canoniche(Ax, Ay)
@@ -86,13 +92,22 @@ for seme in SEMI:
         rif = [r for r in righe if r["seme"] == seme and r["tipo"] == "stesso giorno" and r["coppia"] in (x, y)]
         rif_a = np.mean([r["allineate"] for r in rif])
         rif_n = np.mean([r["non_allineate"] for r in rif])
+        ma = soglia.correlazioni_canoniche(meta[x][3], meta[y][3]).mean()
+        mn = soglia.correlazioni_non_allineate(meta[x][3], meta[y][3]).mean()
+        ms = soglia.correlazioni_canoniche(meta[x][3], soglia.medie_condizioni(dati[y]["L"], dati[y]["W"], scambiate)).mean()
         righe.append(dict(seme=seme, tipo="tra sessioni", coppia=f"{x}-{y}", giorni=GIORNI[y] - GIORNI[x],
                           allineate=cc.mean(), non_allineate=nc.mean(), allineate_norm=cc.mean() / rif_a,
                           non_allineate_norm=nc.mean() / rif_n, condizioni_scambiate=cs.mean(),
+                          medie_allineate=ma, medie_non_allineate=mn,
+                          medie_allineate_norm=ma / np.mean([r["medie_allineate"] for r in rif]),
+                          medie_non_allineate_norm=mn / np.mean([r["medie_non_allineate"] for r in rif]),
+                          medie_condizioni_scambiate=ms,
                           **{f"cc{i + 1}": v for i, v in enumerate(cc)}))
 df = pd.DataFrame(righe)
 df.to_csv(OUT / "step5a_cca.csv", index=False)
-METR = ["allineate", "non_allineate", "allineate_norm", "non_allineate_norm", "condizioni_scambiate", "giorni"] + \
+METR = ["allineate", "non_allineate", "allineate_norm", "non_allineate_norm", "condizioni_scambiate", "giorni",
+        "medie_allineate", "medie_non_allineate", "medie_allineate_norm", "medie_non_allineate_norm",
+        "medie_condizioni_scambiate"] + \
        [f"cc{i + 1}" for i in range(D)]
 for coppia, g in df.groupby("coppia", sort=False):
     rec = g.drop(columns=["tipo", "coppia"]).to_dict("records")
@@ -120,7 +135,18 @@ for coppia, g in df.groupby("coppia", sort=False):
     else:
         md.append(f"| {coppia} | {int(g.giorni.iloc[0])} | {mmm(g.allineate)} | {mmm(g.non_allineate)} | "
                   f"{mmm(g.allineate_norm)} | {mmm(g.non_allineate_norm)} | {mmm(g.condizioni_scambiate)} |")
-md += ["", "Correlazioni canoniche per componente (mediana sulle estrazioni):", "",
+md += ["", "Variante a posteriori: le stesse CCA sulle medie delle 3 ripetizioni di ogni condizione (16 finestre "
+       "medie per metà, 528 righe).", "",
+       "| Confronto | giorni | allineate (CCA) | non allineate | allineate, normalizzate | non allineate, "
+       "normalizzate | condizioni scambiate (controllo) |", "| --- | --- | --- | --- | --- | --- | --- |"]
+for coppia, g in df.groupby("coppia", sort=False):
+    if g.tipo.iloc[0] == "stesso giorno":
+        md.append(f"| {coppia}, stesso giorno | 0 | {mmm(g.medie_allineate)} | {mmm(g.medie_non_allineate)} | — | — | — |")
+    else:
+        md.append(f"| {coppia} | {int(g.giorni.iloc[0])} | {mmm(g.medie_allineate)} | {mmm(g.medie_non_allineate)} | "
+                  f"{mmm(g.medie_allineate_norm)} | {mmm(g.medie_non_allineate_norm)} | "
+                  f"{mmm(g.medie_condizioni_scambiate)} |")
+md += ["", "Correlazioni canoniche per componente, singoli trial (mediana sulle estrazioni):", "",
        "| Confronto | " + " | ".join(f"CC{i + 1}" for i in range(D)) + " |", "| --- | " + " | ".join("---" for _ in range(D)) + " |"]
 for coppia, g in df.groupby("coppia", sort=False):
     md.append(f"| {coppia} | " + " | ".join(f"{g[f'cc{i + 1}'].median():.2f}" for i in range(D)) + " |")

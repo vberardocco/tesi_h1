@@ -869,3 +869,11 @@ def blocco_condizioni(L, finestre, scelta: dict) -> np.ndarray:
     for w in finestre:
         per[w["cond"]].append(w)
     return np.concatenate([L[per[c][i]["start"]:per[c][i]["stop"]] for c in scelta for i in scelta[c]])
+
+
+def medie_condizioni(L, finestre, scelta: dict) -> np.ndarray:
+    """Come blocco_condizioni, ma per ogni condizione la media delle ripetizioni scelte (una finestra per condizione)."""
+    per = defaultdict(list)
+    for w in finestre:
+        per[w["cond"]].append(w)
+    return np.concatenate([np.mean([L[per[c][i]["start"]:per[c][i]["stop"]] for i in scelta[c]], 0) for c in scelta])

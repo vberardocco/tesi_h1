@@ -244,6 +244,9 @@ def test_5a_finestre_e_blocchi():
     L = np.arange(50.0)[:, None]                                       # la finestra Reach di 1,3 s esce: scartata
     out = soglia.blocco_condizioni(L, w, {("Grasp", "pari"): [0], ("Reach", "dispari"): [0]})
     assert out[:, 0].tolist() == list(range(33, 43)) + list(range(16, 26))
+    w2 = w + [dict(cond=("Reach", "dispari"), trial=3, start=20, stop=30)]
+    m = soglia.medie_condizioni(L, w2, {("Reach", "dispari"): [0, 1], ("Grasp", "pari"): [0]})
+    assert m[:, 0].tolist() == list(np.arange(18, 28)) + list(range(33, 43))  # media di 16-25 e 20-29
 
 
 # --------------------------------------------------------------------------------------------
