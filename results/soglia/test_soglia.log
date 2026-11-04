@@ -1,4 +1,4 @@
-commit a277e83
+commit fe12d79
 T1: varianza dei primi 12 PC 20.10%
 .T2: K* 6 (griglia 2-20), 5 (griglia 1-10); dimensioni per il 95% 5; quota di popolazione 0.302
 .T3: componenti per l'80% 9
@@ -8,7 +8,10 @@ T1: varianza dei primi 12 PC 20.10%
 .T12: gruppo A dati 44.03, nullo 44.02; mediana delle casuali 29.90
 .T5: k_PA con circular shift [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; con shuffle [71, 72, 70, 71, 71, 72, 72, 72, 70, 72, 71, 73, 71, 72, 71, 71, 71, 71, 71, 71]
 .T6: k_PA 5
-..........
+.T7: (a) 100.0, (b) 73.5, (c) 100.0, (c) - (a) +0.00, p 1.000; pesi [inf, inf, inf, inf, inf]
+.T7 con etichette rumorose: (a) 55.2, (c) 54.8, p 0.811
+.T8: (a) 73.2, (b) 82.9, (c) 94.9, (c) - (a) +21.75, p 0.010; pesi [1.0, 1.0, 1.0, 1.0, 1.0]
+............
 =============================== warnings summary ===============================
 ../../../opt/miniconda3/envs/tesi-manifolds/lib/python3.11/site-packages/anyio/pytest_plugin.py:14
   /opt/miniconda3/envs/tesi-manifolds/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
@@ -18,4 +21,4 @@ T1: varianza dei primi 12 PC 20.10%
     from _pytest.python import CallSpec2
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-20 passed, 1 warning in 480.93s (0:08:00)
+25 passed, 1 warning in 525.88s (0:08:45)
