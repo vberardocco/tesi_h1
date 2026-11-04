@@ -532,13 +532,33 @@ MISURE = {
 
 
 def misure_con_nullo(ev, sur, misure=MISURE) -> dict:
-    """Per ogni misura: valore sui dati, mediana sui surrogati e differenza."""
+    """Per ogni misura: valore sui dati, mediana (e minimo, massimo) sui surrogati, differenza dati − mediana."""
     out = {}
     for nome, f in misure.items():
         d = float(f(ev))
-        nn = float(np.median([f(e) for e in sur]))
-        out.update({nome: d, f"{nome}_nullo": nn, f"{nome}_diff": d - nn})
+        v = [f(e) for e in sur]
+        nn = float(np.median(v))
+        out.update({nome: d, f"{nome}_nullo": nn, f"{nome}_diff": d - nn,
+                    f"{nome}_nullo_min": float(np.min(v)), f"{nome}_nullo_max": float(np.max(v))})
     return out
+
+
+def registra(recs, metriche, **keys):
+    """Registro: una riga per estrazione (seed = seme) e una di riassunto (seed = None) con mediana, min, max.
+
+    keys: tutte le chiavi di results.log_run tranne seed."""
+    from . import results
+    results.check_keys(seed=None, **keys)
+    for r in recs:
+        results.log_run({m: r[m] for m in metriche if m in r}, seed=r["seme"], **keys)
+    summ = {}
+    for m in metriche:
+        if m in recs[0]:
+            med, lo, hi = riassunto([r[m] for r in recs])
+            summ.update({f"{m}_mediana": med, f"{m}_min": lo, f"{m}_max": hi})
+    summ["n_estrazioni"] = len(recs)
+    results.log_run(summ, seed=None, **keys)
+    return summ
 
 
 def estrazioni_con_nullo(Y, maschera, n_canali, semi, durata_trial, zscore=False, n_surr=20,
