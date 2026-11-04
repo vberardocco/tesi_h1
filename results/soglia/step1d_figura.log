@@ -1,0 +1,4 @@
+[  0.0 min] n80: AIC lineare -6.84, potenza -7.28, plateau -5.33 -> non satura nel range osservato
+[  0.0 min] var12: AIC lineare 36.48, potenza -0.46, plateau 8.23 -> non satura nel range osservato
+[  0.0 min] dim95: AIC lineare 4.79, potenza 0.94, plateau -0.90 -> non satura nel range osservato
+[  0.0 min] salvato /Users/valerio/tesi_h1_work/results/soglia/step1_saturazione.png, step1d_estrazioni.csv, step1d_modelli.csv

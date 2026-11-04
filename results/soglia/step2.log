@@ -1,0 +1,16 @@
+[ 0.3 min] S1 02       shift    N 160: k_seq  19 (11.9%), k_tutti  19
+[ 0.5 min] S1 02       shuffle  N 160: k_seq  50 (31.2%), k_tutti  50
+[ 0.7 min] S1 gallego  shift    N 160: k_seq  11 (6.9%), k_tutti  11
+[ 0.9 min] S1 gallego  shuffle  N 160: k_seq  18 (11.2%), k_tutti  18
+[ 1.1 min] S2 02       shift    N 166: k_seq  17 (10.2%), k_tutti  17
+[ 1.3 min] S2 02       shuffle  N 166: k_seq  51 (30.7%), k_tutti  51
+[ 1.6 min] S2 gallego  shift    N 166: k_seq   9 (5.4%), k_tutti   9
+[ 1.8 min] S2 gallego  shuffle  N 166: k_seq  11 (6.6%), k_tutti  12
+[ 2.0 min] S5 02       shift    N 165: k_seq  15 (9.1%), k_tutti  15
+[ 2.2 min] S5 02       shuffle  N 165: k_seq  47 (28.5%), k_tutti  47
+[ 2.5 min] S5 gallego  shift    N 165: k_seq  11 (6.7%), k_tutti  11
+[ 2.7 min] S5 gallego  shuffle  N 165: k_seq  12 (7.3%), k_tutti  12
+Differenza shuffle − circular shift (k_seq): S1 02: +31; S1 gallego: +7; S2 02: +34; S2 gallego: +2; S5 02: +32; S5 gallego: +1
+
+**R5**: sì (k_seq ≥ 1 con il circular shift in tutte e tre le sessioni e in entrambe le pipeline; minimo 9). Soglia minima: si riportano k_PA e k_PA/N.
+[ 2.7 min] salvato /Users/valerio/tesi_h1_work/results/soglia/step2_pa.csv, step2_pa.md, step2_spettri.csv

@@ -1,0 +1,16 @@
+[  0.0 min] S1: 5413 bin da 45 ms dei trial, 160 canali, 551684 spike
+[  3.5 min]   oby (90 canali): K* = 12 (per estrazione: [8, 12, 12, 12, 10])
+[  5.8 min]   oby: dimensioni per il 95% 11.0 [11-11] con K*; K=10 9.0, K=20 18.0; senza z-score 10.5; quota di popolazione 0.154; quota per canale 0.047
+[  7.7 min]   degenhart (75 canali): K* = 10 (per estrazione: [8, 8, 8, 8, 12])
+[  9.2 min]   degenhart: dimensioni per il 95% 9.0 [9-10] con K*; K=10 9.0, K=20 18.0; senza z-score 9.0; quota di popolazione 0.143; quota per canale 0.045
+[  9.2 min] S2: 5135 bin da 45 ms dei trial, 166 canali, 562708 spike
+[ 10.9 min]   oby (90 canali): K* = 8 (per estrazione: [8, 8, 10, 10, 10])
+[ 12.0 min]   oby: dimensioni per il 95% 8.0 [8-8] con K*; K=10 9.0, K=20 18.0; senza z-score 7.0; quota di popolazione 0.135; quota per canale 0.036
+[ 13.4 min]   degenhart (75 canali): K* = 8 (per estrazione: [8, 8, 6, 8, 12])
+[ 14.5 min]   degenhart: dimensioni per il 95% 8.0 [8-8] con K*; K=10 9.0, K=20 18.0; senza z-score 7.0; quota di popolazione 0.138; quota per canale 0.037
+[ 14.5 min] S5: 5348 bin da 45 ms dei trial, 165 canali, 668321 spike
+[ 16.1 min]   oby (90 canali): K* = 10 (per estrazione: [14, 12, 10, 12, 10])
+[ 17.2 min]   oby: dimensioni per il 95% 9.0 [9-9] con K*; K=10 9.0, K=20 18.0; senza z-score 9.0; quota di popolazione 0.163; quota per canale 0.040
+[ 18.5 min]   degenhart (75 canali): K* = 10 (per estrazione: [10, 8, 10, 8, 8])
+[ 19.5 min]   degenhart: dimensioni per il 95% 9.0 [9-9] con K*; K=10 9.0, K=20 18.0; senza z-score 9.0; quota di popolazione 0.159; quota per canale 0.045
+[ 19.5 min] salvato /Users/valerio/tesi_h1_work/results/soglia/step1c_estrazioni.csv e step1c_cv.csv

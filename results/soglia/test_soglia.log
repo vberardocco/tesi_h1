@@ -1,0 +1,21 @@
+commit a277e83
+T1: varianza dei primi 12 PC 20.10%
+.T2: K* 6 (griglia 2-20), 5 (griglia 1-10); dimensioni per il 95% 5; quota di popolazione 0.302
+.T3: componenti per l'80% 9
+...T9: mediana dati - nullo: 1a -0.03 punti, 1b +0.0 componenti
+.T10: quota 1.049; dati 40.95, Frankenstein 40.93, nullo 30.98; controllo fase 0.156, inizio 0.023
+.T11: quota 0.059; Frankenstein 32.03, suo nullo 31.59; dati 41.82, nullo 31.44
+.T12: gruppo A dati 44.03, nullo 44.02; mediana delle casuali 29.90
+.T5: k_PA con circular shift [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; con shuffle [71, 72, 70, 71, 71, 72, 72, 72, 70, 72, 71, 73, 71, 72, 71, 71, 71, 71, 71, 71]
+.T6: k_PA 5
+..........
+=============================== warnings summary ===============================
+../../../opt/miniconda3/envs/tesi-manifolds/lib/python3.11/site-packages/anyio/pytest_plugin.py:14
+  /opt/miniconda3/envs/tesi-manifolds/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+20 passed, 1 warning in 480.93s (0:08:00)
