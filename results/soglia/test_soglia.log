@@ -1,4 +1,4 @@
-commit fe12d79
+commit 0d4b8bf
 T1: varianza dei primi 12 PC 20.10%
 .T2: K* 6 (griglia 2-20), 5 (griglia 1-10); dimensioni per il 95% 5; quota di popolazione 0.302
 .T3: componenti per l'80% 9
@@ -11,7 +11,9 @@ T1: varianza dei primi 12 PC 20.10%
 .T7: (a) 100.0, (b) 73.5, (c) 100.0, (c) - (a) +0.00, p 1.000; pesi [inf, inf, inf, inf, inf]
 .T7 con etichette rumorose: (a) 55.2, (c) 54.8, p 0.811
 .T8: (a) 73.2, (b) 82.9, (c) 94.9, (c) - (a) +21.75, p 0.010; pesi [1.0, 1.0, 1.0, 1.0, 1.0]
-............
+......5d, GPFA su dati lineari-gaussiani con 3 latenti: d migliore 3, scelto 3
+.5d, GPFA su Poisson-esponenziale con 3 latenti: d migliore 8, scelto 8
+..........
 =============================== warnings summary ===============================
 ../../../opt/miniconda3/envs/tesi-manifolds/lib/python3.11/site-packages/anyio/pytest_plugin.py:14
   /opt/miniconda3/envs/tesi-manifolds/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
@@ -21,4 +23,4 @@ T1: varianza dei primi 12 PC 20.10%
     from _pytest.python import CallSpec2
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-25 passed, 1 warning in 525.88s (0:08:45)
+30 passed, 1 warning in 561.73s (0:09:21)
