@@ -1,6 +1,6 @@
 """Fase 2, R9b (soglia), ANALISI A POSTERIORI: R9 con la finestra di Theiler.
 
-Chiesta da Valerio il 5/11 dopo aver visto R9 ("non replica"), per controllare la lettura scritta nella sintesi: le
+Chiesta da Valerio il 5/11 dopo aver visto R9 (previsione P2 non confermata), per controllare la lettura scritta nella sintesi: le
 stime di R9 dipendono molto da n, probabilmente perché con più punti i vicini più prossimi diventano bin consecutivi
 della stessa traiettoria (la "catena del tempo" del notebook 03). Non cambia il verdetto di R9 e non ha un verdetto.
 
@@ -222,7 +222,7 @@ if __name__ == "__main__":
     # md
     sn = {True: "sì", False: "no"}
     md = ["# Fase 2 · R9b · A POSTERIORI: R9 con la finestra di Theiler", "",
-          f"Commit {results.code_version()[0]}. Chiesta dopo aver visto R9; non cambia il verdetto di R9 (\"non replica\") "
+          f"Commit {results.code_version()[0]}. Chiesta dopo aver visto R9; non cambia il verdetto di R9 (previsione P2 non confermata) "
           "e non ha un verdetto. Stessi ingressi, estrazioni e n di R9; DANCo escluso.", "",
           f"Controllo con la finestra 0 contro R9 ({len(m)} stime): errore relativo massimo "
           + ", ".join(f"{s} {e:.1e}" for s, e in err_s.items())

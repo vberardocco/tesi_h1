@@ -1,6 +1,6 @@
 # Fase 2 · R9b · A POSTERIORI: R9 con la finestra di Theiler
 
-Commit f71600a. Chiesta dopo aver visto R9; non cambia il verdetto di R9 ("non replica") e non ha un verdetto. Stessi ingressi, estrazioni e n di R9; DANCo escluso.
+Commit f71600a. Chiesta dopo aver visto R9; non cambia il verdetto di R9 (previsione P2 non confermata in nessuna delle 15 celle) e non ha un verdetto. Stessi ingressi, estrazioni e n di R9; DANCo escluso.
 
 Controllo con la finestra 0 contro R9 (4236 stime): errore relativo massimo CorrInt 3.6e-04, MLE10 1.3e-15, MLE20 9.7e-16, TwoNN 7.0e-15. CorrInt differisce in 26 stime su 1059 per pareggi di arrotondamento al raggio r1 (una coppia a distanza uguale al raggio, contata o no a seconda dell'ultima cifra binaria). La prima versione del controllo (soglia 1e-4 per tutti) si è fermata per questo; la soglia per stimatore (1e-10, CorrInt 1e-3) è stata fissata dopo (a posteriori).
 

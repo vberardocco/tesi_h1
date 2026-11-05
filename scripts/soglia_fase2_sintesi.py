@@ -75,7 +75,14 @@ sotto = [(gem3.loc[s] < d3.loc[s, "dati"]).sum() for s in SESS]
 
 # R9
 replica = bool(c9.previsione_altan.all())
-v9 = "replica Altan" if replica else "non replica"
+v9 = "previsione P2 confermata" if replica else "previsione P2 non confermata"
+# frase concordata il 5/11: la griglia stimatore × sessione è nostra, Altan non ha una tabella con queste celle
+FRASE9 = (f"La previsione P2, che abbiamo derivato da Altan 2021, "
+          + ("è confermata in tutte le" if replica else f"è confermata in {int(c9.previsione_altan.sum())} delle"
+             if c9.previsione_altan.any() else "non è confermata in nessuna delle")
+          + f" {len(c9)} celle ({c9.stimatore.nunique()} stimatori × {c9.sessione.nunique()} sessioni).")
+FRASE_MLE = ("La MLE usa la variante di Levina-Bickel (media delle stime locali, `comb=\"mean\"`), circa il 10% sopra "
+             "MacKay-Ghahramani su dati puliti (verifica_id.md).")
 danco = int(c9[c9.stimatore == "DANCo"].estrazioni.iloc[0]) if (c9.stimatore == "DANCo").any() else 0
 
 
@@ -134,8 +141,7 @@ else:
     if any(k_ == "c" for _, k_, _, _ in stab):
         stabili_txt += " Su (c) lo stesso valore viene dai surrogati TME (tabella sotto)."
 if not replica:
-    contro.append(f"**R9: {v9}** — la previsione di Altan torna in {int(c9.previsione_altan.sum())} celle su "
-                  f"{len(c9)}. (a) è instabile in {int((~c9.a_stabile).sum())} celle su {len(c9)}, come previsto; ma "
+    contro.append(f"**R9: {v9}** — {FRASE9} (a) è instabile in {int((~c9.a_stabile).sum())} celle su {len(c9)}, come previsto; ma "
                   f"(b) è instabile in {int((~c9.b_stabile).sum())}, (c) in {int((~c9.c_stabile).sum())}, e (a) è "
                   f"distinguibile dai gemelli in {int(c9.a_distinguibile.sum())} (con TwoNN e CorrInt di 6-9 unità, con "
                   "MLE e DANCo di 0,2 o meno). " + stabili_txt + " La frase \"nessuna dimensione intrinseca netta\" regge, la "
@@ -151,7 +157,7 @@ L += [f"- {x}" for x in contro] if contro else ["- Nessuno: tutte le regole dann
 L += ["", "## Verdetti", "",
       "| Regola | Verdetto |", "| --- | --- |",
       f"| R8 · Parallel Analysis e preprocessing | {'esistenza robusta' if robusta else 'esistenza NON robusta'} |",
-      f"| R9 · dimensione intrinseca (Altan) | {v9} |",
+      f"| R9 · dimensione intrinseca (previsione P2, derivata da Altan) | {v9} |",
       f"| R10 · nullo TME per la struttura non lineare | {v10} |",
       f"| R7 · verifica del p | {int(o3.n_perm.iloc[0])} permutazioni (non 99): nessun rilancio, verdetto invariato (sì) |", ""]
 
@@ -186,8 +192,8 @@ L += ["", "### Quota condivisa per canale (FA, K per cross-validation): i numeri
 
 # R9
 L += ["", "## R9 · Stimatori di dimensione intrinseca (alla Altan 2021)", "",
-      f"**Verdetto: {v9}** (la previsione — (a) instabile e non distinguibile dai gemelli, (b) e (c) stabili — torna in "
-      f"{int(c9.previsione_altan.sum())} celle stimatore × sessione su {len(c9)}). DANCo: "
+      f"**Verdetto: {v9}.** {FRASE9} La previsione: (a) instabile e non distinguibile dai gemelli, (b) e (c) stabili. "
+      f"{FRASE_MLE} DANCo: "
       + (f"{danco} estrazioni per n" + (" (riduzione P7)" if danco == 5 else "") if danco else "saltato") + ".", "",
       "Numeri per la slide, con tutti i punti (S1 / S2 / S5):", ""]
 for stim in c9.stimatore.unique():

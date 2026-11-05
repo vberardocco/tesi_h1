@@ -12,8 +12,8 @@ Campionamento: n ∈ {500, 1000, 2000, 5000, tutti} (solo i valori sotto il nume
 (semi 0-9) per n; con tutti i punti una stima.
 Criteri (P2): stabile = |med(tutti) − med(n_min)| / med(n_min) < 20% e IQR < 20% della mediana a ogni n con 10
 estrazioni da n_min (1000; 500 per (c), P1); distinguibile = dati con tutti i punti fuori da [min, max] dei 5 gemelli.
-Previsione di Altan per stimatore e sessione: (a) instabile e non distinguibile, (b) e (c) stabili. "replica Altan" se
-torna in tutte le celle, altrimenti "non replica".
+Previsione P2 (derivata da Altan 2021; la griglia stimatore × sessione è nostra) per stimatore e sessione: (a) instabile
+e non distinguibile, (b) e (c) stabili. "confermata" se torna in tutte le celle, altrimenti "non confermata".
 Calcolo: processi paralleli (N_PROC); prima i quattro stimatori veloci, poi DANCo con le estrazioni 0-4 (e tutti i
 punti), poi 5-9 solo se il tempo previsto del blocco resta sotto 2 ore (P7). Ogni stima finita è scritta subito in
 ~/tesi_h1_work/soglia_cache/fase2/step9_stime.jsonl: rilanciando lo script si riparte da lì.
@@ -222,7 +222,7 @@ if __name__ == "__main__":
     cr = pd.DataFrame(crit)
     cr.to_csv(OUT / "step9_criteri.csv", index=False)
     replica = bool(cr.previsione_altan.all())
-    verdetto = "replica Altan" if replica else "non replica"
+    verdetto = "previsione P2 confermata" if replica else "previsione P2 non confermata"
     log(f"R9: {verdetto} ({int(cr.previsione_altan.sum())} celle su {len(cr)})")
 
     # registro: una riga per (sessione, ingresso, stimatore) e una per i criteri
@@ -317,7 +317,8 @@ if __name__ == "__main__":
                   f"{virgola(r['c_tutti'])} ({virgola(100 * r['c_cambio'], 0)}%, {virgola(100 * r['c_iqr_max'], 0)}%) | "
                   f"{sn[r['c_stabile']]} | [{virgola(r['tme_min'])}, {virgola(r['tme_max'])}] | "
                   f"{'torna' if r['previsione_altan'] else 'non torna'} |")
-    md += ["", f"**R9**: {verdetto} (la previsione torna in {int(cr.previsione_altan.sum())} celle su {len(cr)})."]
+    md += ["", f"**R9**: {verdetto} (torna in {int(cr.previsione_altan.sum())} celle su {len(cr)}: "
+           f"{cr.stimatore.nunique()} stimatori × {cr.sessione.nunique()} sessioni; la griglia è nostra, non di Altan)."]
     if not replica:
         no = cr[~cr.previsione_altan]
         md += ["", "Dove non torna:", ""]

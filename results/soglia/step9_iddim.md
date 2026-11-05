@@ -22,7 +22,7 @@ Valori con tutti i punti; tra parentesi il cambio della mediana da n_min a tutti
 | S5 | CorrInt | 14,9 (34%, 3%) | [7,7, 8,5] | no | sì | 4,1 (50%, 3%) | no | 5,3 (53%, 4%) | no | [6,5, 7,8] | non torna |
 | S5 | DANCo | 1,8 (71%, 41%) | [1,8, 1,8] | no | sì | 1,9 (53%, 1%) | no | 1,8 (11%, 0%) | sì | [1,8, 1,8] | non torna |
 
-**R9**: non replica (la previsione torna in 0 celle su 15).
+**R9**: previsione P2 non confermata. La previsione P2, che abbiamo derivato da Altan 2021, non è confermata in nessuna delle 15 celle (5 stimatori × 3 sessioni). [Testo corretto il 5/11: Altan non ha una tabella con queste celle, la griglia è nostra.]
 
 Dove non torna:
 
