@@ -226,8 +226,10 @@ L += ["", "Lettura (non è un'analisi nuova): tutti gli stimatori cambiano molto
       + ". Con più punti i vicini più prossimi diventano bin consecutivi della stessa traiettoria liscia (la "
       "\"catena del tempo\" misurata nel notebook 03, par. 2): MLE e DANCo scendono verso 1,6-1,9, cioè vedono una "
       "curva; TwoNN sale perché i due vicini più prossimi (il bin prima e quello dopo) sono quasi alla stessa distanza. "
-      "È probabile che le stime misurino questo campionamento più che il manifold; non è stato verificato con "
-      "un'analisi a parte (per esempio con la finestra di Theiler)."]
+      "È probabile che le stime misurino questo campionamento più che il manifold"
+      + ("; controllato a posteriori con la finestra di Theiler (R9b, sezione \"Analisi a posteriori\")."
+         if (R / "step9b_theiler_criteri.csv").exists() else
+         "; non è stato verificato con un'analisi a parte (per esempio con la finestra di Theiler).")]
 ta, td = twonn_a(), twonn_d()
 L += ["", f"TwoNN su (a), mediane da n = 500 a tutti i punti, tutte le sessioni: da {v(ta[0])} a {v(ta[1])}; sui gemelli "
       f"da {v(td[0])} a {v(td[1])}.", "",
@@ -308,7 +310,45 @@ L += ["", "## Cosa cambia nelle slide", "",
       "messaggio va precisato: la struttura non lineare sul singolo trial supera un nullo gaussiano, quella delle "
       "medie per condizione non supera il TME.",
       "", "## Analisi a posteriori", "",
-      "Nessuna analisi è stata rilanciata o modificata dopo aver visto i risultati. Le precisazioni P1-P8 sono state "
-      "scritte e committate prima dei calcoli (1aa7c5d)."]
+      "Nessuna analisi delle regole R8-R10 è stata rilanciata o modificata dopo aver visto i risultati. Le precisazioni "
+      "P1-P8 sono state scritte e committate prima dei calcoli (1aa7c5d)."]
+F9B = R / "step9b_theiler_criteri.csv"
+if F9B.exists():
+    b9 = pd.read_csv(F9B)
+    fin = sorted(b9.finestra_ms.unique())
+
+    def riga(stim, k):
+        out = []
+        for ms in fin:
+            c = b9[(b9.stimatore == stim) & (b9.finestra_ms == ms)].set_index("sessione").loc[SESS]
+            out.append(f"{ms} ms: " + " / ".join(f"{v(a)} → {v(b)}" for a, b in zip(c[f"{k}_n500"], c[f"{k}_tutti"])))
+        return "; ".join(out)
+
+    L += ["", "### R9b · A POSTERIORI: R9 con la finestra di Theiler", "",
+          "Chiesta da Valerio dopo aver visto R9, per controllare la lettura sulla \"catena del tempo\". Non ha un "
+          "verdetto e non cambia R9 (\"" + v9 + "\"). Tra i vicini di un punto non si contano i punti dello stesso "
+          "trial (per le medie: della stessa condizione) entro la finestra; finestre " + ", ".join(f"{m} ms" for m in fin)
+          + " (0 = R9: controllo riprodotto). Stessi ingressi, estrazioni e n di R9; DANCo escluso.", "",
+          "| finestra | (a) stabile | (a) distinguibile dai gemelli | (b) stabile | (c) stabile | previsione di Altan |",
+          "| --- | --- | --- | --- | --- | --- |"]
+    for ms in fin:
+        c = b9[b9.finestra_ms == ms]
+        L.append(f"| {ms} ms | {int(c.a_stabile.sum())}/{len(c)} | {int(c.a_distinguibile.sum())}/{len(c)} | "
+                 f"{int(c.b_stabile.sum())}/{len(c)} | {int(c.c_stabile.sum())}/{len(c)} | "
+                 f"{int(c.previsione_altan.sum())}/{len(c)} |")
+    L += ["", "Mediane da n = 500 a tutti i punti (S1 / S2 / S5):", "",
+          "- MLE con k = 10, (a) singolo trial: " + riga("MLE10", "a"),
+          "- MLE con k = 10, (b) GPFA: " + riga("MLE10", "b"),
+          "- TwoNN, (a) singolo trial: " + riga("TwoNN", "a"),
+          "- CorrInt, (a) singolo trial: " + riga("CorrInt", "a"), "",
+          "Lettura: cambio relativo mediano (sulle 3 sessioni) da n = 500 a tutti i punti, MLE con k = 10 su (a): "
+          + "; ".join(f"{ms} ms {v(100 * b9[(b9.stimatore == 'MLE10') & (b9.finestra_ms == ms)].pipe(lambda c: ((c.a_tutti - c.a_n500) / c.a_n500).median()), 0, True)}%"
+                      for ms in fin)
+          + ". Senza finestra la stima crolla con n (la catena del tempo); con 100 ms quasi non cambia; con finestre più "
+          "larghe torna a salire. Il valore a cui la stima si ferma dipende quindi dalla finestra scelta: anche così "
+          "nessuna dimensione intrinseca netta. Con le finestre ≥ 100 ms CorrInt dà sui dati valori più bassi dei "
+          "gemelli; MLE più alti con 100 ms e più bassi con 200-500 ms.", "",
+          "Fonti: results/soglia/step9b_theiler_criteri.csv, results/soglia/step9b_theiler.csv, "
+          "results/soglia/step9b_theiler.md; figura results/soglia/step9b_theiler.png."]
 (R / "fase2_sintesi.md").write_text("\n".join(L) + "\n")
 print("\n".join(L))
