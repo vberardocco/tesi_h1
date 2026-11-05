@@ -1,6 +1,6 @@
 # Fase 2 · Sintesi per le slide (R8-R10 e verifica del p di R7)
 
-Generato da scripts/soglia_fase2_sintesi.py (commit 0a1069a). Regole e precisazioni P1-P8: docs/soglia/regole_decisione.md, commit 1aa7c5d (prima dei calcoli). Codice dei calcoli: commit 880a3fc. Tutti i numeri con i bin di FALCON, salvo dove è scritto "bin legacy". Percorsi relativi a ~/tesi_h1_work/ (copia in ~/tesi_h1_git/).
+Generato da scripts/soglia_fase2_sintesi.py (commit 1d1b1ea). Regole e precisazioni P1-P8: docs/soglia/regole_decisione.md, commit 1aa7c5d (prima dei calcoli). Codice dei calcoli: commit 880a3fc. Tutti i numeri con i bin di FALCON, salvo dove è scritto "bin legacy". Percorsi relativi a ~/tesi_h1_work/ (copia in ~/tesi_h1_git/).
 
 ## In evidenza: risultati che vanno contro la tesi
 
@@ -87,7 +87,7 @@ Distanza di (a) dal gemello più vicino, con tutti i punti (0 = dentro l'interva
 - CorrInt: +8,414 / +7,148 / +6,407
 - DANCo: −0,003 / −0,003 / −0,002
 
-Lettura (non è un'analisi nuova): tutti gli stimatori cambiano molto con n, anche su (b), (c), sui gemelli e sui surrogati TME. MLE con k = 10 su (a), dal n più piccolo a tutti i punti: 21,9 → 1,7 / 20,5 → 1,7 / 21,9 → 1,7; su (b): 7,5 → 1,6 / 7,0 → 1,5 / 7,6 → 1,6; TwoNN su (a): 2,1 → 20,1 / 2,1 → 20,5 / 2,2 → 20,8. Con più punti i vicini più prossimi diventano bin consecutivi della stessa traiettoria liscia (la "catena del tempo" misurata nel notebook 03, par. 2): MLE e DANCo scendono verso 1,6-1,9, cioè vedono una curva; TwoNN sale perché i due vicini più prossimi (il bin prima e quello dopo) sono quasi alla stessa distanza. È probabile che le stime misurino questo campionamento più che il manifold; non è stato verificato con un'analisi a parte (per esempio con la finestra di Theiler).
+Lettura (non è un'analisi nuova): tutti gli stimatori cambiano molto con n, anche su (b), (c), sui gemelli e sui surrogati TME. MLE con k = 10 su (a), dal n più piccolo a tutti i punti: 21,9 → 1,7 / 20,5 → 1,7 / 21,9 → 1,7; su (b): 7,5 → 1,6 / 7,0 → 1,5 / 7,6 → 1,6; TwoNN su (a): 2,1 → 20,1 / 2,1 → 20,5 / 2,2 → 20,8. Con più punti i vicini più prossimi diventano bin consecutivi della stessa traiettoria liscia (la "catena del tempo" misurata nel notebook 03, par. 2): MLE e DANCo scendono verso 1,6-1,9, cioè vedono una curva; TwoNN sale perché i due vicini più prossimi (il bin prima e quello dopo) sono quasi alla stessa distanza. È probabile che le stime misurino questo campionamento più che il manifold; controllato a posteriori con la finestra di Theiler (R9b, sezione "Analisi a posteriori").
 
 TwoNN su (a), mediane da n = 500 a tutti i punti, tutte le sessioni: da 1,7 a 20,8; sui gemelli da 1,7 a 30,1.
 
@@ -156,4 +156,26 @@ Le permutazioni sono 200 (condizione 3_orologio, results/soglia/step3_orologio.c
 
 ## Analisi a posteriori
 
-Nessuna analisi è stata rilanciata o modificata dopo aver visto i risultati. Le precisazioni P1-P8 sono state scritte e committate prima dei calcoli (1aa7c5d).
+Nessuna analisi delle regole R8-R10 è stata rilanciata o modificata dopo aver visto i risultati. Le precisazioni P1-P8 sono state scritte e committate prima dei calcoli (1aa7c5d).
+
+### R9b · A POSTERIORI: R9 con la finestra di Theiler
+
+Chiesta da Valerio dopo aver visto R9, per controllare la lettura sulla "catena del tempo". Non ha un verdetto e non cambia R9 ("non replica"). Tra i vicini di un punto non si contano i punti dello stesso trial (per le medie: della stessa condizione) entro la finestra; finestre 0 ms, 100 ms, 200 ms, 500 ms (0 = R9: controllo riprodotto). Stessi ingressi, estrazioni e n di R9; DANCo escluso.
+
+| finestra | (a) stabile | (a) distinguibile dai gemelli | (b) stabile | (c) stabile | previsione di Altan |
+| --- | --- | --- | --- | --- | --- |
+| 0 ms | 0/12 | 11/12 | 0/12 | 0/12 | 0/12 |
+| 100 ms | 8/12 | 11/12 | 10/12 | 12/12 | 0/12 |
+| 200 ms | 2/12 | 12/12 | 3/12 | 8/12 | 0/12 |
+| 500 ms | 2/12 | 12/12 | 3/12 | 7/12 | 0/12 |
+
+Mediane da n = 500 a tutti i punti (S1 / S2 / S5):
+
+- MLE con k = 10, (a) singolo trial: 0 ms: 21,9 → 1,7 / 20,5 → 1,7 / 21,9 → 1,7; 100 ms: 38,9 → 41,5 / 39,2 → 38,9 / 39,2 → 39,8; 200 ms: 42,4 → 67,9 / 43,2 → 66,3 / 42,6 → 65,5; 500 ms: 42,6 → 68,6 / 43,6 → 67,3 / 43,1 → 66,6
+- MLE con k = 10, (b) GPFA: 0 ms: 7,5 → 1,6 / 7,0 → 1,5 / 7,6 → 1,6; 100 ms: 11,6 → 12,9 / 11,4 → 12,1 / 11,7 → 14,5; 200 ms: 13,3 → 23,6 / 13,3 → 24,6 / 12,9 → 23,8; 500 ms: 13,7 → 25,6 / 13,7 → 27,7 / 13,3 → 25,0
+- TwoNN, (a) singolo trial: 0 ms: 2,1 → 20,1 / 2,1 → 20,5 / 2,2 → 20,8; 100 ms: 34,0 → 23,2 / 32,5 → 22,1 / 33,4 → 23,2; 200 ms: 47,8 → 159,6 / 49,1 → 156,0 / 47,6 → 157,2; 500 ms: 47,4 → 164,3 / 48,9 → 164,8 / 47,6 → 162,2
+- CorrInt, (a) singolo trial: 0 ms: 19,5 → 16,9 / 20,5 → 15,3 / 20,8 → 14,9; 100 ms: 19,9 → 26,4 / 21,1 → 27,2 / 21,1 → 28,0; 200 ms: 20,1 → 26,4 / 21,1 → 27,5 / 21,1 → 28,3; 500 ms: 20,1 → 26,4 / 21,1 → 27,6 / 21,1 → 28,3
+
+Lettura: cambio relativo mediano (sulle 3 sessioni) da n = 500 a tutti i punti, MLE con k = 10 su (a): 0 ms −92%; 100 ms +1%; 200 ms +54%; 500 ms +54%. Senza finestra la stima crolla con n (la catena del tempo); con 100 ms quasi non cambia; con finestre più larghe torna a salire. Il valore a cui la stima si ferma dipende quindi dalla finestra scelta: anche così nessuna dimensione intrinseca netta. Con le finestre ≥ 100 ms CorrInt dà sui dati valori più bassi dei gemelli; MLE con k = 10 più alti con 100 ms e più bassi con 200-500 ms.
+
+Fonti: results/soglia/step9b_theiler_criteri.csv, results/soglia/step9b_theiler.csv, results/soglia/step9b_theiler.md; figura results/soglia/step9b_theiler.png.

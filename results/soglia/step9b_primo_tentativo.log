@@ -1,0 +1,14 @@
+[   0.0 min] ingressi 39, lavori da fare 1059, stime già fatte 0
+[   0.9 min]   100/1059 lavori finiti
+[   1.9 min]   200/1059 lavori finiti
+[   2.2 min]   300/1059 lavori finiti
+[   2.3 min]   400/1059 lavori finiti
+[   2.4 min]   500/1059 lavori finiti
+[   2.4 min]   600/1059 lavori finiti
+[   2.4 min]   700/1059 lavori finiti
+[   2.4 min]   800/1059 lavori finiti
+[   2.5 min]   900/1059 lavori finiti
+[   2.5 min]   1000/1059 lavori finiti
+[   2.5 min]   1059/1059 lavori finiti
+[   2.5 min] controllo w = 0 contro R9: 4236 stime su 4236, errore relativo massimo 3.6e-04
+controllo fallito (4236 stime su 4236, errore 3.6e-04): mi fermo senza registrare
