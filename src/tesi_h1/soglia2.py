@@ -267,3 +267,108 @@ def stime_job_theiler(percorso, percorso_meta, n: int, seme: int, finestre_bin) 
     st = stime_theiler(np.asarray(X[idx], float), gt[0, idx], gt[1, idx], finestre_bin)
     sec = time.time() - t0
     return [(w, s, v, sec) for (w, s), v in st.items()]
+
+
+# --------------------------------------------------------------------------------------------
+# R9, controlli a posteriori (passi 2-3): generatore con dimensione intrinseca nota
+# Regole in docs/soglia/regole_r9_controlli.md (commit 067e8f5).
+# --------------------------------------------------------------------------------------------
+GEN_T = 5507                              # bin dell'ingresso (a) di S1
+GEN_N = 160                               # canali
+GEN_UNITA = 64                            # unità della mappa tanh
+GEN_SIGMA_MS = 50                         # preprocessing (a): gaussiana 50 ms = 2,5 bin
+QUOTE_CONTROLLO = (0.167, 0.45, 0.65)     # quota FA di H1 (S1, slide 5), poi due livelli più alti
+GRIGLIA_FA = (5, 10, 15, 20, 30)          # slide 5 (soglia_step8.GRIGLIA_SMUSSATI)
+
+
+def latenti_sfera(T: int, d: int, sigma_bin: float, rng) -> np.ndarray:
+    """d + 1 segnali gaussiani smussati nel tempo (σ in bin), normalizzati punto per punto: T punti su S^d."""
+    from scipy.ndimage import gaussian_filter1d
+    Z = gaussian_filter1d(rng.standard_normal((T, d + 1)), sigma_bin, axis=0, mode="wrap")
+    return Z / np.linalg.norm(Z, axis=1, keepdims=True)
+
+
+def mappa_tanh(Z, rng, n_unita: int = GEN_UNITA, n_canali: int = GEN_N) -> np.ndarray:
+    """S = tanh(Z W + b) A, poi z-score per canale. W ~ N(0, 1)·0,7·√(d+1), b ~ U(−0,5; 0,5), A ~ N(0, 1)."""
+    m = Z.shape[1]
+    W = rng.standard_normal((m, n_unita)) * 0.7 * np.sqrt(m)
+    b = rng.uniform(-0.5, 0.5, n_unita)
+    S = np.tanh(Z @ W + b) @ rng.standard_normal((n_unita, n_canali))
+    return (S - S.mean(0)) / S.std(0)
+
+
+def zscore_canali(X) -> np.ndarray:
+    """z-score per colonna; le colonne a varianza nulla sono tolte."""
+    X = np.asarray(X, float)
+    sd = X.std(0)
+    X = X[:, sd > 0]
+    return (X - X.mean(0)) / sd[sd > 0]
+
+
+def genera_controllo(freq_hz, g: float, seme: int, d: int = 6, sigma_lat: float = 5, T: int = GEN_T) -> dict:
+    """Generatore del controllo positivo. Restituisce conteggi, tassi attesi (conteggi per bin) e S.
+    λ = freq · exp(g S − g²/2) · 0,02 s: la media di exp(g S − g²/2) è 1 se S è gaussiano standard."""
+    rng = np.random.default_rng(seme)
+    S = mappa_tanh(latenti_sfera(T, d, sigma_lat, rng), rng, n_canali=len(freq_hz))
+    lam = np.asarray(freq_hz, float) * np.exp(g * S - g ** 2 / 2) * soglia.BIN_S
+    return dict(conteggi=rng.poisson(lam).astype(float), tassi=lam, S=S)
+
+
+def preprocessa_a(X) -> np.ndarray:
+    """Preprocessing dell'ingresso (a): gaussiana σ = 50 ms (2,5 bin), z-score per canale."""
+    return zscore_canali(soglia.liscia(X, GEN_SIGMA_MS))
+
+
+def quota_fa_slide5(conteggi, n_jobs: int = 1) -> float:
+    """Quota condivisa per canale come nella slide 5: σ = 50 ms, z-score, K per cross-validation, mediana."""
+    Z = preprocessa_a(conteggi)
+    cv = soglia.fa_cv(Z, list(GRIGLIA_FA), n_jobs=n_jobs)
+    f = soglia.fa_fit(Z, GRIGLIA_FA[int(np.argmax(cv))])
+    return float(np.median(soglia.quota_canali(f)))
+
+
+def quota_vera(gen) -> float:
+    """Mediana per canale di var(tasso atteso smussato) / var(conteggi smussati)."""
+    num = soglia.liscia(gen["tassi"], GEN_SIGMA_MS).var(0)
+    den = soglia.liscia(gen["conteggi"], GEN_SIGMA_MS).var(0)
+    ok = den > 0
+    return float(np.median(num[ok] / den[ok]))
+
+
+def calibra_g(freq_hz, quota: float, sigma_lat: float, seme: int = 0, lo: float = 0.0, hi: float = 3.0,
+              tol: float = 0.005, max_iter: int = 14, n_jobs: int = 1) -> tuple:
+    """Bisezione su g perché quota_fa_slide5 sia `quota` (la quota cresce con g). Restituisce (g, quota misurata,
+    storia [(g, quota)])."""
+    storia = []
+    g = (lo + hi) / 2
+    for _ in range(max_iter):
+        g = (lo + hi) / 2
+        q = quota_fa_slide5(genera_controllo(freq_hz, g, seme, sigma_lat=sigma_lat)["conteggi"], n_jobs=n_jobs)
+        storia.append((g, q))
+        if abs(q - quota) < tol:
+            break
+        lo, hi = (g, hi) if q < quota else (lo, g)
+    g, q = min(storia, key=lambda t: abs(t[1] - quota))
+    return g, q, storia
+
+
+def dirada(X, m: int, sfasamento: int) -> np.ndarray:
+    """Un bin ogni m, a partire da `sfasamento` (0..m−1), sull'ordine delle righe."""
+    return np.asarray(X)[sfasamento::m]
+
+
+def stime_diradamento(X, m: int, stimatori=("TwoNN", "MLE10")) -> dict:
+    """{stimatore: array delle stime per sfasamento 0..m−1} con un bin ogni m."""
+    out = {s: [] for s in stimatori}
+    for o in range(m):
+        Xo = dirada(X, m, o)
+        for s in stimatori:
+            out[s].append(stima_id(Xo, s))
+    return {s: np.array(v) for s, v in out.items()}
+
+
+def lettura_diradamento(M10: float, M20: float, d: float, rapporto: float = 1.25, banda: float = 1.5) -> dict:
+    """Letture delle regole: stabile se max/min ≤ 1,25; intorno a d se M10 e M20 in [d − 1,5; d + 1,5]."""
+    stabile = max(M10, M20) / min(M10, M20) <= rapporto
+    intorno = all(d - banda <= v <= d + banda for v in (M10, M20))
+    return dict(stabile=bool(stabile), intorno=bool(intorno))
