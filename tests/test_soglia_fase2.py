@@ -190,3 +190,38 @@ def test_T25_stime_job(tmp_path):
     out = soglia2.stime_job(tmp_path / "x.npy", 500, 2, ("TwoNN", "MLE10"))
     assert [o[0] for o in out] == ["TwoNN", "MLE10"]
     assert out[0][1] == soglia2.stima_id(X[soglia2.estrazione(900, 500, 2)], "TwoNN")
+
+
+# --------------------------------------------------------------------------------------------
+# R9, controllo a posteriori con la finestra di Theiler
+# --------------------------------------------------------------------------------------------
+@pytest.mark.parametrize("D", [30, 10])
+def test_T26_theiler_zero_uguale_a_skdim(D):
+    """Con la finestra 0 le stime coincidono con skdim (stima_id), anche calcolando le distanze a blocchi."""
+    rng = np.random.default_rng(11)
+    X = rng.standard_normal((700, 6)) @ rng.standard_normal((6, D)) + 0.2 * rng.standard_normal((700, D))
+    th = soglia2.stime_theiler(X, np.zeros(700), np.arange(700), (0,), blocco=256)
+    for s in soglia2.STIMATORI_THEILER:
+        assert th[(0, s)] == pytest.approx(soglia2.stima_id(X, s), rel=1e-6)
+
+
+def test_T27_theiler_toglie_la_catena_del_tempo():
+    """40 trial × 100 bin di rumore liscio a 8 dimensioni: senza finestra MLE con k = 10 vede una curva (< 4); con
+    una finestra di 10 bin (oltre la scala dello smoothing) sale di più di 5."""
+    rng = np.random.default_rng(12)
+    Z = gaussian_filter1d(rng.standard_normal((4000, 8)), 5, axis=0) @ rng.standard_normal((8, 30))
+    g, t = np.repeat(np.arange(40), 100), np.tile(np.arange(100), 40)
+    th = soglia2.stime_theiler(Z, g, t, (0, 10))
+    assert th[(0, "MLE10")] < 4 and th[(10, "MLE10")] - th[(0, "MLE10")] > 5
+
+
+def test_T28_theiler_job(tmp_path):
+    """Il lavoro dei processi paralleli usa l'estrazione di R9 e restituisce una stima per finestra e stimatore."""
+    rng = np.random.default_rng(13)
+    X = rng.standard_normal((900, 20))
+    np.save(tmp_path / "x.npy", X)
+    np.save(tmp_path / "m.npy", np.stack([np.repeat(np.arange(9), 100), np.tile(np.arange(100), 9)]))
+    out = soglia2.stime_job_theiler(tmp_path / "x.npy", tmp_path / "m.npy", 500, 3, (0, 5))
+    assert len(out) == 2 * len(soglia2.STIMATORI_THEILER)
+    v0 = {s: v for w, s, v, _ in out if w == 0}
+    assert v0["MLE10"] == pytest.approx(soglia2.stima_id(X[soglia2.estrazione(900, 500, 3)], "MLE10"), rel=1e-6)

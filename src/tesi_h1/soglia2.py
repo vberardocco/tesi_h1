@@ -203,3 +203,67 @@ def stime_job(percorso, n: int, seme: int, stimatori) -> list:
         t = time.time()
         out.append((nome, stima_id(Xs, nome), time.time() - t))
     return out
+
+
+# --------------------------------------------------------------------------------------------
+# R9, controllo a posteriori: finestra di Theiler (Theiler 1986; notebook 03, par. 5.3)
+# --------------------------------------------------------------------------------------------
+FINESTRE_MS = (0, 100, 200, 500)          # 0 = come R9
+STIMATORI_THEILER = ("TwoNN", "MLE10", "MLE20", "CorrInt")
+
+
+def stime_theiler(X, gruppo, tempo, finestre_bin, k_max: int = 20, blocco: int = 1000) -> dict:
+    """TwoNN, MLE di Levina-Bickel (k = 10, 20) e correlation dimension (k1 = 10, k2 = 20) con la finestra di
+    Theiler: tra i vicini di un punto non si contano i punti dello stesso gruppo (trial, o condizione per le medie)
+    a distanza nel tempo ≤ w bin. Stesse formule di skdim 0.5.0 (con w = 0 i valori coincidono con stima_id).
+    Distanze calcolate a blocchi di righe, per stare nella memoria. Restituisce {(w, stimatore): stima}."""
+    import skdim
+    from sklearn.metrics import pairwise_distances
+    X = np.asarray(X, float)
+    g, t = np.asarray(gruppo), np.asarray(tempo)
+    n = len(X)
+    knn = {w: np.empty((n, k_max)) for w in finestre_bin}
+
+    def blocchi():
+        for i0 in range(0, n, blocco):
+            r = np.arange(i0, min(i0 + blocco, n))
+            D = pairwise_distances(X[r], X)
+            for w in finestre_bin:
+                Dw = D.copy()
+                if w > 0:
+                    Dw[(g[r, None] == g[None, :]) & (np.abs(t[r, None] - t[None, :]) <= w)] = np.inf
+                Dw[np.arange(len(r)), r] = np.inf                   # il punto stesso
+                yield w, r, Dw
+
+    for w, r, Dw in blocchi():
+        knn[w][r] = np.sort(np.partition(Dw, k_max - 1, axis=1)[:, :k_max], axis=1)
+    raggi = {w: (np.median(knn[w][:, 9]), np.median(knn[w][:, 19])) for w in finestre_bin}
+    conte = {w: np.zeros(2) for w in finestre_bin}
+    for w, r, Dw in blocchi():
+        conte[w] += [(Dw < raggi[w][0]).sum(), (Dw < raggi[w][1]).sum()]
+    out = {}
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        for w in finestre_bin:
+            K = knn[w]
+            out[(w, "TwoNN")] = float(skdim.id.TwoNN(discard_fraction=0.1, dist=True).fit(K[:, :2]).dimension_)
+            for k in (10, 20):
+                Rs = K[:, :k]
+                out[(w, f"MLE{k}")] = float(np.mean((k - 1) / np.log(Rs[:, -1:] / Rs).sum(1)))
+            r1, r2 = raggi[w]
+            s1, s2 = conte[w]
+            out[(w, "CorrInt")] = float((np.log(s2 / n ** 2) - np.log(s1 / n ** 2)) / np.log(r2 / r1))
+    return out
+
+
+def stime_job_theiler(percorso, percorso_meta, n: int, seme: int, finestre_bin) -> list:
+    """Un lavoro del controllo con la finestra di Theiler: stessa estrazione di R9 (estrazione(n_tot, n, seme)).
+    percorso_meta: .npy 2 × n_tot con gruppo e tempo (in bin) di ogni punto. Restituisce [(w, stimatore, stima, s)]."""
+    import time
+    X = np.load(percorso, mmap_mode="r")
+    gt = np.load(percorso_meta)
+    idx = estrazione(len(X), n, seme)
+    t0 = time.time()
+    st = stime_theiler(np.asarray(X[idx], float), gt[0, idx], gt[1, idx], finestre_bin)
+    sec = time.time() - t0
+    return [(w, s, v, sec) for (w, s), v in st.items()]
