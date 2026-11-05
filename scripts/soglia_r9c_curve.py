@@ -120,7 +120,7 @@ def calcola():
     gia = set()
     if STIME.exists():
         for r in map(json.loads, STIME.read_text().splitlines()):
-            gia.add((r["id"], r["curva"], r["x"]))
+            gia.add((r["id"], r["curva"], -1 if r["curva"] == "theiler" else r["x"]))   # Theiler: un lavoro per tutti i w
     todo = [(ds, c, x) for ds in datasets() for c, x in lavori(ds) if (ds["id"], c, x) not in gia]
     log(f"lavori da fare: {len(todo)} (già fatti: {len(gia)})")
     with ProcessPoolExecutor(N_PROC) as ex, open(STIME, "a") as f:
