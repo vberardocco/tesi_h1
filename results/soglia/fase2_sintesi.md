@@ -1,19 +1,19 @@
 # Fase 2 · Sintesi per le slide (R8-R10 e verifica del p di R7)
 
-Generato da scripts/soglia_fase2_sintesi.py (commit 1d1b1ea). Regole e precisazioni P1-P8: docs/soglia/regole_decisione.md, commit 1aa7c5d (prima dei calcoli). Codice dei calcoli: commit 880a3fc. Tutti i numeri con i bin di FALCON, salvo dove è scritto "bin legacy". Percorsi relativi a ~/tesi_h1_work/ (copia in ~/tesi_h1_git/).
+Generato da scripts/soglia_fase2_sintesi.py (commit 9821d43). Regole e precisazioni P1-P8: docs/soglia/regole_decisione.md, commit 1aa7c5d (prima dei calcoli). Codice dei calcoli: commit 880a3fc. Tutti i numeri con i bin di FALCON, salvo dove è scritto "bin legacy". Percorsi relativi a ~/tesi_h1_work/ (copia in ~/tesi_h1_git/).
 
 ## In evidenza: risultati che vanno contro la tesi
 
 - **R10: la struttura non lineare delle medie per condizione è spiegata dalle covarianze marginali** (p = 0,495 / 0,614 / 0,950): il vantaggio di Isomap non supera il nullo TME (results/soglia/step10_tme.csv).
 - **Validazione del TME e lettura della regola.** Con la precisazione P3 (5% sulle covarianze attese, fissata prima dei risultati) il TME è valido: errore 0,000% / 0,000% / 0,000%. Se invece il 5% si applicasse alla media dei 100 surrogati, la validazione fallirebbe sui neuroni (10,0% / 9,6% / 9,3%) e R10 sarebbe "inapplicabile". L'errore della media viene dal campionamento (100 surrogati), non dall'adattamento (results/soglia/step10_tme.csv).
-- **R9: non replica** — la previsione di Altan torna in 0 celle su 15. (a) è instabile in 15 celle su 15, come previsto; ma (b) è instabile in 15, (c) in 12, e (a) è distinguibile dai gemelli in 14 (con TwoNN e CorrInt di 6-9 unità, con MLE e DANCo di 0,2 o meno). Stime stabili solo in: DANCo su (c), S1 1,8, S2 1,8, S5 1,8. Su (c) lo stesso valore viene dai surrogati TME (tabella sotto). La frase "nessuna dimensione intrinseca netta" regge, la previsione dichiarata no (dettaglio sotto e in results/soglia/step9_iddim.md).
+- **R9: previsione P2 non confermata** — La previsione P2, che abbiamo derivato da Altan 2021, non è confermata in nessuna delle 15 celle (5 stimatori × 3 sessioni). (a) è instabile in 15 celle su 15, come previsto; ma (b) è instabile in 15, (c) in 12, e (a) è distinguibile dai gemelli in 14 (con TwoNN e CorrInt di 6-9 unità, con MLE e DANCo di 0,2 o meno). Stime stabili solo in: DANCo su (c), S1 1,8, S2 1,8, S5 1,8. Su (c) lo stesso valore viene dai surrogati TME (tabella sotto). La frase "nessuna dimensione intrinseca netta" regge, la previsione dichiarata no (dettaglio sotto e in results/soglia/step9_iddim.md).
 
 ## Verdetti
 
 | Regola | Verdetto |
 | --- | --- |
 | R8 · Parallel Analysis e preprocessing | esistenza robusta |
-| R9 · dimensione intrinseca (Altan) | non replica |
+| R9 · dimensione intrinseca (previsione P2, derivata da Altan) | previsione P2 non confermata |
 | R10 · nullo TME per la struttura non lineare | spiegata dalle marginali |
 | R7 · verifica del p | 200 permutazioni (non 99): nessun rilancio, verdetto invariato (sì) |
 
@@ -59,7 +59,7 @@ Senza nullo (descrittivo). Fonte: results/soglia/step8_quota.csv.
 
 ## R9 · Stimatori di dimensione intrinseca (alla Altan 2021)
 
-**Verdetto: non replica** (la previsione — (a) instabile e non distinguibile dai gemelli, (b) e (c) stabili — torna in 0 celle stimatore × sessione su 15). DANCo: 5 estrazioni per n (riduzione P7).
+**Verdetto: previsione P2 non confermata.** La previsione P2, che abbiamo derivato da Altan 2021, non è confermata in nessuna delle 15 celle (5 stimatori × 3 sessioni). La previsione: (a) instabile e non distinguibile dai gemelli, (b) e (c) stabili. La MLE usa la variante di Levina-Bickel (media delle stime locali, `comb="mean"`), circa il 10% sopra MacKay-Ghahramani su dati puliti (verifica_id.md). DANCo: 5 estrazioni per n (riduzione P7).
 
 Numeri per la slide, con tutti i punti (S1 / S2 / S5):
 
@@ -150,7 +150,7 @@ Le permutazioni sono 200 (condizione 3_orologio, results/soglia/step3_orologio.c
 
 - Isomap sul singolo trial, d = 3: +3,6 contro −9,6 (gemello migliore −5,3) → +5,3 / +6,2 / +0,9 contro −9,2 / −9,7 / −9,0 (gemello migliore −5,3 / −8,3 / −5,8), S1 / S2 / S5 (results/soglia/step10_singolo.csv);
 - curva della figura (d = 1-10, S1): dati +4,7 / +3,4 / +5,3 / +4,1 / +2,4 / +2,3 / +0,8 / +0,3 / −0,6 / −1,0; gemelli (media) −4,3 / −7,2 / −9,2 / −11,6 / −12,9 / −14,2 / −15,4 / −15,9 / −16,5 / −17,2;
-- TwoNN "da 7,5 a 67,7, uguale sul gemello" → R9: TwoNN su (a) da 1,7 a 20,8, gemelli da 1,7 a 30,1; verdetto R9 "non replica" (results/soglia/step9_iddim.csv, results/soglia/step9_criteri.csv). Il setup cambia: 160 canali invece di 25 PC, nessuna finestra di Theiler, estrazioni di n punti;
+- TwoNN "da 7,5 a 67,7, uguale sul gemello" → R9: TwoNN su (a) da 1,7 a 20,8, gemelli da 1,7 a 30,1; verdetto R9 "previsione P2 non confermata" (results/soglia/step9_iddim.csv, results/soglia/step9_criteri.csv). Il setup cambia: 160 canali invece di 25 PC, nessuna finestra di Theiler, estrazioni di n punti;
 - nuovo: medie per condizione contro il nullo TME, Isomap − PCA a d = 3 +8,1 / +4,5 / +0,1, p = 0,495 / 0,614 / 0,950; verdetto R10 "spiegata dalle marginali" (results/soglia/step10_tme.csv);
 - messaggio della slide ("C'è struttura non lineare, ma modesta"): sul singolo trial i dati battono i 5 gemelli in 3 sessioni su 3; sulle medie per condizione il vantaggio di Isomap è spiegato dalle covarianze marginali (R10). Il messaggio va precisato: la struttura non lineare sul singolo trial supera un nullo gaussiano, quella delle medie per condizione non supera il TME.
 
@@ -160,7 +160,7 @@ Nessuna analisi delle regole R8-R10 è stata rilanciata o modificata dopo aver v
 
 ### R9b · A POSTERIORI: R9 con la finestra di Theiler
 
-Chiesta da Valerio dopo aver visto R9, per controllare la lettura sulla "catena del tempo". Non ha un verdetto e non cambia R9 ("non replica"). Tra i vicini di un punto non si contano i punti dello stesso trial (per le medie: della stessa condizione) entro la finestra; finestre 0 ms, 100 ms, 200 ms, 500 ms (0 = R9: controllo riprodotto). Stessi ingressi, estrazioni e n di R9; DANCo escluso.
+Chiesta da Valerio dopo aver visto R9, per controllare la lettura sulla "catena del tempo". Non ha un verdetto e non cambia R9 ("previsione P2 non confermata"). Tra i vicini di un punto non si contano i punti dello stesso trial (per le medie: della stessa condizione) entro la finestra; finestre 0 ms, 100 ms, 200 ms, 500 ms (0 = R9: controllo riprodotto). Stessi ingressi, estrazioni e n di R9; DANCo escluso.
 
 | finestra | (a) stabile | (a) distinguibile dai gemelli | (b) stabile | (c) stabile | previsione di Altan |
 | --- | --- | --- | --- | --- | --- |
