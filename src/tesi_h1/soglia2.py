@@ -277,7 +277,7 @@ GEN_T = 5507                              # bin dell'ingresso (a) di S1
 GEN_N = 160                               # canali
 GEN_UNITA = 64                            # unità della mappa tanh
 GEN_SIGMA_MS = 50                         # preprocessing (a): gaussiana 50 ms = 2,5 bin
-QUOTE_CONTROLLO = (0.167, 0.45, 0.65)     # quota FA di H1 (S1, slide 5), poi due livelli più alti
+QUOTE_CONTROLLO = (0.167, 0.45, 0.58)     # quota FA di H1 (S1, slide 5), 0,45, massimo raggiungibile (0,65 non lo è)
 GRIGLIA_FA = (5, 10, 15, 20, 30)          # slide 5 (soglia_step8.GRIGLIA_SMUSSATI)
 
 

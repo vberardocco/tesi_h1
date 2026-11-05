@@ -1,9 +1,10 @@
 """R9 · controlli per la dimensione intrinseca (passo 3), ANALISI A POSTERIORI: non cambia R9.
 
-Regole scritte prima dei calcoli: docs/soglia/regole_r9_controlli.md (commit 067e8f5). Generatore e letture in
+Regole scritte prima dei calcoli: docs/soglia/regole_r9_controlli.md (commit 067e8f5), con la modifica a posteriori
+(opzione 1) scritta prima delle curve: decide solo il livello 0,167; il terzo livello è il massimo raggiungibile (0,58). Generatore e letture in
 src/tesi_h1/soglia2.py; g calibrato da scripts/soglia_r9c_calibra.py (soglia_cache/r9c/calibrazione.json).
 Dataset: H1 ingresso (a) in S1, S2, S5; i 5 gemelli di R9 per sessione; il controllo senza rumore (tassi attesi, al
-g di ogni livello) e con rumore (Poisson) alle quote 0,167 / 0,45 / 0,65; σ_lat 5 e 10 bin; 3 semi.
+g di ogni livello) e con rumore (Poisson) alle quote 0,167 / 0,45 / 0,58 (massimo raggiungibile); σ_lat 5 e 10 bin; 3 semi.
 Curve: diradamento (m = 1, 2, 5, 10, 20, tutti gli sfasamenti), campionamento casuale (n come R9, 10 estrazioni),
 Theiler (tutti i punti, w = 0-40 bin; gruppo = trial per H1 e gemelli). Stimatori TwoNN e MLE10.
 Ogni stima finita va in soglia_cache/r9c/stime.jsonl: rilanciando lo script si riparte da lì.
@@ -163,7 +164,7 @@ def letture(rias):
         sens = {(q, sl): lett(f"senza_rumore_q{q}_s{sl}") for sl in SIGMI_LAT for q in soglia2.QUOTE_CONTROLLO}
         ctrl = {(q, sl): lett(f"rumore_q{q}_s{sl}") for sl in SIGMI_LAT for q in soglia2.QUOTE_CONTROLLO}
         h1 = {s: lett(f"h1_{s}") for s in SESS}
-        sens_ok = all(v["stabile"] and v["intorno"] for v in sens.values())
+        sens_ok = all(sens[(0.167, sl)]["stabile"] and sens[(0.167, sl)]["intorno"] for sl in SIGMI_LAT)
         c167 = [ctrl[(0.167, sl)] for sl in SIGMI_LAT]
         ctrl_ok = all(v["stabile"] and v["intorno"] for v in c167)
         h1_ok = any(v["stabile"] and v["intorno"] for v in h1.values())
@@ -252,13 +253,15 @@ def main():
                         for sm in SEMI]) for k, c in CAL.items()}
     md = ["# R9 · Controlli per la dimensione intrinseca — ANALISI A POSTERIORI", "",
           f"Commit {results.code_version()[0]}. Regole: docs/soglia/regole_r9_controlli.md (commit 067e8f5, prima dei "
-          "calcoli). Non cambia R9: la previsione P2, che abbiamo derivato da Altan 2021, non è confermata in nessuna "
+          "calcoli; modifica a posteriori \"opzione 1\" prima delle curve: decide solo il livello 0,167, il terzo livello è "
+          "il massimo raggiungibile 0,58 al posto di 0,65, T2 sulle mediane dei semi). Non cambia R9: la previsione P2, che abbiamo derivato da Altan 2021, non è confermata in nessuna "
           "delle 15 celle (5 stimatori × 3 sessioni).", "",
           f"Calibrazione (seme 0): {cal}.", "",
           "Quota vera del generatore (var del tasso atteso smussato / var dei conteggi smussati, mediana sui canali, "
           "mediana sui 3 semi): " + "; ".join(f"quota {virgola(CAL[k]['quota'], 3)}, σ_lat {CAL[k]['sigma_lat']}: "
                                               f"{virgola(v, 3)}" for k, v in qv.items()) + ".", "",
-          f"**Sensibilità** (controllo senza rumore stabile e intorno a 6 per TwoNN e MLE10): "
+          f"**Sensibilità** (controllo senza rumore al g del livello 0,167, stabile e intorno a 6 per TwoNN e MLE10, "
+          "entrambi i σ_lat): "
           f"{'sì' if sens_ok else 'NO'}.", "",
           f"**Frase**: {frase}.", "",
           "## Letture (diradamento, mediane a m = 10 e m = 20)", "",

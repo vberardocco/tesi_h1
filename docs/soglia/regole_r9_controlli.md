@@ -76,3 +76,20 @@ Frasi possibili:
 
 Uscite: `results/soglia/r9_controlli.csv` e `.md`, `results/soglia/r9_curve.png`; righe in `h1_runs.csv` (chiavi come
 in `soglia_step9b.py`, condition `9c_*`). Niente push senza chiedere; il deck non si tocca senza OK.
+
+## Modifica a posteriori (5/11, prima delle curve sui dati veri; scelta di Valerio, "opzione 1")
+
+Motivo: con il generatore committato (3176d14) due condizioni scritte sopra non si possono rispettare.
+- La quota FA della slide 5 non supera ~0,59: sale con g fino a g ≈ 1,4 (0,587 con σ_lat 5, 0,574 con σ_lat 10) e poi
+  scende (0,44 e 0,20 a g = 2; soglia_cache/r9c/scan_g.json). La quota vera arriva invece a 0,65 già a g ≈ 1,05.
+- T2 per seme fallisce: al livello 0,45 MLE10 7,6-8,1; al livello 0,167 con σ_lat 5 MLE10 7,51 in un seme (soglia 7,5).
+  Il controllo senza rumore dipende da g (curvatura di exp(g S)); la MLE di Levina-Bickel sta ~10% sopra MacKay-Ghahramani.
+
+Cosa cambia:
+1. **Livelli**: 0,167 (H1) e 0,45 come prima; il terzo livello, 0,65, è sostituito dal **massimo raggiungibile**,
+   chiamato 0,58, con g = 1,4 fisso per entrambi i σ_lat (quota FA misurata 0,587 e 0,574, seme 0). T1 vale per i tre.
+2. **Decide solo il livello di H1 (0,167)**: le frasi A e B lo usavano già. 0,45 e 0,58 sono descrittivi.
+3. **T2 e T3** si controllano solo al g del livello 0,167, sulle **mediane sui 3 semi** a m = 10 e m = 20 (come la regola
+   di sensibilità), non seme per seme. Il valore per seme di 7,51 (MLE10, σ_lat 5) si dichiara.
+4. **Sensibilità**: il controllo senza rumore al g del livello 0,167, stabile e intorno a 6 per TwoNN e MLE10, per
+   entrambi i σ_lat. Il controllo senza rumore agli altri g si riporta, senza effetto sulle letture.
