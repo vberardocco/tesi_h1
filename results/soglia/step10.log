@@ -1,0 +1,48 @@
+[  0.1 min] controllo legacy S1 (1106 punti): dati +3.58 (atteso +3.6), gemelli_media -9.55 (atteso -9.6), gemelli_max -5.35 (atteso -5.3)
+[  0.2 min] S1 singolo trial (1099 punti): dati +5.27, gemelli media -9.23 [-13.54, -5.29]
+[  0.3 min] S1 TME (50, 160, 16): obiettivo 1.9e-15, iterazioni 50, atteso_T 0.00%, atteso_N 0.00%, atteso_C 0.00%, media_T 4.53%, singolo_T 23.06%, media_N 9.96%, singolo_N 78.69%, media_C 5.64%, singolo_C 43.87% -> valida
+[  0.5 min] S1 TME: dati +8.09, nullo mediana +8.04 [95° +18.56], p 0.495
+[  0.6 min] S2 singolo trial (1037 punti): dati +6.24, gemelli media -9.74 [-10.62, -8.28]
+[  0.7 min] S2 TME (50, 166, 16): obiettivo 9.0e-16, iterazioni 53, atteso_T 0.00%, atteso_N 0.00%, atteso_C 0.00%, media_T 4.69%, singolo_T 26.09%, media_N 9.60%, singolo_N 76.61%, media_C 6.13%, singolo_C 46.67% -> valida
+[  1.0 min] S2 TME: dati +4.50, nullo mediana +6.58 [95° +21.63], p 0.614
+[  1.1 min] S5 singolo trial (1137 punti): dati +0.87, gemelli media -9.01 [-10.67, -5.83]
+[  1.1 min] S5 TME (50, 165, 16): obiettivo 1.1e-15, iterazioni 58, atteso_T 0.00%, atteso_N 0.00%, atteso_C 0.00%, media_T 4.44%, singolo_T 22.93%, media_N 9.28%, singolo_N 75.21%, media_C 5.25%, singolo_C 42.40% -> valida
+[  1.4 min] S5 TME: dati +0.09, nullo mediana +12.45 [95° +27.54], p 0.950
+[  1.4 min] R10: spiegata dalle marginali
+[  1.4 min] figure salvate
+# Fase 2 · R10 · Nullo TME per la struttura non lineare
+
+Commit 880a3fc. Regole: docs/soglia/regole_decisione.md (commit 1aa7c5d), precisazioni P3-P5. TME: src/tesi_h1/tme.py, porting del codice MATLAB ufficiale (github.com/gamaleldin/TME), tipo TNC.
+
+**Nota.** Per costruzione il TME conserva la covarianza tra neuroni, quindi conserva anche lo spettro PCA. Per questo non serve a testare la dimensionalità lineare, ma solo ciò che va oltre le covarianze marginali. Qui si usa per la struttura non lineare della slide 8.
+
+## Validazione dei surrogati (errore relativo di Frobenius sulle covarianze marginali)
+
+| Sessione | T × N × C | attesa: tempo / neuroni / condizioni | media di 100 surrogati | singolo surrogato (mediana) | valida |
+| --- | --- | --- | --- | --- | --- |
+| S1 | 50 × 160 × 16 | 0,000% / 0,000% / 0,000% | 4,5% / 10,0% / 5,6% | 23,1% / 78,7% / 43,9% | sì |
+| S2 | 50 × 166 × 16 | 0,000% / 0,000% / 0,000% | 4,7% / 9,6% / 6,1% | 26,1% / 76,6% / 46,7% | sì |
+| S5 | 50 × 165 × 16 | 0,000% / 0,000% / 0,000% | 4,4% / 9,3% / 5,3% | 22,9% / 75,2% / 42,4% | sì |
+
+Il criterio del 5% (P3) si applica alle covarianze attese della distribuzione adattata. La media dei surrogati e il singolo surrogato si allontanano per il solo rumore di campionamento (i surrogati sono centrati sul tensore delle medie dei dati, M.TNC).
+
+## Statistica: vantaggio Isomap − PCA a d = 3 sulle medie per condizione
+
+| Sessione | dati | nullo TME: mediana [95° percentile; max] | p |
+| --- | --- | --- | --- |
+| S1 | +8,1 | +8,0 [+18,6; +24,0] | 0,495 |
+| S2 | +4,5 | +6,6 [+21,6; +32,6] | 0,614 |
+| S5 | +0,1 | +12,5 [+27,5; +45,0] | 0,950 |
+
+**R10**: spiegata dalle marginali.
+
+## Singolo trial con i bin di FALCON (aggiorna +3,6 e −9,6 della slide 8)
+
+| Sessione | punti | dati, d = 3 | gemelli, media [min, max] | gemelli sotto i dati |
+| --- | --- | --- | --- | --- |
+| S1 | 1099 | +5,3 | −9,2 [−13,5, −5,3] | 5 su 5 |
+| S2 | 1037 | +6,2 | −9,7 [−10,6, −8,3] | 5 su 5 |
+| S5 | 1137 | +0,9 | −9,0 [−10,7, −5,8] | 5 su 5 |
+
+Controllo con i bin legacy in S1 (1106 punti) contro il notebook 03: dati +3,58 (atteso +3,6), gemelli media −9,55 (atteso −9,6), gemello migliore −5,35 (atteso −5,3): riprodotto.
+[  1.4 min] fine
