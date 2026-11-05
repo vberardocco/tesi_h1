@@ -121,14 +121,25 @@ if any(sv < len(gem_cols) for sv in sotto) or (d3.dati <= 0).any():
                   f"gemelli {tre(gem3.mean(1), segno=True)}; gemelli sotto i dati {' / '.join(str(int(x)) for x in sotto)} "
                   f"su {len(gem_cols)}. Il numero della slide 8 (+3,6, bin legacy, solo S1) non si ripete uguale in tutte "
                   f"le sessioni ({F10S}).")
+stab = [(r.stimatore, k, r.sessione, getattr(r, f"{k}_tutti")) for r in c9.itertuples() for k in "abc"
+        if getattr(r, f"{k}_stabile")]
+if not stab:
+    stabili_txt = "Nessuno stimatore dà una dimensione stabile su nessun ingresso."
+else:
+    gruppi = {}
+    for s_, k_, ses, val in stab:
+        gruppi.setdefault((s_, k_), []).append((ses, val))
+    stabili_txt = "Stime stabili solo in: " + "; ".join(
+        f"{s_} su ({k_}), {', '.join(f'{ses} {v(val)}' for ses, val in g)}" for (s_, k_), g in gruppi.items()) + "."
+    if any(k_ == "c" for _, k_, _, _ in stab):
+        stabili_txt += " Su (c) lo stesso valore viene dai surrogati TME (tabella sotto)."
 if not replica:
     contro.append(f"**R9: {v9}** — la previsione di Altan torna in {int(c9.previsione_altan.sum())} celle su "
                   f"{len(c9)}. (a) è instabile in {int((~c9.a_stabile).sum())} celle su {len(c9)}, come previsto; ma "
                   f"(b) è instabile in {int((~c9.b_stabile).sum())}, (c) in {int((~c9.c_stabile).sum())}, e (a) è "
                   f"distinguibile dai gemelli in {int(c9.a_distinguibile.sum())} (con TwoNN e CorrInt di 6-9 unità, con "
-                  "MLE e DANCo di 0,2 o meno). Nessuno stimatore dà una dimensione stabile su nessun ingresso: la frase "
-                  "\"nessuna dimensione intrinseca netta\" regge, la previsione dichiarata no (dettaglio sotto e in "
-                  "results/soglia/step9_iddim.md).")
+                  "MLE e DANCo di 0,2 o meno). " + stabili_txt + " La frase \"nessuna dimensione intrinseca netta\" regge, la "
+                  "previsione dichiarata no (dettaglio sotto e in results/soglia/step9_iddim.md).")
 
 L = ["# Fase 2 · Sintesi per le slide (R8-R10 e verifica del p di R7)", "",
      f"Generato da scripts/soglia_fase2_sintesi.py (commit {results.code_version()[0]}). Regole e precisazioni P1-P8: "
