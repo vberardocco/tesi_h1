@@ -142,8 +142,7 @@ def riassunto():
     st = st.merge(meta, on="id")
     st.to_csv(OUT / "r9_controlli_stime.csv", index=False)
     # mediane: per H1 e gemelli per dataset; per i controlli su ripetizioni e semi insieme
-    st["gruppo"] = np.where(st.tipo.isin(["h1", "gemello"]), st.id,
-                            st.tipo + "_q" + st.quota.astype(str) + "_s" + st.sigma_lat.astype(str))
+    st["gruppo"] = np.where(st.tipo.isin(["h1", "gemello"]), st.id, st.id.str.rsplit("_", n=1).str[0])   # senza il seme
     rias = (st.groupby(["gruppo", "tipo", "sessione", "quota", "sigma_lat", "curva", "x", "stimatore"], dropna=False)
             .stima.agg(mediana="median", minimo="min", massimo="max", n="size").reset_index())
     rias.to_csv(OUT / "r9_controlli.csv", index=False)
