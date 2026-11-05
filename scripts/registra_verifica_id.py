@@ -22,6 +22,6 @@ metriche = {
 }
 metriche["repo_coincide"] = float(metriche["righe_diverse"] == 0)
 results.log_run(metriche, esperimento="soglia", method="TwoNN+MLE10", latent_dim=None, decoder=None,
-                session=None, bins=None, split=None, condition="9_verifica_stimatori_id", fold=None,
+                session=None, bins="falcon", split="sessione", condition="9_verifica_stimatori_id", fold=None,
                 k_shot=None, H_ms=None, seed=0)
 print(metriche)
