@@ -347,7 +347,7 @@ if F9B.exists():
           + ". Senza finestra la stima crolla con n (la catena del tempo); con 100 ms quasi non cambia; con finestre più "
           "larghe torna a salire. Il valore a cui la stima si ferma dipende quindi dalla finestra scelta: anche così "
           "nessuna dimensione intrinseca netta. Con le finestre ≥ 100 ms CorrInt dà sui dati valori più bassi dei "
-          "gemelli; MLE più alti con 100 ms e più bassi con 200-500 ms.", "",
+          "gemelli; MLE con k = 10 più alti con 100 ms e più bassi con 200-500 ms.", "",
           "Fonti: results/soglia/step9b_theiler_criteri.csv, results/soglia/step9b_theiler.csv, "
           "results/soglia/step9b_theiler.md; figura results/soglia/step9b_theiler.png."]
 (R / "fase2_sintesi.md").write_text("\n".join(L) + "\n")
