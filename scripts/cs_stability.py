@@ -245,7 +245,7 @@ def figure(T, P, draws):
         col = pal.color("ridge_channels") if name == "canali" else pal.color("FA")
         g = X.groupby("ddays")[f"S_{name}"].mean()
         ax.scatter(X.ddays + (0.25 if name == "FA_k15" else -0.25), X[f"S_{name}"], s=5, color=col, alpha=0.25, lw=0)
-        ax.plot(g.index, g.values, "-o", ms=3, color=col, label=lab)
+        ax.plot(g.index, g.values, "-s" if name == "FA_k15" else "--h", ms=4, color=col, label=lab)
     ax.axhline(1, color=pal.INK2, lw=0.8, ls="--")
     ax.set_xlabel("distanza tra i giorni (giorni)", color=pal.INK2, fontsize=9)
     ax.set_ylabel("somiglianza normalizzata Ŝ = r̄ / C", color=pal.INK2, fontsize=9)
@@ -256,7 +256,8 @@ def figure(T, P, draws):
     ax.hist(Dr, bins=40, color=pal.NEUTRAL, alpha=0.7, label="basi casuali uniformi (15)")
     for name, lab in (("canali", "canali"), ("FA_k15", "FA (15)")):
         col = pal.color("ridge_channels") if name == "canali" else pal.color("FA")
-        ax.axvline(T["families"][name]["D"], color=col, lw=2, label=f"{lab}: D = {T['families'][name]['D']:.3f}")
+        ax.axvline(T["families"][name]["D"], color=col, lw=2, ls="-" if name == "FA_k15" else "--",
+                   label=f"{lab}: D = {T['families'][name]['D']:.3f}")
     ax.set_xlabel("D (media di Ŝ tra giorni diversi)", color=pal.INK2, fontsize=9)
     ax.legend(frameon=False, fontsize=8)
     pal.style_axes(ax)

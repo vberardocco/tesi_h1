@@ -177178,3 +177178,336 @@ soglia,,,,,falcon,sessione,9b_theiler_controllo,,,,,errore_max_w0_MLE20,9.749288
 soglia,,,,,falcon,sessione,9b_theiler_controllo,,,,,errore_max_w0_TwoNN,6.9561594339283316e-15,2026-11-05T19:11:00,f71600a,~/tesi_h1_git/scripts/soglia_step9b.py
 soglia,,,,,falcon,sessione,9b_theiler_controllo,,,,,corrint_stime_diverse_1e6,26.0,2026-11-05T19:11:00,f71600a,~/tesi_h1_git/scripts/soglia_step9b.py
 soglia,,,,,falcon,sessione,9b_theiler_controllo,,,,,stime_confrontate,4236.0,2026-11-05T19:11:00,f71600a,~/tesi_h1_git/scripts/soglia_step9b.py
+soglia,TwoNN+MLE10,,,,falcon,sessione,9_verifica_stimatori_id,,,,0,righe,21.0,2026-11-05T20:27:12,2634253,~/tesi_h1_git/scripts/registra_verifica_id.py
+soglia,TwoNN+MLE10,,,,falcon,sessione,9_verifica_stimatori_id,,,,0,righe_diverse,0.0,2026-11-05T20:27:12,2634253,~/tesi_h1_git/scripts/registra_verifica_id.py
+soglia,TwoNN+MLE10,,,,falcon,sessione,9_verifica_stimatori_id,,,,0,twonn_diverse,0.0,2026-11-05T20:27:12,2634253,~/tesi_h1_git/scripts/registra_verifica_id.py
+soglia,TwoNN+MLE10,,,,falcon,sessione,9_verifica_stimatori_id,,,,0,mle_diverse,0.0,2026-11-05T20:27:12,2634253,~/tesi_h1_git/scripts/registra_verifica_id.py
+soglia,TwoNN+MLE10,,,,falcon,sessione,9_verifica_stimatori_id,,,,0,righe_diverse_test1,0.0,2026-11-05T20:27:12,2634253,~/tesi_h1_git/scripts/registra_verifica_id.py
+soglia,TwoNN+MLE10,,,,falcon,sessione,9_verifica_stimatori_id,,,,0,righe_diverse_test2,0.0,2026-11-05T20:27:12,2634253,~/tesi_h1_git/scripts/registra_verifica_id.py
+soglia,TwoNN+MLE10,,,,falcon,sessione,9_verifica_stimatori_id,,,,0,repo_coincide,1.0,2026-11-05T20:27:12,2634253,~/tesi_h1_git/scripts/registra_verifica_id.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.167, σ_lat 5",,,,,M10,6.669154939792624,2026-11-05T22:48:46,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.167, σ_lat 5",,,,,M20,6.616655111792938,2026-11-05T22:48:46,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.167, σ_lat 5",,,,,stabile,1.0,2026-11-05T22:48:46,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.167, σ_lat 5",,,,,intorno_6,1.0,2026-11-05T22:48:46,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.45, σ_lat 5",,,,,M10,7.0893575536091475,2026-11-05T22:48:46,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.45, σ_lat 5",,,,,M20,7.021721023237283,2026-11-05T22:48:46,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.45, σ_lat 5",,,,,stabile,1.0,2026-11-05T22:48:46,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.45, σ_lat 5",,,,,intorno_6,1.0,2026-11-05T22:48:46,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.58, σ_lat 5",,,,,M10,7.5391172388963215,2026-11-05T22:48:46,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.58, σ_lat 5",,,,,M20,7.446910212402992,2026-11-05T22:48:46,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.58, σ_lat 5",,,,,stabile,1.0,2026-11-05T22:48:46,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.58, σ_lat 5",,,,,intorno_6,0.0,2026-11-05T22:48:46,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.167, σ_lat 10",,,,,M10,5.654324960401605,2026-11-05T22:48:46,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.167, σ_lat 10",,,,,M20,6.452980269778701,2026-11-05T22:48:46,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.167, σ_lat 10",,,,,stabile,1.0,2026-11-05T22:48:46,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.167, σ_lat 10",,,,,intorno_6,1.0,2026-11-05T22:48:46,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.45, σ_lat 10",,,,,M10,5.814106554646379,2026-11-05T22:48:46,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.45, σ_lat 10",,,,,M20,6.706159273514408,2026-11-05T22:48:46,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.45, σ_lat 10",,,,,stabile,1.0,2026-11-05T22:48:46,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.45, σ_lat 10",,,,,intorno_6,1.0,2026-11-05T22:48:46,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.58, σ_lat 10",,,,,M10,5.989843692374022,2026-11-05T22:48:46,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.58, σ_lat 10",,,,,M20,7.098418103868473,2026-11-05T22:48:46,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.58, σ_lat 10",,,,,stabile,1.0,2026-11-05T22:48:46,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.58, σ_lat 10",,,,,intorno_6,1.0,2026-11-05T22:48:46,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.167, σ_lat 5",,,,,M10,45.56366614988555,2026-11-05T22:48:46,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.167, σ_lat 5",,,,,M20,43.35459708274813,2026-11-05T22:48:46,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.167, σ_lat 5",,,,,stabile,1.0,2026-11-05T22:48:46,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.167, σ_lat 5",,,,,intorno_6,0.0,2026-11-05T22:48:46,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.45, σ_lat 5",,,,,M10,25.867523819681843,2026-11-05T22:48:47,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.45, σ_lat 5",,,,,M20,24.675284330977277,2026-11-05T22:48:47,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.45, σ_lat 5",,,,,stabile,1.0,2026-11-05T22:48:47,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.45, σ_lat 5",,,,,intorno_6,0.0,2026-11-05T22:48:47,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.58, σ_lat 5",,,,,M10,16.266146008089553,2026-11-05T22:48:47,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.58, σ_lat 5",,,,,M20,16.007141469904603,2026-11-05T22:48:47,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.58, σ_lat 5",,,,,stabile,1.0,2026-11-05T22:48:47,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.58, σ_lat 5",,,,,intorno_6,0.0,2026-11-05T22:48:47,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.167, σ_lat 10",,,,,M10,44.37061943378286,2026-11-05T22:48:47,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.167, σ_lat 10",,,,,M20,42.270840143000314,2026-11-05T22:48:47,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.167, σ_lat 10",,,,,stabile,1.0,2026-11-05T22:48:47,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.167, σ_lat 10",,,,,intorno_6,0.0,2026-11-05T22:48:47,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.45, σ_lat 10",,,,,M10,23.30883442229854,2026-11-05T22:48:47,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.45, σ_lat 10",,,,,M20,22.628031021654166,2026-11-05T22:48:47,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.45, σ_lat 10",,,,,stabile,1.0,2026-11-05T22:48:47,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.45, σ_lat 10",,,,,intorno_6,0.0,2026-11-05T22:48:47,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.58, σ_lat 10",,,,,M10,14.297938871054775,2026-11-05T22:48:47,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.58, σ_lat 10",,,,,M20,15.079789015476504,2026-11-05T22:48:47,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.58, σ_lat 10",,,,,stabile,1.0,2026-11-05T22:48:47,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.58, σ_lat 10",,,,,intorno_6,0.0,2026-11-05T22:48:47,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,9c_H1 S1,,,,,M10,41.929505242460166,2026-11-05T22:48:47,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,9c_H1 S1,,,,,M20,42.650992630808176,2026-11-05T22:48:47,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,9c_H1 S1,,,,,stabile,1.0,2026-11-05T22:48:47,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,9c_H1 S1,,,,,intorno_6,0.0,2026-11-05T22:48:47,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,9c_H1 S2,,,,,M10,41.689771393608424,2026-11-05T22:48:47,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,9c_H1 S2,,,,,M20,42.55658337169683,2026-11-05T22:48:47,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,9c_H1 S2,,,,,stabile,1.0,2026-11-05T22:48:47,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,9c_H1 S2,,,,,intorno_6,0.0,2026-11-05T22:48:47,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,9c_H1 S5,,,,,M10,39.97212848577257,2026-11-05T22:48:47,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,9c_H1 S5,,,,,M20,40.56241062723226,2026-11-05T22:48:47,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,9c_H1 S5,,,,,stabile,1.0,2026-11-05T22:48:47,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,9c_H1 S5,,,,,intorno_6,0.0,2026-11-05T22:48:47,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.167, σ_lat 5",,,,,M10,7.347493792896529,2026-11-05T22:48:47,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.167, σ_lat 5",,,,,M20,7.289756317384752,2026-11-05T22:48:47,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.167, σ_lat 5",,,,,stabile,1.0,2026-11-05T22:48:47,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.167, σ_lat 5",,,,,intorno_6,1.0,2026-11-05T22:48:47,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.45, σ_lat 5",,,,,M10,7.918539031207205,2026-11-05T22:48:47,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.45, σ_lat 5",,,,,M20,7.940184846225382,2026-11-05T22:48:47,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.45, σ_lat 5",,,,,stabile,1.0,2026-11-05T22:48:47,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.45, σ_lat 5",,,,,intorno_6,0.0,2026-11-05T22:48:47,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.58, σ_lat 5",,,,,M10,8.570001035047987,2026-11-05T22:48:48,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.58, σ_lat 5",,,,,M20,8.800192390522655,2026-11-05T22:48:48,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.58, σ_lat 5",,,,,stabile,1.0,2026-11-05T22:48:48,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.58, σ_lat 5",,,,,intorno_6,0.0,2026-11-05T22:48:48,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.167, σ_lat 10",,,,,M10,6.474928601655995,2026-11-05T22:48:48,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.167, σ_lat 10",,,,,M20,7.246418181598269,2026-11-05T22:48:48,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.167, σ_lat 10",,,,,stabile,1.0,2026-11-05T22:48:48,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.167, σ_lat 10",,,,,intorno_6,1.0,2026-11-05T22:48:48,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.45, σ_lat 10",,,,,M10,6.924000802410449,2026-11-05T22:48:48,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.45, σ_lat 10",,,,,M20,7.833200764383497,2026-11-05T22:48:48,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.45, σ_lat 10",,,,,stabile,1.0,2026-11-05T22:48:48,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.45, σ_lat 10",,,,,intorno_6,0.0,2026-11-05T22:48:48,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.58, σ_lat 10",,,,,M10,7.538902158846147,2026-11-05T22:48:48,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.58, σ_lat 10",,,,,M20,8.733028104352837,2026-11-05T22:48:48,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.58, σ_lat 10",,,,,stabile,1.0,2026-11-05T22:48:48,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.58, σ_lat 10",,,,,intorno_6,0.0,2026-11-05T22:48:48,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.167, σ_lat 5",,,,,M10,43.23263175551449,2026-11-05T22:48:48,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.167, σ_lat 5",,,,,M20,39.30451900679476,2026-11-05T22:48:48,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.167, σ_lat 5",,,,,stabile,1.0,2026-11-05T22:48:48,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.167, σ_lat 5",,,,,intorno_6,0.0,2026-11-05T22:48:48,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.45, σ_lat 5",,,,,M10,23.823935615906628,2026-11-05T22:48:48,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.45, σ_lat 5",,,,,M20,21.953824751044447,2026-11-05T22:48:48,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.45, σ_lat 5",,,,,stabile,1.0,2026-11-05T22:48:48,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.45, σ_lat 5",,,,,intorno_6,0.0,2026-11-05T22:48:48,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.58, σ_lat 5",,,,,M10,16.641112303813014,2026-11-05T22:48:48,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.58, σ_lat 5",,,,,M20,15.931448197427587,2026-11-05T22:48:48,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.58, σ_lat 5",,,,,stabile,1.0,2026-11-05T22:48:48,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.58, σ_lat 5",,,,,intorno_6,0.0,2026-11-05T22:48:48,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.167, σ_lat 10",,,,,M10,42.29739431585822,2026-11-05T22:48:48,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.167, σ_lat 10",,,,,M20,39.25166423414091,2026-11-05T22:48:48,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.167, σ_lat 10",,,,,stabile,1.0,2026-11-05T22:48:48,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.167, σ_lat 10",,,,,intorno_6,0.0,2026-11-05T22:48:48,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.45, σ_lat 10",,,,,M10,21.88301279140061,2026-11-05T22:48:48,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.45, σ_lat 10",,,,,M20,20.941363473012398,2026-11-05T22:48:48,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.45, σ_lat 10",,,,,stabile,1.0,2026-11-05T22:48:48,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.45, σ_lat 10",,,,,intorno_6,0.0,2026-11-05T22:48:48,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.58, σ_lat 10",,,,,M10,14.797066304632342,2026-11-05T22:48:49,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.58, σ_lat 10",,,,,M20,15.1240436543724,2026-11-05T22:48:49,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.58, σ_lat 10",,,,,stabile,1.0,2026-11-05T22:48:49,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.58, σ_lat 10",,,,,intorno_6,0.0,2026-11-05T22:48:49,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,9c_H1 S1,,,,,M10,41.33718097102858,2026-11-05T22:48:49,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,9c_H1 S1,,,,,M20,39.019976868477116,2026-11-05T22:48:49,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,9c_H1 S1,,,,,stabile,1.0,2026-11-05T22:48:49,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,9c_H1 S1,,,,,intorno_6,0.0,2026-11-05T22:48:49,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,9c_H1 S2,,,,,M10,40.787997884156994,2026-11-05T22:48:49,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,9c_H1 S2,,,,,M20,39.16685817221595,2026-11-05T22:48:49,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,9c_H1 S2,,,,,stabile,1.0,2026-11-05T22:48:49,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,9c_H1 S2,,,,,intorno_6,0.0,2026-11-05T22:48:49,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,9c_H1 S5,,,,,M10,40.47304351753062,2026-11-05T22:48:49,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,9c_H1 S5,,,,,M20,38.16596933435049,2026-11-05T22:48:49,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,9c_H1 S5,,,,,stabile,1.0,2026-11-05T22:48:49,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,9c_H1 S5,,,,,intorno_6,0.0,2026-11-05T22:48:49,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN+MLE10,,,,falcon,sessione,9c_verdetto,,,,,sensibilita_ok,1.0,2026-11-05T22:48:49,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN+MLE10,,,,falcon,sessione,9c_verdetto,,,,,frase_A,0.0,2026-11-05T22:48:49,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN+MLE10,,,,falcon,sessione,9c_verdetto,,,,,frase_B,1.0,2026-11-05T22:48:49,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN+MLE10,,,,falcon,sessione,9c_verdetto,,,,,h1_dentro_gemelli_quota,0.029411764705882353,2026-11-05T22:48:49,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN+MLE10,,,,falcon,sessione,9c_verdetto,,,,,minuti,3.1901190678278604,2026-11-05T22:48:49,0b68fc8,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.167, σ_lat 5",,,,,M10,6.669154939792624,2026-11-05T22:49:07,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.167, σ_lat 5",,,,,M20,6.616655111792938,2026-11-05T22:49:07,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.167, σ_lat 5",,,,,stabile,1.0,2026-11-05T22:49:07,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.167, σ_lat 5",,,,,intorno_6,1.0,2026-11-05T22:49:07,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.45, σ_lat 5",,,,,M10,7.0893575536091475,2026-11-05T22:49:07,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.45, σ_lat 5",,,,,M20,7.021721023237283,2026-11-05T22:49:07,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.45, σ_lat 5",,,,,stabile,1.0,2026-11-05T22:49:07,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.45, σ_lat 5",,,,,intorno_6,1.0,2026-11-05T22:49:07,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.58, σ_lat 5",,,,,M10,7.5391172388963215,2026-11-05T22:49:07,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.58, σ_lat 5",,,,,M20,7.446910212402992,2026-11-05T22:49:07,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.58, σ_lat 5",,,,,stabile,1.0,2026-11-05T22:49:07,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.58, σ_lat 5",,,,,intorno_6,0.0,2026-11-05T22:49:07,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.167, σ_lat 10",,,,,M10,5.654324960401605,2026-11-05T22:49:08,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.167, σ_lat 10",,,,,M20,6.452980269778701,2026-11-05T22:49:08,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.167, σ_lat 10",,,,,stabile,1.0,2026-11-05T22:49:08,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.167, σ_lat 10",,,,,intorno_6,1.0,2026-11-05T22:49:08,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.45, σ_lat 10",,,,,M10,5.814106554646379,2026-11-05T22:49:08,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.45, σ_lat 10",,,,,M20,6.706159273514408,2026-11-05T22:49:08,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.45, σ_lat 10",,,,,stabile,1.0,2026-11-05T22:49:08,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.45, σ_lat 10",,,,,intorno_6,1.0,2026-11-05T22:49:08,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.58, σ_lat 10",,,,,M10,5.989843692374022,2026-11-05T22:49:08,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.58, σ_lat 10",,,,,M20,7.098418103868473,2026-11-05T22:49:08,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.58, σ_lat 10",,,,,stabile,1.0,2026-11-05T22:49:08,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_senza rumore, g di q 0.58, σ_lat 10",,,,,intorno_6,1.0,2026-11-05T22:49:08,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.167, σ_lat 5",,,,,M10,45.56366614988555,2026-11-05T22:49:08,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.167, σ_lat 5",,,,,M20,43.35459708274813,2026-11-05T22:49:08,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.167, σ_lat 5",,,,,stabile,1.0,2026-11-05T22:49:08,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.167, σ_lat 5",,,,,intorno_6,0.0,2026-11-05T22:49:08,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.45, σ_lat 5",,,,,M10,25.867523819681843,2026-11-05T22:49:08,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.45, σ_lat 5",,,,,M20,24.675284330977277,2026-11-05T22:49:08,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.45, σ_lat 5",,,,,stabile,1.0,2026-11-05T22:49:08,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.45, σ_lat 5",,,,,intorno_6,0.0,2026-11-05T22:49:08,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.58, σ_lat 5",,,,,M10,16.266146008089553,2026-11-05T22:49:08,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.58, σ_lat 5",,,,,M20,16.007141469904603,2026-11-05T22:49:08,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.58, σ_lat 5",,,,,stabile,1.0,2026-11-05T22:49:08,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.58, σ_lat 5",,,,,intorno_6,0.0,2026-11-05T22:49:08,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.167, σ_lat 10",,,,,M10,44.37061943378286,2026-11-05T22:49:08,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.167, σ_lat 10",,,,,M20,42.270840143000314,2026-11-05T22:49:08,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.167, σ_lat 10",,,,,stabile,1.0,2026-11-05T22:49:08,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.167, σ_lat 10",,,,,intorno_6,0.0,2026-11-05T22:49:08,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.45, σ_lat 10",,,,,M10,23.30883442229854,2026-11-05T22:49:08,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.45, σ_lat 10",,,,,M20,22.628031021654166,2026-11-05T22:49:08,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.45, σ_lat 10",,,,,stabile,1.0,2026-11-05T22:49:08,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.45, σ_lat 10",,,,,intorno_6,0.0,2026-11-05T22:49:08,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.58, σ_lat 10",,,,,M10,14.297938871054775,2026-11-05T22:49:08,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.58, σ_lat 10",,,,,M20,15.079789015476504,2026-11-05T22:49:08,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.58, σ_lat 10",,,,,stabile,1.0,2026-11-05T22:49:08,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,"9c_rumore, quota 0.58, σ_lat 10",,,,,intorno_6,0.0,2026-11-05T22:49:08,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,9c_H1 S1,,,,,M10,41.929505242460166,2026-11-05T22:49:09,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,9c_H1 S1,,,,,M20,42.650992630808176,2026-11-05T22:49:09,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,9c_H1 S1,,,,,stabile,1.0,2026-11-05T22:49:09,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,9c_H1 S1,,,,,intorno_6,0.0,2026-11-05T22:49:09,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,9c_H1 S2,,,,,M10,41.689771393608424,2026-11-05T22:49:09,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,9c_H1 S2,,,,,M20,42.55658337169683,2026-11-05T22:49:09,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,9c_H1 S2,,,,,stabile,1.0,2026-11-05T22:49:09,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,9c_H1 S2,,,,,intorno_6,0.0,2026-11-05T22:49:09,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,9c_H1 S5,,,,,M10,39.97212848577257,2026-11-05T22:49:09,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,9c_H1 S5,,,,,M20,40.56241062723226,2026-11-05T22:49:09,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,9c_H1 S5,,,,,stabile,1.0,2026-11-05T22:49:09,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN,,,,falcon,sessione,9c_H1 S5,,,,,intorno_6,0.0,2026-11-05T22:49:09,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.167, σ_lat 5",,,,,M10,7.347493792896529,2026-11-05T22:49:09,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.167, σ_lat 5",,,,,M20,7.289756317384752,2026-11-05T22:49:09,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.167, σ_lat 5",,,,,stabile,1.0,2026-11-05T22:49:09,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.167, σ_lat 5",,,,,intorno_6,1.0,2026-11-05T22:49:09,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.45, σ_lat 5",,,,,M10,7.918539031207205,2026-11-05T22:49:09,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.45, σ_lat 5",,,,,M20,7.940184846225382,2026-11-05T22:49:09,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.45, σ_lat 5",,,,,stabile,1.0,2026-11-05T22:49:09,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.45, σ_lat 5",,,,,intorno_6,0.0,2026-11-05T22:49:09,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.58, σ_lat 5",,,,,M10,8.570001035047987,2026-11-05T22:49:09,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.58, σ_lat 5",,,,,M20,8.800192390522655,2026-11-05T22:49:09,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.58, σ_lat 5",,,,,stabile,1.0,2026-11-05T22:49:09,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.58, σ_lat 5",,,,,intorno_6,0.0,2026-11-05T22:49:09,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.167, σ_lat 10",,,,,M10,6.474928601655995,2026-11-05T22:49:09,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.167, σ_lat 10",,,,,M20,7.246418181598269,2026-11-05T22:49:09,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.167, σ_lat 10",,,,,stabile,1.0,2026-11-05T22:49:09,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.167, σ_lat 10",,,,,intorno_6,1.0,2026-11-05T22:49:09,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.45, σ_lat 10",,,,,M10,6.924000802410449,2026-11-05T22:49:09,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.45, σ_lat 10",,,,,M20,7.833200764383497,2026-11-05T22:49:09,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.45, σ_lat 10",,,,,stabile,1.0,2026-11-05T22:49:09,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.45, σ_lat 10",,,,,intorno_6,0.0,2026-11-05T22:49:09,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.58, σ_lat 10",,,,,M10,7.538902158846147,2026-11-05T22:49:09,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.58, σ_lat 10",,,,,M20,8.733028104352837,2026-11-05T22:49:09,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.58, σ_lat 10",,,,,stabile,1.0,2026-11-05T22:49:09,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_senza rumore, g di q 0.58, σ_lat 10",,,,,intorno_6,0.0,2026-11-05T22:49:09,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.167, σ_lat 5",,,,,M10,43.23263175551449,2026-11-05T22:49:09,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.167, σ_lat 5",,,,,M20,39.30451900679476,2026-11-05T22:49:09,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.167, σ_lat 5",,,,,stabile,1.0,2026-11-05T22:49:09,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.167, σ_lat 5",,,,,intorno_6,0.0,2026-11-05T22:49:09,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.45, σ_lat 5",,,,,M10,23.823935615906628,2026-11-05T22:49:10,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.45, σ_lat 5",,,,,M20,21.953824751044447,2026-11-05T22:49:10,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.45, σ_lat 5",,,,,stabile,1.0,2026-11-05T22:49:10,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.45, σ_lat 5",,,,,intorno_6,0.0,2026-11-05T22:49:10,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.58, σ_lat 5",,,,,M10,16.641112303813014,2026-11-05T22:49:10,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.58, σ_lat 5",,,,,M20,15.931448197427587,2026-11-05T22:49:10,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.58, σ_lat 5",,,,,stabile,1.0,2026-11-05T22:49:10,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.58, σ_lat 5",,,,,intorno_6,0.0,2026-11-05T22:49:10,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.167, σ_lat 10",,,,,M10,42.29739431585822,2026-11-05T22:49:10,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.167, σ_lat 10",,,,,M20,39.25166423414091,2026-11-05T22:49:10,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.167, σ_lat 10",,,,,stabile,1.0,2026-11-05T22:49:10,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.167, σ_lat 10",,,,,intorno_6,0.0,2026-11-05T22:49:10,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.45, σ_lat 10",,,,,M10,21.88301279140061,2026-11-05T22:49:10,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.45, σ_lat 10",,,,,M20,20.941363473012398,2026-11-05T22:49:10,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.45, σ_lat 10",,,,,stabile,1.0,2026-11-05T22:49:10,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.45, σ_lat 10",,,,,intorno_6,0.0,2026-11-05T22:49:10,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.58, σ_lat 10",,,,,M10,14.797066304632342,2026-11-05T22:49:10,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.58, σ_lat 10",,,,,M20,15.1240436543724,2026-11-05T22:49:10,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.58, σ_lat 10",,,,,stabile,1.0,2026-11-05T22:49:10,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,"9c_rumore, quota 0.58, σ_lat 10",,,,,intorno_6,0.0,2026-11-05T22:49:10,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,9c_H1 S1,,,,,M10,41.33718097102858,2026-11-05T22:49:10,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,9c_H1 S1,,,,,M20,39.019976868477116,2026-11-05T22:49:10,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,9c_H1 S1,,,,,stabile,1.0,2026-11-05T22:49:10,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,9c_H1 S1,,,,,intorno_6,0.0,2026-11-05T22:49:10,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,9c_H1 S2,,,,,M10,40.787997884156994,2026-11-05T22:49:10,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,9c_H1 S2,,,,,M20,39.16685817221595,2026-11-05T22:49:10,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,9c_H1 S2,,,,,stabile,1.0,2026-11-05T22:49:10,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,9c_H1 S2,,,,,intorno_6,0.0,2026-11-05T22:49:10,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,9c_H1 S5,,,,,M10,40.47304351753062,2026-11-05T22:49:10,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,9c_H1 S5,,,,,M20,38.16596933435049,2026-11-05T22:49:10,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,9c_H1 S5,,,,,stabile,1.0,2026-11-05T22:49:10,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,MLE10,,,,falcon,sessione,9c_H1 S5,,,,,intorno_6,0.0,2026-11-05T22:49:10,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN+MLE10,,,,falcon,sessione,9c_verdetto,,,,,sensibilita_ok,1.0,2026-11-05T22:49:10,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN+MLE10,,,,falcon,sessione,9c_verdetto,,,,,frase_A,0.0,2026-11-05T22:49:10,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN+MLE10,,,,falcon,sessione,9c_verdetto,,,,,frase_B,1.0,2026-11-05T22:49:10,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN+MLE10,,,,falcon,sessione,9c_verdetto,,,,,h1_dentro_gemelli_quota,0.029411764705882353,2026-11-05T22:49:10,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+soglia,TwoNN+MLE10,,,,falcon,sessione,9c_verdetto,,,,,minuti,0.07839046716690064,2026-11-05T22:49:10,6246958,~/tesi_h1_git/scripts/soglia_r9c_curve.py
+canali_sottospazio,channels,170,,,falcon,S0-S2_modello_blocchi3,A_stabilita,,3,,0,D,0.6342925173591041,2026-11-06T12:20:51,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,channels,170,,,falcon,S0-S2_modello_blocchi3,A_stabilita,,3,,0,C,0.12321215019071817,2026-11-06T12:20:51,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,channels,170,,,falcon,S0-S2_modello_blocchi3,A_stabilita,,3,,0,rbar_diff_day,0.07815254491369865,2026-11-06T12:20:51,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,FA,15,,,falcon,S0-S2_modello_blocchi3,A_stabilita,,3,,0,D,0.7014416389427474,2026-11-06T12:20:51,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,FA,15,,,falcon,S0-S2_modello_blocchi3,A_stabilita,,3,,0,C,0.32107451398477455,2026-11-06T12:20:51,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,FA,15,,,falcon,S0-S2_modello_blocchi3,A_stabilita,,3,,0,rbar_diff_day,0.2252150333122263,2026-11-06T12:20:51,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,FA,5,,,falcon,S0-S2_modello_blocchi3,A_stabilita,,3,,0,D,0.7268900760444126,2026-11-06T12:20:51,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,FA,5,,,falcon,S0-S2_modello_blocchi3,A_stabilita,,3,,0,C,0.4829958299331146,2026-11-06T12:20:51,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,FA,5,,,falcon,S0-S2_modello_blocchi3,A_stabilita,,3,,0,rbar_diff_day,0.3510848755492159,2026-11-06T12:20:51,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,FA_CCA,15,,,falcon,S0-S2_modello_blocchi3,A_stabilita,,3,,0,D,0.8490453142802704,2026-11-06T12:20:51,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,FA_CCA,15,,,falcon,S0-S2_modello_blocchi3,A_stabilita,,3,,0,C,0.07000784526991535,2026-11-06T12:20:51,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,FA_CCA,15,,,falcon,S0-S2_modello_blocchi3,A_stabilita,,3,,0,rbar_diff_day,0.05943983298927984,2026-11-06T12:20:51,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,caso_unif,15,,,falcon,S0-S2_modello_blocchi3,A_stabilita,,3,,0,D_median,0.5227995505740304,2026-11-06T12:20:51,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,caso_unif,15,,,falcon,S0-S2_modello_blocchi3,A_stabilita,,3,,0,D_p5,0.44060146631451175,2026-11-06T12:20:51,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,caso_unif,15,,,falcon,S0-S2_modello_blocchi3,A_stabilita,,3,,0,D_p95,0.5982845849061452,2026-11-06T12:20:51,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,caso_unif,15,,,falcon,S0-S2_modello_blocchi3,A_stabilita,,3,,0,C_median,0.18554959000019314,2026-11-06T12:20:51,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,caso_unif,15,,,falcon,S0-S2_modello_blocchi3,A_stabilita,,3,,0,rbar_diff_day_median,0.09646309036375546,2026-11-06T12:20:51,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,caso_cov,15,,,falcon,S0-S2_modello_blocchi3,A_stabilita,,3,,0,D_median,0.5704180140611781,2026-11-06T12:20:51,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,caso_cov,15,,,falcon,S0-S2_modello_blocchi3,A_stabilita,,3,,0,D_p5,0.49755064121510256,2026-11-06T12:20:51,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,caso_cov,15,,,falcon,S0-S2_modello_blocchi3,A_stabilita,,3,,0,D_p95,0.6413066819671234,2026-11-06T12:20:51,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,caso_cov,15,,,falcon,S0-S2_modello_blocchi3,A_stabilita,,3,,0,C_median,0.2172495468346106,2026-11-06T12:20:51,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,caso_cov,15,,,falcon,S0-S2_modello_blocchi3,A_stabilita,,3,,0,rbar_diff_day_median,0.12422355278462499,2026-11-06T12:20:51,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,caso_unif_k5,5,,,falcon,S0-S2_modello_blocchi3,A_stabilita,,3,,0,D_median,0.5176474272268843,2026-11-06T12:20:52,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,caso_unif_k5,5,,,falcon,S0-S2_modello_blocchi3,A_stabilita,,3,,0,D_p5,0.3640899146566192,2026-11-06T12:20:52,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,caso_unif_k5,5,,,falcon,S0-S2_modello_blocchi3,A_stabilita,,3,,0,D_p95,0.6645952397938297,2026-11-06T12:20:52,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,caso_unif_k5,5,,,falcon,S0-S2_modello_blocchi3,A_stabilita,,3,,0,C_median,0.17930563910877229,2026-11-06T12:20:52,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,caso_unif_k5,5,,,falcon,S0-S2_modello_blocchi3,A_stabilita,,3,,0,rbar_diff_day_median,0.09288634109381055,2026-11-06T12:20:52,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,FA_meno_canali,15,,,falcon,S0-S2_modello_blocchi3,A_test,,3,,0,diff,0.06714912158364328,2026-11-06T12:20:52,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,FA_meno_canali,15,,,falcon,S0-S2_modello_blocchi3,A_test,,3,,0,ci_lo,0.007150685244164601,2026-11-06T12:20:52,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,FA_meno_canali,15,,,falcon,S0-S2_modello_blocchi3,A_test,,3,,0,ci_hi,0.1202044134206996,2026-11-06T12:20:52,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,FA_meno_canali,15,,,falcon,S0-S2_modello_blocchi3,A_test,,3,,0,p_vs_caso_unif,0.000999000999000999,2026-11-06T12:20:52,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,FA_meno_canali,15,,,falcon,S0-S2_modello_blocchi3,A_test,,3,,0,diff_k5,0.0925975586853085,2026-11-06T12:20:52,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,FA_meno_canali,15,,,falcon,S0-S2_modello_blocchi3,A_test,,3,,0,p_vs_caso_unif_k5,0.003996003996003996,2026-11-06T12:20:52,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,FA_meno_canali,15,,,falcon,S0-S2_modello_blocchi3,A_test,,3,,0,p_vs_caso_cov,0.001998001998001998,2026-11-06T12:20:52,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,PCA_meno_ridge_channels,,,,falcon,heldout,B_zero_shot,,,,0,mean_delta,0.1534414035933358,2026-11-06T12:20:52,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,PCA_meno_ridge_channels,,,,falcon,heldout,B_zero_shot,,,,0,slope_per_day,-0.007257992128183788,2026-11-06T12:20:52,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,PCA_meno_ridge_channels,,,,falcon,heldout,B_zero_shot,,,,0,ci_lo,-0.033706675034491596,2026-11-06T12:20:52,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,PCA_meno_ridge_channels,,,,falcon,heldout,B_zero_shot,,,,0,ci_hi,0.011286468279195596,2026-11-06T12:20:52,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,PCA_meno_ridge_channels,,,,falcon,heldout,B_zero_shot,,,,0,spearman_rho,-0.2657887169768753,2026-11-06T12:20:52,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,PCA_meno_ridge_channels,,,,falcon,heldout,B_zero_shot,,,,0,p,0.35726427357264273,2026-11-06T12:20:52,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,PCA_meno_ridge_channels,,,,falcon,heldout,B_zero_shot,,,,0,p_holm,1.0,2026-11-06T12:20:52,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,FA_meno_ridge_channels,,,,falcon,heldout,B_zero_shot,,,,0,mean_delta,0.11146420240402215,2026-11-06T12:20:52,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,FA_meno_ridge_channels,,,,falcon,heldout,B_zero_shot,,,,0,slope_per_day,-0.0031972966984018555,2026-11-06T12:20:52,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,FA_meno_ridge_channels,,,,falcon,heldout,B_zero_shot,,,,0,ci_lo,-0.030739823561064226,2026-11-06T12:20:52,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,FA_meno_ridge_channels,,,,falcon,heldout,B_zero_shot,,,,0,ci_hi,0.01600017010451791,2026-11-06T12:20:52,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,FA_meno_ridge_channels,,,,falcon,heldout,B_zero_shot,,,,0,spearman_rho,-0.14175398238766682,2026-11-06T12:20:52,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,FA_meno_ridge_channels,,,,falcon,heldout,B_zero_shot,,,,0,p,0.6277372262773723,2026-11-06T12:20:52,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,FA_meno_ridge_channels,,,,falcon,heldout,B_zero_shot,,,,0,p_holm,1.0,2026-11-06T12:20:52,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,LFADS_meno_ridge_channels,,,,falcon,heldout,B_zero_shot,,,,0,mean_delta,0.17830669596081683,2026-11-06T12:20:52,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,LFADS_meno_ridge_channels,,,,falcon,heldout,B_zero_shot,,,,0,slope_per_day,-0.007251251645229907,2026-11-06T12:20:52,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,LFADS_meno_ridge_channels,,,,falcon,heldout,B_zero_shot,,,,0,ci_lo,-0.031122703134689015,2026-11-06T12:20:52,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,LFADS_meno_ridge_channels,,,,falcon,heldout,B_zero_shot,,,,0,ci_hi,0.009173510912014075,2026-11-06T12:20:52,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,LFADS_meno_ridge_channels,,,,falcon,heldout,B_zero_shot,,,,0,spearman_rho,-0.3721042037676254,2026-11-06T12:20:52,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,LFADS_meno_ridge_channels,,,,falcon,heldout,B_zero_shot,,,,0,p,0.18918108189181082,2026-11-06T12:20:52,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,LFADS_meno_ridge_channels,,,,falcon,heldout,B_zero_shot,,,,0,p_holm,1.0,2026-11-06T12:20:52,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,PCA_meno_ridge_channels,,,,falcon,heldout,B_recenter,,,,0,mean_delta,-0.029821996177945835,2026-11-06T12:20:52,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,PCA_meno_ridge_channels,,,,falcon,heldout,B_recenter,,,,0,slope_per_day,0.002110874892531575,2026-11-06T12:20:52,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,PCA_meno_ridge_channels,,,,falcon,heldout,B_recenter,,,,0,ci_lo,-0.010273901521188811,2026-11-06T12:20:52,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,PCA_meno_ridge_channels,,,,falcon,heldout,B_recenter,,,,0,ci_hi,0.009269491395064331,2026-11-06T12:20:52,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,PCA_meno_ridge_channels,,,,falcon,heldout,B_recenter,,,,0,spearman_rho,0.13289435848843764,2026-11-06T12:20:52,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,PCA_meno_ridge_channels,,,,falcon,heldout,B_recenter,,,,0,p,0.6579342065793421,2026-11-06T12:20:52,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,PCA_meno_ridge_channels,,,,falcon,heldout,B_recenter,,,,0,p_holm,1.0,2026-11-06T12:20:52,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,FA_meno_ridge_channels,,,,falcon,heldout,B_recenter,,,,0,mean_delta,-0.10010623506137303,2026-11-06T12:20:53,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,FA_meno_ridge_channels,,,,falcon,heldout,B_recenter,,,,0,slope_per_day,0.0006562158777997225,2026-11-06T12:20:53,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,FA_meno_ridge_channels,,,,falcon,heldout,B_recenter,,,,0,ci_lo,-0.01707490159822454,2026-11-06T12:20:53,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,FA_meno_ridge_channels,,,,falcon,heldout,B_recenter,,,,0,ci_hi,0.010901406378138297,2026-11-06T12:20:53,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,FA_meno_ridge_channels,,,,falcon,heldout,B_recenter,,,,0,spearman_rho,0.07973661509306258,2026-11-06T12:20:53,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,FA_meno_ridge_channels,,,,falcon,heldout,B_recenter,,,,0,p,0.7883211678832117,2026-11-06T12:20:53,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,FA_meno_ridge_channels,,,,falcon,heldout,B_recenter,,,,0,p_holm,1.0,2026-11-06T12:20:53,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,LFADS_meno_ridge_channels,,,,falcon,heldout,B_recenter,,,,0,mean_delta,-0.019882991200401684,2026-11-06T12:20:53,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,LFADS_meno_ridge_channels,,,,falcon,heldout,B_recenter,,,,0,slope_per_day,0.0021802246014832917,2026-11-06T12:20:53,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,LFADS_meno_ridge_channels,,,,falcon,heldout,B_recenter,,,,0,ci_lo,-0.010705193967791345,2026-11-06T12:20:53,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,LFADS_meno_ridge_channels,,,,falcon,heldout,B_recenter,,,,0,ci_hi,0.009801657218792793,2026-11-06T12:20:53,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,LFADS_meno_ridge_channels,,,,falcon,heldout,B_recenter,,,,0,spearman_rho,0.09745586289152094,2026-11-06T12:20:53,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,LFADS_meno_ridge_channels,,,,falcon,heldout,B_recenter,,,,0,p,0.752024797520248,2026-11-06T12:20:53,0656bad,~/tesi_h1_git/scripts/cs_stability.py
+canali_sottospazio,LFADS_meno_ridge_channels,,,,falcon,heldout,B_recenter,,,,0,p_holm,1.0,2026-11-06T12:20:53,0656bad,~/tesi_h1_git/scripts/cs_stability.py
