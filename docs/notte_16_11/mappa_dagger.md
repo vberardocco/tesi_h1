@@ -14,6 +14,12 @@ cap. 6 (1 volta); nessuno nel tab Abstract/App. (la Tabella C.3 ha "with our fir
 tab Checks (la nota "Valori con †" lo nomina a parole). Nel doc X, tab Sources and notes: il "†" nella frase iniziale e
 in 7 righe della tabella "Numero → file". La ricerca di "dagger" nel doc X va rifatta al Passo 4 (blocchi di codice).
 
+Struttura del doc X (letta il 16/11 alle 17:40): ogni sezione è **un solo blocco di codice** con il LaTeX della
+sezione, il † è scritto `$^\dagger$` (nel segno meno: `$-0.0181^\dagger$`). Cap. 5 (rev 8): 5.1 `mnrw6kfzxm8.1083`,
+5.3 `.11434`, 5.4 `.14125`, 5.6 `.22691`, 5.7 `.26154`, 5.8 `.33073` (5.2, 5.5, 5.9 nei blocchi intermedi, da
+rileggere). Cap. 6 (rev 8): apertura `.108`, 6.1 `.900`, 6.2 `.3011`, 6.3 `.5262`, 6.4 `.7360`, 6.5 `.9585`, 6.6
+`.10760`. Didascalie e tabelle stanno dentro gli stessi blocchi (`\caption{…}`, `tabular`).
+
 ## A · I 28 † (cap. 5 e cap. 6)
 
 | # | blocco (L) | frase com'è (parte con †) | vecchio → nuovo | fonte del nuovo | esito | frase proposta |
