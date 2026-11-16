@@ -54,10 +54,13 @@ permessi l'ha negato, non ho insistito. Li può chiudere l'utente con `kill 2047
 | 1 run lungo (04_rep_estesa) | ~17:41 | | coda 70539 | logs/04_rep_estesa.log, .celle.log |
 | 1.1 figure tesi da results/soglia (3 _en) | 16:47 | 16:55 | - | - |
 
-## Dove sono (17:40)
+## Dove sono (21:35)
 
-- Run lungo in coda (04_rep_estesa), poi le copie per le figure. Comando di attesa in background su
-  `fine/04_rep_estesa.*` (5400 s; se scade senza file, rilanciarlo).
-- Prove cancellate (cache 2,6 GB, pkl 0,8 GB): disco 8,5 GB liberi alle 17:38.
-- Quando il 04 finisce: Passo 2 (tabelle.py --estesa, confronta_uscite.py contro 04_rep.out.ipynb fino al §13.4,
-  verdetti, registro, proposta); intanto la coda fa nb03 e rep02_S1 (Passo 4 e figura 5.1).
+- Run lungo dalle 17:40:53: celle fino al §13.4 e §7-§8 fatte entro le 18:55; §13.5 18:55-19:40; §14a 19:42-21:11;
+  §14b dalle 21:11. Stima di fine verso l'1:30 (§14b ~1 h 20, controlli 12 min, §14c 35 min, §14d 2 h).
+- 19:10: il comando di attesa è scaduto (90 min) senza file di fine, come previsto; dalle 19:10 alle 21:32 la sessione
+  è rimasta ferma per il limite d'uso (il run ha continuato da solo). Alle 21:33 rilanciato con wait_fine_disco.sh
+  (esce anche se il disco scende sotto 2,2 GB).
+- Disco 3,7 GB liberi alle 21:32 (7,0 alle 19:10): 1,5 GB di modelli nuovi in cache_04 finora (1603 file), swap a
+  11 GB. Il kernel del notebook tiene ~5 GB. I sei processi orfani del 27/10 segnalati prima non ci sono più; ce ne
+  sono altri 12 dello stesso 27/10 (PID 20457 20458 20631-20634 20936 20937 21065-21068, ~3,6 GB).

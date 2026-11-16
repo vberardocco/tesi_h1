@@ -87,3 +87,9 @@ seme migliore tocca il tetto.
   (figure.dpi 110); kin_check.py non salva le curve della figura, quindi l'ho rieseguito tutto (correlazioni sulla
   cinematica, pochi secondi, nessun registro) con `bins="legacy"` come il 29/10: la tabella kin_check.csv rifatta è
   identica all'originale. Le 9 figure italiane rifatte sono identiche al pixel alle originali.
+- Avanzamento (dal log per cella): fino al §13.4 e §7-§8 entro le 18:55 (§7 con i 285 allenamenti CEBRA compreso);
+  §13.5 dalle 18:55 alle 19:40 (45 min, come la prima volta); §14a dalle 19:42 alle 21:11 (1 h 29); §14b dalle 21:11.
+- Dalle 19:10 alle 21:32 la sessione è rimasta ferma per il limite d'uso dell'account; il run è andato avanti da solo.
+- Disco: 3,7 GB liberi alle 21:32. I modelli nuovi scritti finora in cache_04 pesano 1,5 GB; lo swap è a 11 GB e il
+  kernel del notebook ne tiene circa 5. Rischio di disco pieno prima della fine: il comando di attesa ora mi sveglia
+  anche sotto i 2,2 GB liberi.
