@@ -54,6 +54,12 @@ permessi l'ha negato, non ho insistito. Li può chiudere l'utente con `kill 2047
 | 1 run lungo (04_rep_estesa) | ~17:41 | | coda 70539 | logs/04_rep_estesa.log, .celle.log |
 | 1.1 figure tesi da results/soglia (3 _en) | 16:47 | 16:55 | - | - |
 
+## Dove sono (22:13)
+
+- 22:11:53 allarme disco: 2,10 GB liberi per un momento (swap a 12 GB), poi di nuovo 3,2 GB. Run ancora nel §14b
+  (cella 174, dalle 21:11). Lasciato andare; nuova attesa con soglia 1,2 GB: sotto, fermare il run (la cache conserva i
+  modelli finiti) e controllare i file .npz troncati prima di ripartire.
+
 ## Dove sono (21:35)
 
 - Run lungo dalle 17:40:53: celle fino al §13.4 e §7-§8 fatte entro le 18:55; §13.5 18:55-19:40; §14a 19:42-21:11;
