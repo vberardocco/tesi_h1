@@ -43,7 +43,23 @@ seme migliore tocca il tetto.
   CEBRA si rinnovano ogni 30 allenamenti e quelli di LFADS ogni 60; stessi allenamenti, stesso ordine dei risultati,
   stesse impronte (run_cebra e run_lfads_cached non entrano in job_key / lf_key); provato a parte con un gruppo loky
   (ordine dei risultati invariato, processi nuovi a ogni blocco). Chiusi i processi della prova 1 (avviati da me):
-  swap da 12,6 a 9,1 GB, disco da 2,2 a 6,1 GB. **Prova 2** con cache nuova: dalle 16:57.
+  swap da 12,6 a 9,1 GB, disco da 2,2 a 6,1 GB. **Prova 2** con cache nuova (16:57-17:38): ha eseguito tutte le celle
+  fino al §15 senza errori di codice, ma si è fermata due volte per **disco pieno**: alle 17:25 nel §14d (il file del
+  conteggio dei tentativi non si è potuto scrivere, e la coda ha ripreso dal "tentativo 1") e alle 17:36 nel pkl finale
+  (il notebook eseguito non si è salvato). Causa vera: la cache della prova occupava **2,6 GB** (ogni modello LFADS salva
+  fattori e frequenze di tutti i trial; il prompt stimava 1,5 GB per i modelli nuovi del run vero), più il pkl da 0,8 GB.
+  Il terzo tentativo (dalla cache) l'ho fermato io: non serviva e avrebbe riempito di nuovo il disco. Correzione
+  (commit 0e7badc): nel 04 esteso il salvataggio finale scrive prima un pkl piccolo (04_rep_estesa_numeri.pkl: numeri,
+  tabelle, dizionari sotto 50 MB) e poi il pkl completo solo se dopo restano almeno 2 GB, cancellando il file parziale
+  se la scrittura fallisce, così il notebook eseguito si salva comunque. Cancellati cache, pkl e figure della prova
+  (tutti di stanotte): disco a 8,5 GB liberi. Il meccanismo di attesa ha funzionato tutte e tre le volte (la sessione
+  è ripartita da sola sul file di fine).
+
+## Passo 1 · Il run lungo
+
+- Lanciato verso le 17:41 nella coda di stanotte, dopo la prova (in anticipo sull'orario del prompt, 18:30). Dopo il
+  04 la coda esegue: nb03, rep02_S1, rep02_S2, rep02_S5, rep04_S2, rep04_S5, nb01, nb02, nb04leg (Passi 3c-3d, in
+  quest'ordine: prima il 03 e il 02_rep di S1, la copia del 04 originale per ultima).
 
 ## Passo 3 · Figure in inglese (parti fatte mentre giravano le prove)
 

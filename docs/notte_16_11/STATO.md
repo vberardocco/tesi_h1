@@ -26,10 +26,10 @@ permessi l'ha negato, non ho insistito. Li può chiudere l'utente con `kill 2047
 - [x] 0a regole.md e prompt.md (commit d6ec7ea)
 - [x] 0b situazione della macchina (sopra)
 - [x] 0c rep/make_04_estesa.py e notebook esteso (commit aa5bbb3); nomi mancanti: 0 (deps.missing)
-- [ ] 0d prova breve con la coda e il comando di attesa
+- [x] 0d prova breve: codice arrivato in fondo (§15) senza errori; fermata dal disco pieno (cache di prova 2,6 GB + pkl); il comando di attesa ha risvegliato la sessione da solo
 - [x] 0e cache: 0 allenamenti nelle celle già nella replica (209 CEBRA, 89 LFADS, 16 GPFA riletti); uscite identiche al 04_rep del 29/10 in tutte le 108 celle di codice in comune, tranne i conteggi degli allenamenti
-- [ ] 0f commit e copia in ~/tesi_h1_work
-- [ ] 1 run lungo (04 esteso)
+- [x] 0f commit e copia in ~/tesi_h1_work (ultimo 0e7badc)
+- [ ] 1 run lungo (04 esteso): in coda dalle ~17:41, poi nb03, rep02 (S1, S2, S5), rep04 (S2, S5), nb01, nb02, nb04leg
 - [x] 1.1 figure della tesi da results/soglia (3) e le altre 6 figure italiane di results/soglia (commit c16f1bd)
 - [x] 1.2 copie pronte: nb03, rep02 (3 sessioni), rep04 S2/S5, nb01, nb02, nb04leg (rep/notte_16_11/make_copie.py); righe di coda pronte
 - [x] 1.3 scheletro della mappa (docs/notte_16_11/mappa_dagger.md)
@@ -50,16 +50,14 @@ permessi l'ha negato, non ho insistito. Li può chiudere l'utente con `kill 2047
 | 0c | 16:34 | 16:41 | - | - |
 | 0e verifica cache (04_verifica_cache) | 16:41 | 16:46 | coda 70539, caffeinate 70540 | ~/tesi_h1_work/rep/notte_16_11/logs/04_verifica_cache.log, .celle.log |
 | 0d prova 1 (04_prova_estesa) | 16:46 | 16:56 fermata da me al §12.2 (disco a 2,2 GB: swap) | coda 70539 | logs/04_prova_estesa.log; notebook in 04_prova1_estesa_fermata.out.ipynb |
-| 0d prova 2 (04_prova2_estesa), con il rinnovo dei processi | 16:57 | | coda 70539 | logs/04_prova2_estesa.log, .celle.log |
+| 0d prova 2 (04_prova2_estesa), con il rinnovo dei processi | 16:57 | 17:38: celle 0-200 senza errori di codice; due fermate per disco pieno (17:25 nel §14d, 17:36 nel pkl finale); terzo tentativo fermato da me | coda 70539 | logs/04_prova2_estesa.log, .celle.log |
+| 1 run lungo (04_rep_estesa) | ~17:41 | | coda 70539 | logs/04_rep_estesa.log, .celle.log |
 | 1.1 figure tesi da results/soglia (3 _en) | 16:47 | 16:55 | - | - |
 
-## Dove sono (17:15)
+## Dove sono (17:40)
 
-- Prova 2 in coda (04_prova2_estesa, dalle 16:57); comando di attesa in background su `fine/04_prova2_estesa.*`.
-- Quando finisce: controllare log e uscite; cancellare cache_prova_estesa, 04_prova_estesa.pkl, figures_prova_estesa e
-  ~/tesi_h1_work/fig_en/prova_04_estesa (tutti di stanotte; le traduzioni delle loro stringhe sono già nel
-  dizionario); poi aggiungere a ~/tesi_h1_work/rep/notte_16_11/queue.txt le righe pronte in
-  scratchpad/coda_run.txt (04_rep_estesa, nb03, rep02_S1, rep02_S2, rep02_S5, rep04_S2, rep04_S5, nb01, nb02, nb04leg)
-  e lanciare il comando di attesa su 04_rep_estesa (5400 s, da rilanciare se scade).
-- Strumenti pronti: rep/tabelle.py --estesa (Passo 2b), rep/notte_16_11/confronta_uscite.py (2a, 3c),
-  sync_registro.py (copia del registro), elenco_figure.py (3f), traduzioni.py e fig_en_tools.py (3a, 3e).
+- Run lungo in coda (04_rep_estesa), poi le copie per le figure. Comando di attesa in background su
+  `fine/04_rep_estesa.*` (5400 s; se scade senza file, rilanciarlo).
+- Prove cancellate (cache 2,6 GB, pkl 0,8 GB): disco 8,5 GB liberi alle 17:38.
+- Quando il 04 finisce: Passo 2 (tabelle.py --estesa, confronta_uscite.py contro 04_rep.out.ipynb fino al §13.4,
+  verdetti, registro, proposta); intanto la coda fa nb03 e rep02_S1 (Passo 4 e figura 5.1).
