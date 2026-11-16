@@ -54,6 +54,14 @@ permessi l'ha negato, non ho insistito. Li può chiudere l'utente con `kill 2047
 | 1 run lungo (04_rep_estesa) | ~17:41 | | coda 70539 | logs/04_rep_estesa.log, .celle.log |
 | 1.1 figure tesi da results/soglia (3 _en) | 16:47 | 16:55 | - | - |
 
+## Dove sono (23:45)
+
+- §14b finito alle 22:18 (1 h 07), controlli del controller 22:19-22:33, §14c 22:33-22:55, §14d dalle 22:55 (cella
+  191/202): 102 file nuovi in cache alle 23:42, cioè circa 51 dei 60 allenamenti LFADS; restano gli ultimi, le 5
+  GPFA e le celle 193-201 (§14.8, §15, salvataggio). Fine attesa verso le 00:30.
+- 23:40 il comando di attesa (90 min) è scaduto senza file di fine; rilanciato (75 min, soglia 1,2 GB). Disco 1,9 GB
+  liberi, swap 11,5 GB su 12,3, cache_04 6,4 GB.
+
 ## Dove sono (22:13)
 
 - 22:11:53 allarme disco: 2,10 GB liberi per un momento (swap a 12 GB), poi di nuovo 3,2 GB. Run ancora nel §14b
