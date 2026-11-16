@@ -35,4 +35,12 @@ seme migliore tocca il tetto.
   cache. Le uscite stampate sono **identiche** a quelle di rep/19250108T110520/04_rep.out.ipynb in tutte le 108 celle di
   codice in comune, tranne i conteggi "eseguiti ora / riletti" (prima 0/N, ora N/0): l'io.py nuovo, senza
   falcon_patch, dà gli stessi dati della replica.
-- **0d** prova breve: in corso dalle 16:46 (stessa coda e stesso comando di attesa del run vero).
+- **0d** prova breve. **Prova 1** (16:46-16:56): arrivata senza errori al §12.2 (celle 1-122 di 200, con tutto il §7);
+  l'ho fermata io perché il disco era sceso a 2,2 GB liberi. Causa: i due processi di CEBRA (gruppo `POOL` del §2.3)
+  restano vivi per tutto il notebook e crescono di circa 12 MB per allenamento (3 GB ciascuno dopo ~500 allenamenti),
+  e lo swap che li contiene sta sullo stesso disco. Il comando di attesa è scattato da solo sul file di fine
+  (fallito1): il meccanismo della regola 9 funziona. **Correzione** (commit 3771e62): nel 04 esteso i processi di
+  CEBRA si rinnovano ogni 30 allenamenti e quelli di LFADS ogni 60; stessi allenamenti, stesso ordine dei risultati,
+  stesse impronte (run_cebra e run_lfads_cached non entrano in job_key / lf_key); provato a parte con un gruppo loky
+  (ordine dei risultati invariato, processi nuovi a ogni blocco). Chiusi i processi della prova 1 (avviati da me):
+  swap da 12,6 a 9,1 GB, disco da 2,2 a 6,1 GB. **Prova 2** con cache nuova: dalle 16:57.

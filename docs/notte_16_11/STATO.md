@@ -43,5 +43,6 @@ permessi l'ha negato, non ho insistito. Li può chiudere l'utente con `kill 2047
 | 0a | 16:30 | 16:34 | - | - |
 | 0c | 16:34 | 16:41 | - | - |
 | 0e verifica cache (04_verifica_cache) | 16:41 | 16:46 | coda 70539, caffeinate 70540 | ~/tesi_h1_work/rep/notte_16_11/logs/04_verifica_cache.log, .celle.log |
-| 0d prova breve (04_prova_estesa) | 16:46 | | coda 70539 | logs/04_prova_estesa.log, .celle.log |
+| 0d prova 1 (04_prova_estesa) | 16:46 | 16:56 fermata da me al §12.2 (disco a 2,2 GB: swap) | coda 70539 | logs/04_prova_estesa.log; notebook in 04_prova1_estesa_fermata.out.ipynb |
+| 0d prova 2 (04_prova2_estesa), con il rinnovo dei processi | 16:57 | | coda 70539 | logs/04_prova2_estesa.log, .celle.log |
 | 1.1 figure tesi da results/soglia (3 _en) | 16:47 | 16:55 | - | - |

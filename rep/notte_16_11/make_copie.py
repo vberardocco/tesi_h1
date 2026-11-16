@@ -53,6 +53,23 @@ class _NoPool:
     def submit(self, *a, **k):
         raise RuntimeError("GUARDIA: allenamento LFADS da fare")
 POOL_LF = _NoPool()"""
+# Per la copia del 04 originale (nb04leg): il §2 e il §10 allenano CEBRA e LFADS sui dati sintetici fuori dalla cache
+# a ogni esecuzione (run_cebra e POOL_LF.submit diretti, come nel notebook). Le guardie controllano solo le vie con la
+# cache: se un modello che il notebook rilegge dalla cache_04 non c'è, si fermano.
+KEY_CEBRA = """# GUARDIA (notte del 16/11): niente allenamenti CEBRA dalla cache (si ferma se un modello non è su disco)
+_run_cebra_cached_guard = run_cebra_cached
+def run_cebra_cached(jobs, fn=None):
+    miss = [j for j in jobs if RETRAIN or not (CACHE / f"{job_key(j, fn)}.npz").exists()]
+    if miss:
+        raise RuntimeError(f"GUARDIA: {len(miss)} allenamenti CEBRA da fare")
+    return _run_cebra_cached_guard(jobs, fn)"""
+KEY_LFADS = """# GUARDIA (notte del 16/11): niente allenamenti LFADS dalla cache (si ferma se un modello non è su disco)
+_run_lfads_cached_guard = run_lfads_cached
+def run_lfads_cached(jobs):
+    miss = [j for j in jobs if RETRAIN or not (CACHE_LF / f"{lf_key(j)}.npz").exists()]
+    if miss:
+        raise RuntimeError(f"GUARDIA: {len(miss)} allenamenti LFADS da fare")
+    return _run_lfads_cached_guard(jobs)"""
 GP_OLD = "fits = Parallel(n_jobs=3)(delayed(gpfa_fit_whole)(seg_sets[i], x_dim, iters) for i in todo)"
 GP_NEW = "assert not todo, f'GUARDIA: {len(todo)} GPFA da stimare'; fits = []"
 
@@ -70,9 +87,9 @@ def nb_copy(name, src, run, guards=False):
             new.append(new_code_cell(FIGS_REDIRECT.format(run=run)))
         if guards and c.cell_type == "code":
             if c.source.startswith("import hashlib, inspect, json"):
-                new.append(new_code_cell(NO_CEBRA))
-            if "POOL_LF = ProcessPoolExecutor" in c.source:
-                new.append(new_code_cell(NO_LFADS))
+                new.append(new_code_cell(KEY_CEBRA))
+            if "def run_lfads_cached(jobs)" in c.source:
+                new.append(new_code_cell(KEY_LFADS))
     first_code = next(i for i, c in enumerate(new) if c.cell_type == "code")
     new.insert(first_code, new_code_cell(HOOK.format(run=run)))
     if guards:
@@ -83,7 +100,7 @@ def nb_copy(name, src, run, guards=False):
             if c.cell_type == "code" and "RETRAIN = True" in c.source:
                 raise SystemExit(f"{name}: RETRAIN = True nel notebook")
         assert hits == 1, hits
-        assert sum("GUARDIA: niente allenamenti LFADS" in c.source for c in new) >= 1
+        assert sum("niente allenamenti LFADS dalla cache" in c.source for c in new) == 1 and sum("niente allenamenti CEBRA dalla cache" in c.source for c in new) == 1
     for c in new:
         if c.cell_type == "code":
             c.outputs, c.execution_count = [], None
