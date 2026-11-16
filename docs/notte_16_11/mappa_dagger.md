@@ -161,3 +161,18 @@ Doc X (9): vedi E. Capitoli 2-4 del .tex (TESI 2/tesi_magistrale.tex, sola lettu
 02new_smoothing (r. 879), 02new_normalization (r. 900), 02new_gpfa_cv (r. 1010), 03_swiss_roll (r. 1059),
 04_contrastive_pairs (r. 1098); in appendice (r. 1462) 02new_active_channels. Le altre (papers/…, logo) non vengono
 dal repo.
+
+## G · Suggerimenti posati nei due doc (Passo 4c)
+
+Solo suggerimenti (`"suggest": true`), nessuna modifica diretta, nessun commento, nessun suggerimento accettato. Una
+scheda per paragrafo (L) o per sezione-paragrafo (X, dove ogni sezione è un blocco di codice: il suggerimento sta
+dentro il blocco e il doc lo accetta). Riletti dopo la scrittura (L: `sinceRev`; X: ricerca nel blocco) con `<ins>` /
+`<del>` al posto giusto.
+
+| # | doc | blocco | suggerimento | contenuto |
+|---|---|---|---|---|
+| A1 | L | cap.5 `.1458` | `sg_wae7gz6rg2` | "51.6†" → "52.1 (50.4 to 51.1 in S2 and 47.6 to 49.0 in S5)" |
+| A1 | X | cap.5 `.1083` | `sg_uvjh77j5z2` | "51.6$^\dagger$" → stesso testo |
+| A2-A3 | L | cap.5 `.7955` | `sg_bwinhie1hc` | "6.9 and 7.09†" → "6.95 and 7.09 (6.72 and 6.73 in S2, 5.78 and 5.74 in S5)"; "0.012†" → "0.012 (0.012 and 0.010 in S2 and S5)" |
+| A2-A3 | X | cap.5 `.8219` | `sg_aclcrnryrk` | stessi due cambi |
+| A4-A8 | L, X | cap.5 `.10554` / `.11434` | (in attesa del 03: A8 sta nello stesso paragrafo) | |
