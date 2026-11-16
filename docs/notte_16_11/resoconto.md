@@ -1,0 +1,38 @@
+# Notte del 16/11 · resoconto
+
+Scritto a pezzi durante la notte (regola 10). Sezioni in fondo: scelte fatte da solo, cosa è fallito, cosa resta
+all'utente.
+
+## In cima: frasi della stesura che non reggono
+
+(Passo 4, da fare.) Già noto prima dei calcoli: nel cap. 5.3 "None of them exceeds the 42.2%† of the 25 PCs" era
+falsa con i numeri vecchi (UMAP 42.6 > 42.2); con i bin di FALCON UMAP 40.9 (40.3-41.5) < 41.4 sulla media, ma il
+seme migliore tocca il tetto.
+
+## Macchina
+
+- 16:30: Mac **a batteria** (64%, in scarica) e **lowpowermode 1**; dalle 16:50 all'alimentatore e lowpowermode 0
+  (non ho cambiato l'impostazione: l'ha fatto il collegamento all'alimentatore).
+- Disco: 8,7 GB liberi alle 16:30, 4,5 GB alle 16:50: lo **swap** (stesso disco) è passato da 7,8 a 11-12 GB.
+- Sei processi `joblib loky` orfani del 27/10 (PID 20474, 20475, 20968, 20969, 21173, 21174; lavoratori di CEBRA di un
+  vecchio kernel del 04, padre launchd) tengono circa 4 GB di memoria nello swap. Ho provato a chiuderli: il sistema
+  di permessi l'ha negato e non ho insistito. Si chiudono con `kill 20474 20475 20968 20969 21173 21174`.
+
+## Passo 0 · Preparazione (16:30 → )
+
+- **0a** (16:30-16:34). prompt.md e regole.md, commit d6ec7ea prima di ogni calcolo. Branch nuovo `notte_16_11`
+  (da `slide10_online`, a95869f), pushato su origin.
+- **0b**. Situazione della macchina: sopra e in STATO.md.
+- **0c** (16:34-16:41). rep/make_04_estesa.py (commit aa5bbb3). Sorgente ~/tesi_h1_git/notebooks/.src_04_deep.py:
+  235 celle come la sorgente del 29/10, stessi tipi; differiscono solo le celle 0, 4, 55, 56, 58, 98, 162, 165 (testo)
+  e 224 (bins="legacy" nelle sessioni EXTRA); i titoli delle celle tolte e di quelle in cui si inserisce codice
+  coincidono. `bins="falcon"` nella cella 4 e nella 224; intestazione senza falcon_patch.py; skip =
+  S2 | S3 | S10 | S11 | S6_ITER; tolti GP_7B e la riga HI_ACC di FIX_11B; uscite 04_rep_estesa.* e figures_estesa/;
+  aggancio fig_en nella prima cella aggiunta. `deps.missing`: 0 nomi mancanti. Il §7-§8 non ridefinisce variabili
+  usate dopo, tranne quelle volute (HI_ACC, X_GP, Y_SQRT, Zc, final_dec) e variabili temporanee di ciclo.
+- **0e** (16:41-16:46), prima della prova. Notebook di verifica (stesse celle della replica del 29/10, con guardie che
+  fermano il notebook se un modello non è su disco): **0 allenamenti**; 209 CEBRA, 89 LFADS e 16 GPFA riletti dalla
+  cache. Le uscite stampate sono **identiche** a quelle di rep/19250108T110520/04_rep.out.ipynb in tutte le 108 celle di
+  codice in comune, tranne i conteggi "eseguiti ora / riletti" (prima 0/N, ora N/0): l'io.py nuovo, senza
+  falcon_patch, dà gli stessi dati della replica.
+- **0d** prova breve: in corso dalle 16:46 (stessa coda e stesso comando di attesa del run vero).
