@@ -1,6 +1,6 @@
 # Mappa dei † e del testo che dipende dagli stessi calcoli (notte del 16/11)
 
-Stato: **A1-A7 e A11-A28 compilate** (17/11, 01:00); A8-A10 dal 03 rieseguito. Prima: scheletro (Passo 1.3, 16/11 sera). Valori nuovi solo dove erano già con i bin di FALCON nelle repliche del
+Stato: **A1-A28 compilate** (17/11, 01:00). Prima: scheletro (Passo 1.3, 16/11 sera). Valori nuovi solo dove erano già con i bin di FALCON nelle repliche del
 29/10; gli altri arrivano dal 04 esteso (Passo 2) e dal 03 rieseguito (Passo 3d). Esiti secondo
 docs/notte_16_11/regole.md (regge / non regge / regge, ma dentro l'intervallo dei semi).
 
@@ -31,9 +31,9 @@ frase che definisce il †), 5.1 `.1083`, 5.2 `.8219`, 5.3 `.11434`, 5.4 `.14125
 | A5 | cap.5 `.10554` | "36.0%† from Isomap" | 36.0 → **36.8** | 04_rep cella 10 | regge (vedi A4) | (nella frase di A4) |
 | A6 | cap.5 `.10554` | "42.6%† from UMAP (41.9 to 43.2 over the seeds)" | 42.6 (41.9-43.2) → **40.9 (40.3-41.5)** | 04_rep cella 10 | regge (vedi A4) | (nella frase di A4) |
 | A7 | cap.5 `.10554` | "None of them exceeds the 42.2%† of the 25 PCs" | 42.2 → **41.4** | 04_rep cella 10 | **regge, ma dentro l'intervallo dei semi** (regole §2: il valore unico 41.4 cade nell'intervallo dei semi di UMAP, 40.3-41.5). Con i numeri vecchi la frase era falsa (UMAP 42.6 > 42.2) | "None of them exceeds on average the 41.4% of the 25 PCs on which they are fitted; the best UMAP seed reaches it (41.5%)." |
-| A8 | cap.5 `.10554` | "From d = 10 Isomap falls below PCA, 38.9% against 41.7%†." | 38.9 / 41.7 → dal 03 rieseguito | 03_geometric (cella 33 dell'originale) | da fare (Passo 3d) | |
-| A9 | cap.5 `.10995` | "UMAP also preserves more neighbours … 38.6% against 12.0% and 14.6%†" | 38.6 / 12.0 / 14.6 → dal 03 | 03_geometric cella 57 | da fare | |
-| A10 | cap.5 `.10995` | "…on the surrogates, 32.6% against 9.8%† for PCA" | 32.6 / 9.8 → dal 03 | 03_geometric cella 57 | da fare | |
+| A8 | cap.5 `.10554` | "From d = 10 Isomap falls below PCA, 38.9% against 41.7%†." | 38.9 / 41.7 → **38.1 / 38.5** (d = 25: 39.4 / 41.4; d = 5: 38.6 / 33.4) | 03 rieseguito (rep/notte_16_11/nb/03_geometric_figen.out.ipynb nella copia di lavoro, cella 35; registro replica_03) | **regge** (Isomap sotto la PCA da d = 10, ma a d = 10 di soli 0.4 punti; valori unici, senza semi) | Paragrafo .10554 intero, una scheda con A4-A8: "In S1 with d = 3 the classifier reaches 30.9% from PCA, 36.8% from Isomap and 40.9% from UMAP (40.3 to 41.5 over the seeds). None of them exceeds on average the 41.4% of the 25 PCs on which they are fitted; the best UMAP seed reaches it (41.5%). From d = 10 Isomap falls below PCA, 38.1% against 38.5%." |
+| A9 | cap.5 `.10995` | "UMAP also preserves more neighbours … 38.6% against 12.0% and 14.6%†" | 38.6 / 12.0 / 14.6 → **38.9 / 11.8 / 14.9** | 03 rieseguito, cella 59 (vicini conservati, d = 3, dati veri; UMAP media di 5 semi) | **regge** | Paragrafo .10995, una scheda con A9-A10: "…at d = 3: 38.9% against 11.8% and 14.9%. It does the same on the surrogates, 32.8% against 9.8% for PCA…" |
+| A10 | cap.5 `.10995` | "…on the surrogates, 32.6% against 9.8%† for PCA" | 32.6 / 9.8 → **32.8 / 9.8** | 03 rieseguito, cella 59 (gemelli) | **regge** | (in A9) |
 | A11 | cap.5 `.13960` (5.4) | "Without time FA reaches 25.8%†" | 25.8 → **21.2** | 04_rep_estesa.out.ipynb §14.5 (= Tabella 5.3) | **regge** (VAE 17.1, 16.3-17.6, sotto la FA 21.2; LFADS 45.3, 44.9-45.9, sotto la GPFA 49.9; il tempo vale 28.7 e 28.2 punti, dentro "25 to 30") | Paragrafo intero, una scheda: "Without time FA reaches 21.2% and the per-bin autoencoder 17.1%. With time GPFA reaches 49.9% and LFADS 45.3%. Modelling time is worth 25 to 30 points. The nonlinear map adds nothing, with or without time. The held-out channels in the right panel give the same order: 0.0357 and 0.0345 without time, 0.0426 and 0.0388 with time." |
 | A12 | cap.5 `.13960` | "and the per-bin autoencoder 17.1%†" | 17.1 → **17.1** (16.3-17.6) | §14.5 | regge (vedi A11) | (in A11) |
 | A13 | cap.5 `.13960` | "With time GPFA reaches 51.4%†" | 51.4 → **49.9** | §14.5 (= Tabella 5.3) | regge (vedi A11) | (in A11) |
