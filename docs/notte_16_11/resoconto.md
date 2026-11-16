@@ -44,3 +44,24 @@ seme migliore tocca il tetto.
   stesse impronte (run_cebra e run_lfads_cached non entrano in job_key / lf_key); provato a parte con un gruppo loky
   (ordine dei risultati invariato, processi nuovi a ogni blocco). Chiusi i processi della prova 1 (avviati da me):
   swap da 12,6 a 9,1 GB, disco da 2,2 a 6,1 GB. **Prova 2** con cache nuova: dalle 16:57.
+
+## Passo 3 · Figure in inglese (parti fatte mentre giravano le prove)
+
+- **Meccanismo** (src/tesi_h1/fig_en.py, come proposto nel prompt, con due aggiunte). `install(run)` sostituisce
+  `Figure.savefig`: salva come prima e in più il pickle della figura e i parametri del salvataggio in
+  ~/tesi_h1_work/fig_en/<run>/, e le stringhe visibili in `stringhe.jsonl`; un errore lì non ferma mai il salvataggio
+  vero. `render(run, dizionario)` ricarica i pickle, traduce testi, tabelle, legende, tick fissi (anche quelli che
+  matplotlib 3.10 mette in un `FuncFormatter` con un dizionario, non solo `FixedFormatter.seq`) e categorie (le unità
+  si cambiano sul posto, perché formatter e locator condividono lo stesso dizionario), e salva `<nome>_en.png` con lo
+  stesso dpi e bbox. Aggiunte: (1) i **parametri di stile** (rcParams) attivi al salvataggio si salvano e si rimettono
+  al render: senza, una figura fatta con `font.size` 15 aveva i tick dell'asse y diversi (0-160 a passi di 20 invece di
+  0/50/100/150); (2) le etichette dei tick in mathtext (`$\mathdefault{10^{2}}$`) contano come numeri.
+- **Figure degli script di results/soglia**: tutte e 9 le figure in italiano rifatte dai CSV salvati, senza calcoli
+  (scripts/fig_en_step10.py, scripts/fig_en_soglia.py, scripts/fig_en_run.py con lo stadio `--solo-figura` di
+  soglia_step1d.py), con TESI_RESULTS su una cartella temporanea: registro con le stesse 177.674 righe prima e dopo,
+  nessun file di risultati toccato. Le figure italiane rifatte sono identiche al pixel alle originali, tranne
+  step9_iddim (0,26% dei pixel: il titolo; lo script è stato corretto dopo il PNG, "previsione P2 non confermata"
+  al posto di "non replica"; la `_en` segue lo script). Le `_en` hanno le stesse dimensioni in pixel delle originali.
+  Le tre figure della tesi (step1_saturazione, step10_tme, step10_isomap_singolo) sono anche in docs/figures_en/tesi/.
+- **Già in inglese** (nessuna `_en`): results/crosssession fig_A-fig_D, stability fig_E (k5, k15) e fig_F,
+  curva_componenti r2_vs_channels e r2_vs_components, replica/fig_latent_structure (controllate sui provini).

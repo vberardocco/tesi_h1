@@ -30,7 +30,13 @@ permessi l'ha negato, non ho insistito. Li può chiudere l'utente con `kill 2047
 - [x] 0e cache: 0 allenamenti nelle celle già nella replica (209 CEBRA, 89 LFADS, 16 GPFA riletti); uscite identiche al 04_rep del 29/10 in tutte le 108 celle di codice in comune, tranne i conteggi degli allenamenti
 - [ ] 0f commit e copia in ~/tesi_h1_work
 - [ ] 1 run lungo (04 esteso)
-- [ ] 1.x parti leggere: figure tesi da results/soglia, copie 03 e 02_rep S1, scheletro mappa, includegraphics, letteratura, slide 7 e 9
+- [x] 1.1 figure della tesi da results/soglia (3) e le altre 6 figure italiane di results/soglia (commit c16f1bd)
+- [x] 1.2 copie pronte: nb03, rep02 (3 sessioni), rep04 S2/S5, nb01, nb02, nb04leg (rep/notte_16_11/make_copie.py); righe di coda pronte
+- [x] 1.3 scheletro della mappa (docs/notte_16_11/mappa_dagger.md)
+- [x] 1.4 elenco degli includegraphics (mappa, §E-F)
+- [x] 1.5 letteratura (docs/notte_16_11/letteratura.md): 4 reggono (una "nella sostanza"), Degenhart non verificata
+- [x] 1.6 slide 7 e 9 nella proposta (docs/notte_16_11/proposta_slide_dossier.md)
+- [x] picco dello spettro (ctrl_hz): 18,08 Hz con i bin di FALCON e con quelli vecchi (rep/notte_16_11/picco_18hz.py; registro al Passo 2d)
 - [ ] 2 risultati del 04 esteso (a-f)
 - [ ] 3 figure in inglese (a-g)
 - [ ] 4 mappa dei † e suggerimenti
