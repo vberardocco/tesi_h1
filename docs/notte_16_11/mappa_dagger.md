@@ -123,18 +123,20 @@ cap.6 `.8022` (6.4 "Analyses added after the results": "The LFADS controller") e
 
 ## D · Stesso confronto in più punti (non si unificano)
 
+Verificato il 16/11 alle 23:50 su rep/tabelle/confronto.csv: i valori delle Tabelle 5.2-5.4 sono le stesse misure del §12 dei † del 2 × 2 (§14.5), con i bin di FALCON (replica del 29/10, colonna "rif. S1"); i † hanno quelle del primo binning (colonna "originale"). LFADS: Tabella 5.3 = 5 semi (45.7), 2 × 2 = semi 0-2 (47.0 †).
+
 | grandezza | dove | valore | protocollo |
 |---|---|---|---|
 | LFADS sotto GPFA sulla fase, S1, 12 trial | cap.5 `.13134` (5.4), Tabelle 5.3 | 4.2 punti (49.9 − 45.7) | bin di FALCON, LFADS 5 semi, tetto del §12.2 (replica del 29/10) |
 | idem | cap.6 `.682` (6.1) | 4.4 punti (51.4 − 47.0) † | 2 × 2 del §14.5, LFADS 3 semi, GPFA sugli stessi pezzi (nuovo stanotte) |
 | idem | cap.5 `.17952` (5.5) | 4.5 punti † | curva del §13.6 a 12 trial, 3 semi |
-| GPFA, fase, S1 | Tabella 5.2-5.3 | 49.9 | GPFA del 02/03 sulle finestre? (da verificare la fonte) |
+| GPFA, fase, S1 | Tabella 5.2-5.3 | 49.9 | GPFA alla pari, tetto con i 25 fattori (§12.2), bin di FALCON: rep/tabelle/confronto.csv riga 55 (originale 51.4, rif. S1 49.9). È la stessa misura del 51.4 †: cambia solo il binning |
 | idem | cap.5 `.13960`, `.17952`, C.3 | 51.4 † | GPFA alla pari sui pezzi del §12 |
 | GPFA, nascosti, S1 | Tabella 5.4 | 0.0426 (FALCON) | §12.4 |
 | idem | C.3 e `.13960` | 0.0422 † | §12.4 legacy |
 | GPFA + Poisson, nascosti | Tabella 5.4 / C.3 | 0.0479 / 0.0474 † | |
 | FA, nascosti | Tabella 5.4 / `.13960` / `.17952` | 0.0357 / 0.0358 † / 0.0358 † | |
-| FA, fase | Tabella 5.2-5.3 / `.13960` | 21.2 / 25.8 † | Tabella 5.3: FA sui 25 fattori (§12.2?); 2 × 2: FA del §14.5 (da verificare la differenza) |
+| FA, fase | Tabella 5.2-5.3 / `.13960` | 21.2 / 25.8 † | stessa misura (FA, tetto con i 25 fattori, §12.2; il 2 × 2 del §14.5 riprende lo stesso numero): confronto.csv riga 53, originale 25.8, rif. S1 21.2. Cambia solo il binning |
 
 ## E · Figure (Passo 4a, da fare)
 
