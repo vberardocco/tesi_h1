@@ -1,6 +1,6 @@
 # Mappa dei † e del testo che dipende dagli stessi calcoli (notte del 16/11)
 
-Stato: **scheletro** (Passo 1.3, 16/11 sera). Valori nuovi solo dove erano già con i bin di FALCON nelle repliche del
+Stato: **A1-A7 e A11-A28 compilate** (17/11, 01:00); A8-A10 dal 03 rieseguito. Prima: scheletro (Passo 1.3, 16/11 sera). Valori nuovi solo dove erano già con i bin di FALCON nelle repliche del
 29/10; gli altri arrivano dal 04 esteso (Passo 2) e dal 03 rieseguito (Passo 3d). Esiti secondo
 docs/notte_16_11/regole.md (regge / non regge / regge, ma dentro l'intervallo dei semi).
 
@@ -34,24 +34,24 @@ frase che definisce il †), 5.1 `.1083`, 5.2 `.8219`, 5.3 `.11434`, 5.4 `.14125
 | A8 | cap.5 `.10554` | "From d = 10 Isomap falls below PCA, 38.9% against 41.7%†." | 38.9 / 41.7 → dal 03 rieseguito | 03_geometric (cella 33 dell'originale) | da fare (Passo 3d) | |
 | A9 | cap.5 `.10995` | "UMAP also preserves more neighbours … 38.6% against 12.0% and 14.6%†" | 38.6 / 12.0 / 14.6 → dal 03 | 03_geometric cella 57 | da fare | |
 | A10 | cap.5 `.10995` | "…on the surrogates, 32.6% against 9.8%† for PCA" | 32.6 / 9.8 → dal 03 | 03_geometric cella 57 | da fare | |
-| A11 | cap.5 `.13960` (5.4) | "Without time FA reaches 25.8%†" | 25.8 → 04 esteso §14.5 | 04_rep_estesa | da fare | |
-| A12 | cap.5 `.13960` | "and the per-bin autoencoder 17.1%†" | 17.1 → §14.5 | | | |
-| A13 | cap.5 `.13960` | "With time GPFA reaches 51.4%†" | 51.4 → §14.5 | | | |
-| A14 | cap.5 `.13960` | "and LFADS 47.0%†" | 47.0 → §14.5 (3 semi) | | | |
-| A15 | cap.5 `.13960` | "0.0358 and 0.0348 without time, 0.0422 and 0.0387 with time†" (un † per 4 numeri) | → §14.5 | | | |
-| A16 | cap.5 `.14945` | "LFADS then reaches 51.7%† on the phase" | 51.7 → §14.8 | | | |
-| A17 | cap.5 `.14945` | "against 51.1%† for GPFA" | 51.1 → §14.8 | | | |
-| A18 | cap.5 `.14945` | "it passes GPFA with 3 seeds of 3, 0.0460 against 0.0449†" | → §14.8 (conteggio dei semi!) | | | |
-| A19 | cap.5 `.15358` | "It raises the held-out score to 0.0631†, above every other model" | 0.0631 → §14b | | | |
-| A20 | cap.5 `.15358` | "and lowers the phase to 41.8%†" | 41.8 → §14b | | | |
-| A21 | cap.5 `.15358` | "the score falls below zero (−0.0181†)" | −0.0181 → §14b controllo 1 | | | |
-| A22 | cap.5 `.15358` | "The predicted rates have 32.0%† of their variance between 16 and 20 Hz" | 32.0 → §14b controllo 2 | | | |
-| A23 | cap.5 `.15358` | "against 0.1%† without the controller" | 0.1 → §14b | | | |
-| A24 | cap.5 `.17952` (5.5) | "below GPFA on the phase by 6.0, 7.2, 5.2 and 4.5 points†" | → §13.6 | | | |
-| A25 | cap.5 `.17952` | "the gap narrows from 0.0114 with 4 trials to 0.0035 with 12†" | → §13.7 | | | |
-| A26 | cap.5 `.17952` | "51.4% with 12 and 51.1% with 28†" | → §13.6 / §14.8 | | | |
-| A27 | cap.5 `.17952` | "FA gains nothing from the extra trials, 0.0358 against 0.0360†" | → §14.8 | | | |
-| A28 | cap.6 `.682` (6.1) | "the per-bin autoencoder is 8.7 points below FA and LFADS is 4.4 points below GPFA†" (il † copre i due numeri) | 8.7 = 25.8 − 17.1; 4.4 = 51.4 − 47.0 → §14.5 | | | |
+| A11 | cap.5 `.13960` (5.4) | "Without time FA reaches 25.8%†" | 25.8 → **21.2** | 04_rep_estesa.out.ipynb §14.5 (= Tabella 5.3) | **regge** (VAE 17.1, 16.3-17.6, sotto la FA 21.2; LFADS 45.3, 44.9-45.9, sotto la GPFA 49.9; il tempo vale 28.7 e 28.2 punti, dentro "25 to 30") | Paragrafo intero, una scheda: "Without time FA reaches 21.2% and the per-bin autoencoder 17.1%. With time GPFA reaches 49.9% and LFADS 45.3%. Modelling time is worth 25 to 30 points. The nonlinear map adds nothing, with or without time. The held-out channels in the right panel give the same order: 0.0357 and 0.0345 without time, 0.0426 and 0.0388 with time." |
+| A12 | cap.5 `.13960` | "and the per-bin autoencoder 17.1%†" | 17.1 → **17.1** (16.3-17.6) | §14.5 | regge (vedi A11) | (in A11) |
+| A13 | cap.5 `.13960` | "With time GPFA reaches 51.4%†" | 51.4 → **49.9** | §14.5 (= Tabella 5.3) | regge (vedi A11) | (in A11) |
+| A14 | cap.5 `.13960` | "and LFADS 47.0%†" | 47.0 → **45.3** (44.9-45.9, semi 0-2) | §14.5 | regge (vedi A11) | (in A11) |
+| A15 | cap.5 `.13960` | "0.0358 and 0.0348 without time, 0.0422 and 0.0387 with time†" (un † per 4 numeri) | 0.0358 / 0.0348 / 0.0422 / 0.0387 → **0.0357 / 0.0345 / 0.0426 / 0.0388** | §14.5 | regge (stesso ordine; VAE 0.0341-0.0351 sotto la FA, LFADS 0.0386-0.0390 sotto la GPFA) | (in A11) |
+| A16 | cap.5 `.14945` | "LFADS then reaches 51.7%† on the phase" | 51.7 → **50.6** (49.7-52.0) | §14.8 | **non regge** (con A17-A18): LFADS ora sotto la GPFA sulla media, 1 seme su 3 sopra | Paragrafo: "**More data and inferred inputs.** We tried two changes to move LFADS above GPFA. We report both with their limits (Table C.3). The first is more data. We added the 16 trials of two other sessions of the same day to the 12 training trials. LFADS then reaches GPFA without passing it: 50.6% on the phase (49.7 to 52.0 over the seeds) against 51.2%, and 0.0448 against 0.0451 on the held-out channels, with 1 and 2 seeds of 3 above GPFA. GPFA gains little from the extra trials, 1.3 points on the phase." |
+| A17 | cap.5 `.14945` | "against 51.1%† for GPFA" | 51.1 → **51.2** | §14.8 | non regge (vedi A16) | (in A16) |
+| A18 | cap.5 `.14945` | "it passes GPFA with 3 seeds of 3, 0.0460 against 0.0449†" | 0.0460 / 0.0449, 3 semi su 3 → **0.0448 (0.0441-0.0452) / 0.0451, 2 semi su 3** | §14.8 (testo stampato: "semi sopra la GPFA: 2 su 3") | **non regge**: "passes GPFA with 3 seeds of 3" diventa un pareggio per la regola del §14 | (in A16) |
+| A19 | cap.5 `.15358` | "It raises the held-out score to 0.0631†, above every other model" | 0.0631 → **0.0649** (0.0646-0.0654) | §14b (Il controller… tre controlli; §14.4) | **regge** (sopra ogni altro modello: GPFA + Poisson 0.0479) | Paragrafo, una scheda con A19-A23: "…to 0.0649, above every other model, and lowers the phase to 39.6%. … (−0.0197) … 32.4% of their variance between 16 and 20 Hz, against 0.1% without the controller." |
+| A20 | cap.5 `.15358` | "and lowers the phase to 41.8%†" | 41.8 → **39.6** (38.8-40.8) | §14.4 | regge | (in A19) |
+| A21 | cap.5 `.15358` | "the score falls below zero (−0.0181†)" | −0.0181 → **−0.0197** | §14b controllo 1 | regge (sotto zero, come gli altri: senza controller −0.0177) | (in A19) |
+| A22 | cap.5 `.15358` | "The predicted rates have 32.0%† of their variance between 16 and 20 Hz" | 32.0 → **32.4** | §14b controllo 2 | regge | (in A19) |
+| A23 | cap.5 `.15358` | "against 0.1%† without the controller" | 0.1 → **0.1** | §14b controllo 2 | regge | (in A19) |
+| A24 | cap.5 `.17952` (5.5) | "below GPFA on the phase by 6.0, 7.2, 5.2 and 4.5 points†" | 6.0 / 7.2 / 5.2 / 4.5 → **7.3 / 5.3 / 4.5 / 4.6** | §13.6 (testo stampato) | **regge** (LFADS sotto a ogni quantità, nessun seme sopra) | Paragrafo, una scheda con A24-A27: "…by 7.3, 5.3, 4.5 and 4.6 points. On the held-out channels the gap narrows from 0.0106 with 4 trials to 0.0037 with 12 and closes with 28 (Section 5.4). GPFA is already near its level with 12 trials: 49.9% with 12 and 51.2% with 28. FA gains nothing from the extra trials, 0.0357 against 0.0359." |
+| A25 | cap.5 `.17952` | "the gap narrows from 0.0114 with 4 trials to 0.0035 with 12†" | 0.0114 → 0.0035 → **0.0106 → 0.0037** | §13.7 | regge (la distanza si accorcia a ogni passo; con 28 trial 0.0003, pareggio: "closes" regge) | (in A24) |
+| A26 | cap.5 `.17952` | "51.4% with 12 and 51.1% with 28†" | 51.4 / 51.1 → **49.9 / 51.2** | §13.6 / §14.8 | regge, con una sfumatura: la GPFA ora guadagna 1.3 punti da 12 a 28 trial (prima −0.3); entro ±2.0, quindi "già al suo livello" regge; proposto "near its level" | (in A24) |
+| A27 | cap.5 `.17952` | "FA gains nothing from the extra trials, 0.0358 against 0.0360†" | 0.0358 / 0.0360 → **0.0357 / 0.0359** | §14.8 | regge | (in A24) |
+| A28 | cap.6 `.682` (6.1) | "the per-bin autoencoder is 8.7 points below FA and LFADS is 4.4 points below GPFA†" (il † copre i due numeri) | 8.7 = 25.8 − 17.1 → **4.1** = 21.2 − 17.1; 4.4 = 51.4 − 47.0 → **4.6** = 49.9 − 45.3 | §14.5 | **regge** (entrambe negative, fuori dagli intervalli dei semi). Nota: con i bin di FALCON il costo della mappa non lineare è quasi uguale con e senza il tempo (4.1 e 4.6), prima 8.7 e 4.4; la frase non trae conclusioni dalla differenza | "In S1 the per-bin autoencoder is 4.1 points below FA and LFADS is 4.6 points below GPFA." |
 
 Conteggio: A1-A27 = 27 † nel cap. 5; A28 = 1 † nel cap. 6 (A3 e A2 stanno nella stessa frase ma sono due †).
 
@@ -90,6 +90,32 @@ Conteggio: A1-A27 = 27 † nel cap. 5; A28 = 1 † nel cap. 6 (A3 e A2 stanno ne
 | LFADS, pieces of 600 ms | 28 | 51.7 (50.7 to 52.4) | 0.0460 (0.0457 to 0.0462) | §14.8 |
 | LFADS with the controller | 28 | 45.8 | 0.0742 (0.0737 to 0.0746) | §14.8 |
 
+### Tabella C.3, valori nuovi (bin di FALCON, 04 esteso)
+
+| riga | trial | fase (%) | bit per spike | dove |
+|---|---|---|---|---|
+| GPFA on the same pieces | 12 | 49.9 | 0.0426 | §14.4 (pezzi da 600 ms) |
+| LFADS, pieces of 600 ms | 12 | 45.3 (44.9 to 45.9) | 0.0388 (0.0386 to 0.0390) | §14.4 principale, semi 0-2 |
+| LFADS, pieces of 400 ms | 12 | 45.4 (44.6 to 46.1) | 0.0435 (0.0431 to 0.0438) | §14.4 (GPFA sugli stessi pezzi da 400 ms: 47.3 e 0.0422) |
+| LFADS, pieces of 1 s | 12 | 43.3 (40.0 to 45.8) | 0.0295 (0.0284 to 0.0305) | §14.4 (GPFA sui pezzi da 1 s: 50.0 e 0.0428) |
+| LFADS with the controller | 12 | 39.6 (38.8 to 40.8) | 0.0649 (0.0646 to 0.0654) | §14.4 |
+| Per-bin autoencoder | 12 | 17.1 (16.3 to 17.6) | 0.0345 (0.0341 to 0.0351) | §14.5 |
+| LFADS and Poisson regression | 12 | n/a | 0.0407 (0.0401 to 0.0413) | §14.6 (5 semi) |
+| GPFA and Poisson regression | 12 | n/a | 0.0479 | §14.6 |
+| GPFA on the same pieces | 28 | 51.2 | 0.0451 | §14.8 |
+| LFADS, pieces of 600 ms | 28 | 50.6 (49.7 to 52.0) | 0.0448 (0.0441 to 0.0452) | §14.8 |
+| LFADS with the controller | 28 | 45.0 (44.2 to 46.2) | 0.0748 (0.0741 to 0.0755) | §14.8 |
+
+Didascalia proposta: "Table C.3. LFADS variants in S1. …" senza "with our first binning" (il resto della didascalia da
+rileggere al momento del suggerimento).
+
+**Nuovo, senza †: i pezzi da 400 ms (proposta di frase in più, cap. 5.4, dopo il paragrafo del controller `.15358`).**
+Con i bin di FALCON LFADS con pezzi da 400 ms supera la GPFA sugli stessi pezzi sui nascosti con 3 semi su 3 (con il
+primo binning 2 su 3): per la regola del §14 il verdetto del §12 cambia anche qui. Frase proposta: "Shorter pieces
+have a smaller effect of the same kind. With pieces of 400 ms instead of 600 ms LFADS passes GPFA on the same pieces on
+the held-out channels with 3 seeds of 3, 0.0435 against 0.0422, and stays below it on the phase, 45.4% against 47.3%
+(Table C.3)."
+
 Nota: nella Tabella C.3 "GPFA on the same pieces, 12" ha 0.0422, mentre la Tabella 5.4 (bin di FALCON, stessi pezzi
 del §12) ha 0.0426: sono la stessa misura con i due binning. "GPFA and Poisson regression" 0.0474 (C.3, legacy) e 0.0479
 (Tabella 5.4, FALCON). Da riportare nell'elenco delle grandezze con due valori (Passo 4a).
@@ -98,23 +124,23 @@ del §12) ha 0.0426: sono la stessa misura con i due binning. "GPFA and Poisson 
 
 | # | blocco (L) | frase com'è | dipende da | esito | proposta |
 |---|---|---|---|---|---|
-| C1 | cap.5 `.13960` | "Modelling time is worth 25 to 30 points." | §14.5: GPFA − FA e LFADS − VAE | | |
-| C2 | cap.5 `.13960` | "The nonlinear map adds nothing, with or without time." | §14.5: VAE < FA e LFADS < GPFA (anche per seme) | | |
-| C3 | cap.5 `.13960` | "The held-out channels in the right panel give the same order" | §14.5 nascosti | | |
-| C4 | cap.5 `.15358` | "above every other model" | §14b controller contro GPFA + Poisson, smoothing + GLM | | |
-| C5 | cap.5 `.15358` | "The gain sits in the channels above 3.5 Hz." | §14b controllo 2 (fasce) | | |
-| C6 | cap.5 `.15358` | "The model follows a rhythm at 18 Hz that is common to the population…" | §14b controllo 2-3 | | |
-| C7 | cap.5 `.14945` | "GPFA does not gain from the extra trials." | §14.8 GPFA 12 → 28 | | |
-| C8 | cap.5 `.17952` | "On the held-out channels the gap narrows … and closes with 28 (Section 5.4)." | §13.7 e §14.8 | | |
-| C9 | cap.5 `.17952` | "LFADS needs more trials than GPFA." | §13.6-13.7, §14.8 | | |
-| C10 | cap.6 `.1172` (6.1) | "With 28 trials it reaches GPFA on the phase and passes it on the held-out channels. With inferred inputs it becomes the best model of the held-out channels and a worse description of the phase." | §14.8, §14b | | |
-| C11 | cap.6 `.7540` (6.4) | "The LFADS variants, the phase decoding from Isomap and UMAP and the data-efficiency curves exist only for S1 and with our first binning." | resta "only for S1"; al posto del primo binning: gli iperparametri fissati (scelte del §3 e griglia del §11b) sono stati scelti con il primo binning | | |
-| C12 | cap.6 `.11000` (6.6) | "For LFADS a next step would be to train one model with the controller on the 13 held-in sessions and to measure whether its gain on the held-out channels becomes a gain in velocity decoding." | §14b (il controller resta sopra?) | | |
-| C13 | cap.6 `.11191` (6.6) | "The rhythm at 18 Hz remains unexplained. …" | §14b controllo 2 e §11 (ritmo a 18 Hz) | | |
-| C14 | L `.14577` didascalia fig. 5.3 | "Figure 5.3 (file 04_lfads_nodynamics.png). Time against nonlinearity in S1. Left: … Right: bits per spike on the 40 held-out channels…" | §14.5 e figura nuova | | |
-| C15 | L `.6639` didascalia Tab. C.3 | "LFADS variants in S1, with our first binning. …" | vedi B13 | | |
-| C16 | cap.5 `.13134` | "With the 12 training trials of one session LFADS does not improve on GPFA. On the phase it is below GPFA by 4.2 points in S1…" | già con i bin di FALCON (Tabella 5.3, 5 semi): non cambia, ma vedi "stesso confronto in più punti" | | |
-| C17 | Abstract `.1170` | "With 12 training trials LFADS does not improve on GPFA." | già FALCON (Tabelle 5.3-5.4) | | |
+| C1 | cap.5 `.13960` | "Modelling time is worth 25 to 30 points." | §14.5: GPFA − FA e LFADS − VAE | **regge** (28.7 e 28.2 punti) | nessuna |
+| C2 | cap.5 `.13960` | "The nonlinear map adds nothing, with or without time." | §14.5: VAE < FA e LFADS < GPFA (anche per seme) | **regge** (VAE < FA e LFADS < GPFA, anche seme per seme) | nessuna |
+| C3 | cap.5 `.13960` | "The held-out channels in the right panel give the same order" | §14.5 nascosti | **regge** | numeri in A15 |
+| C4 | cap.5 `.15358` | "above every other model" | §14b controller contro GPFA + Poisson, smoothing + GLM | **regge** (0.0649 contro GPFA + Poisson 0.0479 e smoothing + GLM 0.0417) | nessuna |
+| C5 | cap.5 `.15358` | "The gain sits in the channels above 3.5 Hz." | §14b controllo 2 (fasce) | **regge** (fascia 0.5-2.5 Hz: −0.0216 contro −0.0055 senza controller; sopra 3.5 Hz il controller guadagna in ogni fascia) | nessuna |
+| C6 | cap.5 `.15358` | "The model follows a rhythm at 18 Hz that is common to the population…" | §14b controllo 2-3 | **regge** (32.4% della variazione a 16-20 Hz; picco a 18.08 Hz con entrambi i bin) | nessuna |
+| C7 | cap.5 `.14945` | "GPFA does not gain from the extra trials." | §14.8 GPFA 12 → 28 | regge al limite: la GPFA guadagna 1.3 punti sulla fase (49.9 → 51.2) e 0.0025 sui nascosti (prima −0.3 e 0.0027) | in A16: "GPFA gains little from the extra trials, 1.3 points on the phase." |
+| C8 | cap.5 `.17952` | "On the held-out channels the gap narrows … and closes with 28 (Section 5.4)." | §13.7 e §14.8 | **regge** (con 28 trial distanza 0.0003, pareggio) | numeri in A25 |
+| C9 | cap.5 `.17952` | "LFADS needs more trials than GPFA." | §13.6-13.7, §14.8 | **regge** | nessuna |
+| C10 | cap.6 `.1172` (6.1) | "With 28 trials it reaches GPFA on the phase and passes it on the held-out channels. With inferred inputs it becomes the best model of the held-out channels and a worse description of the phase." | §14.8, §14b | **non regge** ("passes it on the held-out channels": ora 2 semi su 3, pareggio) | "With 28 trials it reaches GPFA on both measures without passing it. With inferred inputs it becomes the best model of the held-out channels and a worse description of the phase." |
+| C11 | cap.6 `.7540` (6.4) | "The LFADS variants, the phase decoding from Isomap and UMAP and the data-efficiency curves exist only for S1 and with our first binning." | resta "only for S1"; al posto del primo binning: gli iperparametri fissati (scelte del §3 e griglia del §11b) sono stati scelti con il primo binning | **non regge** nella seconda metà: ora tutto è con i bin di FALCON; restano "only for S1" e gli iperparametri scelti con il primo binning | da rileggere il blocco: "…exist only for S1. They use the FALCON bins, but the hyperparameters of CEBRA and the grid of LFADS were chosen with our first binning and were not chosen again." |
+| C12 | cap.6 `.11000` (6.6) | "For LFADS a next step would be to train one model with the controller on the 13 held-in sessions and to measure whether its gain on the held-out channels becomes a gain in velocity decoding." | §14b (il controller resta sopra?) | **regge** (il controller resta il migliore sui nascosti) | nessuna |
+| C13 | cap.6 `.11191` (6.6) | "The rhythm at 18 Hz remains unexplained. …" | §14b controllo 2 e §11 (ritmo a 18 Hz) | **regge** | nessuna |
+| C14 | L `.14577` didascalia fig. 5.3 | "Figure 5.3 (file 04_lfads_nodynamics.png). Time against nonlinearity in S1. Left: … Right: bits per spike on the 40 held-out channels…" | §14.5 e figura nuova | da controllare sulla figura `_en` del 04 esteso (Passo 3) |  |
+| C15 | L `.6639` didascalia Tab. C.3 | "LFADS variants in S1, with our first binning. …" | vedi B13 | **cambia**: valori nuovi, didascalia senza "with our first binning" | Tabella C.3 nuova sotto (B13) |
+| C16 | cap.5 `.13134` | "With the 12 training trials of one session LFADS does not improve on GPFA. On the phase it is below GPFA by 4.2 points in S1…" | già con i bin di FALCON (Tabella 5.3, 5 semi): non cambia, ma vedi "stesso confronto in più punti" | **regge** (già bin di FALCON) | nessuna |
+| C17 | Abstract `.1170` | "With 12 training trials LFADS does not improve on GPFA." | già FALCON (Tabelle 5.3-5.4) | **regge** (già bin di FALCON) | nessuna |
 
 Ricerche da rifare nel Passo 4 in tutti i tab dei due doc: "first binning", "28 trials", "18 Hz", "controller", "3.5 Hz".
 Al 16/11 16:45 nel doc L: "first binning" in cap.5 `.188`, cap.6 `.7540`, Tabella C.3 `.6639`; "28 trials" in cap.6
