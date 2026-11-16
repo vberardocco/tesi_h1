@@ -121,6 +121,53 @@ PATTERNS = [
     (rf"^LFADS \(seme {NUM}\): primo fattore ordinato$", r"LFADS (seed \1): first ordered factor"),
 ]
 
+EXACT.update({
+    "12 + 16 trial, con le altre due sessioni": "12 + 16 trials, with the other two sessions",
+    "12 trial di training": "12 training trials", "CEBRA-Time (4 dimensioni)": "CEBRA-Time (4 dimensions)",
+    "Canali nascosti (solo i modelli che ricostruiscono l'attività)": "Hidden channels (only the models that reconstruct the activity)",
+    "Canali nascosti (verde: con la regressione di Poisson)": "Hidden channels (green: with the Poisson regression)",
+    "Canali nascosti dei trial di test": "Hidden channels of the test trials",
+    "Canali nascosti dei trial di test (barre nere: minimo-massimo tra i semi)": "Hidden channels of the test trials (black bars: min-max over seeds)",
+    "Da sinistra a destra in ogni coppia: trial visti (training) → trial nuovi (test); in grigio i 5 blocchi":
+        "Left to right in each pair: seen trials (training) → new trials (test); in grey the 5 blocks",
+    "FA\nlineare,\nsenza tempo": "FA\nlinear,\nno time", "Fase (linea tratteggiata: la principale)": "Phase (dashed line: the main configuration)",
+    "GPFA\n+ regressione di Poisson": "GPFA\n+ Poisson regression", "GPFA\nlineare,\ncon il tempo": "GPFA\nlinear,\nwith time",
+    "GPFA + regressione di Poisson": "GPFA + Poisson regression", "GPFA + regressione di Poisson\n(§12.4)": "GPFA + Poisson regression\n(§12.4)",
+    "GPFA alla pari con gli stessi fattori": "matched GPFA with the same factors", "GPFA alla pari sugli stessi pezzi": "matched GPFA on the same pieces",
+    "L2 sul generatore × 10": "generator L2 × 10", "LFADS\n(5 semi)": "LFADS\n(5 seeds)", "LFADS\n(§12.4, 5 semi)": "LFADS\n(§12.4, 5 seeds)",
+    "LFADS\nnon lineare,\ncon il tempo": "LFADS\nnonlinear,\nwith time", "LFADS (3 semi)": "LFADS (3 seeds)", "LFADS (5 semi)": "LFADS (5 seeds)",
+    "LFADS + regressione di Poisson": "LFADS + Poisson regression", "LFADS + regressione di Poisson\n(5 semi)": "LFADS + Poisson regression\n(5 seeds)",
+    "LFADS a 4 trial, con i passi del §12": "LFADS with 4 trials, with the steps of §12", "LFADS con il controller": "LFADS with the controller",
+    "LFADS con il controller\n(§14b, 3 semi)": "LFADS with the controller\n(§14b, 3 seeds)", "LFADS con il controller (§14b)": "LFADS with the controller (§14b)",
+    "LFADS, seme 0": "LFADS, seed 0", "LFADS: media dei 3 semi (punti piccoli: i semi)": "LFADS: mean of the 3 seeds (small dots: the seeds)",
+    "Per fascia di frequenza, tutta la sessione": "By frequency band, whole session",
+    "Riconoscimento della fase (a caso 12.5%)": "Phase recognition (chance 12.5%)",
+    "Riconoscimento della fase, metodi senza etichette": "Phase recognition, unsupervised methods",
+    "Riconoscimento della fase, trial di test": "Phase recognition, test trials",
+    "Trial 12, canale nascosto 102 (blocco 3: il trial è di test); in alto i bin con spike":
+        "Trial 12, hidden channel 102 (block 3: it is a test trial); at the top the bins with spikes",
+    "VAE per bin": "per-bin VAE", "VAE per bin\n(3 semi)": "per-bin VAE\n(3 seeds)", "VAE per bin\nnon lineare,\nsenza tempo": "per-bin VAE\nnonlinear,\nno time",
+    "bit per spike, 10 nascosti": "bits per spike, 10 hidden", "bit per spike, 40 nascosti": "bits per spike, 40 hidden",
+    "bit per spike, 40 nascosti, trial di test": "bits per spike, 40 hidden, test trials", "controller": "controller",
+    "fase riconosciuta (%), tetto (a caso 12.5)": "phase recognised (%), ceiling (chance 12.5)",
+    "fase riconosciuta (%), tetto: 25 fattori (a caso 12.5)": "phase recognised (%), ceiling: 25 factors (chance 12.5)",
+    "fase riconosciuta (%), trial mai visti": "phase recognised (%), unseen trials", "fase riconosciuta (%), tutti i fattori": "phase recognised (%), all factors",
+    "fattori 10": "10 factors", "fattori 40": "40 factors",
+    "firing rate smussato (σ = 50 ms), solo per l'occhio": "smoothed firing rate (σ = 50 ms), for the eye only",
+    "generatore 128": "generator 128", "generatore 32": "generator 32", "media sui blocchi": "mean over blocks",
+    "peso del KL × 0.1": "KL weight × 0.1", "pezzi da 1 s": "1 s pieces", "pezzi da 400 ms": "400 ms pieces", "principale (§12)": "main (§12)",
+    "secondi dall'inizio del trial": "seconds from trial start", "smoothing\n+ GLM\n(riferimento)": "smoothing\n+ GLM\n(reference)",
+    "smoothing + GLM": "smoothing + GLM", "smoothing + GLM\n(riferimento, §12.4)": "smoothing + GLM\n(reference, §12.4)",
+    "smoothing + GLM (riferimento)": "smoothing + GLM (reference)", "spike al secondo": "spikes per second",
+    "trial di training (28 = i nostri 12 + i 16 delle altre due sessioni; quadrati vuoti)":
+        "training trials (28 = our 12 + the 16 of the other two sessions; empty squares)",
+    "trial di training dati al modello (su 12)": "training trials given to the model (out of 12)",
+    "tutta la sessione": "whole session", "tutte le dimensioni (tetto)": "all dimensions (ceiling)",
+})
+PATTERNS += [
+    (rf"^fascia {NUM}\n{NUM}-{NUM} Hz$", r"band \1\n\2-\3 Hz"),
+]
+
 
 def traduci(s):
     if s in EXACT:

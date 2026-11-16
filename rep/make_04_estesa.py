@@ -165,10 +165,48 @@ POOL_LF = _NoPool()"""
     replace[157] = [("fits = Parallel(n_jobs=3)(delayed(gpfa_fit_whole)(seg_sets[i], x_dim, iters) for i in todo)",
                      "assert not todo, f'VERIFICA CACHE: {len(todo)} GPFA da stimare'; fits = []")]
 
+# Il FOOTER di build_nb salva in un solo pkl numeri, tabelle, dizionari e array (~0,8-1 GB). Nella prova del 16/11 il
+# disco si è riempito proprio lì e il notebook eseguito non si è salvato. Qui: prima un pkl piccolo (numeri, tabelle e
+# i dizionari che pesano meno di 50 MB), poi il pkl completo come nel FOOTER, solo se dopo resterebbero almeno 2 GB
+# liberi; se la scrittura fallisce si cancella il file parziale, così run_nb.py può salvare il notebook eseguito.
+FOOTER_SAFE = '''# ===== REPLICA ESTESA (aggiunta): salva i numeri e le tabelle del notebook (prima il pkl piccolo, poi quello completo) =====
+import pickle, numbers, os, shutil
+_num = {k: float(v) for k, v in globals().items() if not k.startswith("_") and isinstance(v, numbers.Real) and not isinstance(v, bool)}
+_tabs = {k: v for k, v in globals().items() if not k.startswith("_") and isinstance(v, pd.DataFrame)}
+_dicts, _big = {}, []
+for k, v in list(globals().items()):                         # dizionari di risultati (accuratezze, misure): solo se si salvano
+    if not k.startswith("_") and isinstance(v, dict) and k.isupper():
+        try:
+            _b = pickle.dumps(v)
+        except Exception:
+            continue
+        (_dicts.__setitem__(k, v) if len(_b) < 50_000_000 else _big.append(k))
+        del _b
+with open(REP / f"{OUT_NAME}_numeri.pkl", "wb") as f:
+    pickle.dump(dict(numbers=_num, tables=_tabs, dicts=_dicts, dizionari_grandi_esclusi=_big), f)
+print(f"pkl piccolo: {len(_num)} numeri, {len(_tabs)} tabelle, {len(_dicts)} dizionari (esclusi perché > 50 MB: {_big})")
+_arrs = {k: v for k, v in globals().items() if not k.startswith("_") and isinstance(v, np.ndarray) and v.size <= 2_000_000}
+_need = (sum(v.nbytes for v in _arrs.values()) + 50e6 * len(_big)) / 1e9 + 0.3
+_free = shutil.disk_usage(REP).free / 1e9
+_path = REP / f"{OUT_NAME}.pkl"
+if _free - _need < 2.0:
+    print(f"pkl completo NON scritto: liberi {_free:.1f} GB, ne servirebbero circa {_need:.1f} lasciando almeno 2 GB")
+else:
+    try:
+        _dicts_all = {**_dicts, **{k: globals()[k] for k in _big}}
+        with open(_path, "wb") as f:
+            pickle.dump(dict(numbers=_num, tables=_tabs, arrays=_arrs, dicts=_dicts_all), f)
+        print(f"salvati {len(_num)} numeri, {len(_tabs)} tabelle, {len(_arrs)} array, {len(_dicts_all)} dizionari in {_path}")
+    except OSError as e:
+        if _path.exists():
+            _path.unlink()
+        print(f"pkl completo NON scritto ({e}); file parziale cancellato")
+'''
+
 if __name__ == "__main__":
     from build_nb import FOOTER
     out = REP / SID / f"{NAME}.ipynb"
-    n = build(SRC, out, skip=SKIP, replace=replace, insert_before=ins, append=[FOOTER],
+    n = build(SRC, out, skip=SKIP, replace=replace, insert_before=ins, append=[FOOTER_SAFE],
               title=f"# REPLICA ESTESA del 04 sulla sessione {SID}\n\nBin di FALCON (io.load_session, `bins=\"falcon\"`); "
                     "stessi iperparametri del 04 e della replica del 29/10, senza le sweep del §3 e del §11b; con il §7-§8 e "
                     "il §13.5-§15. Generato da rep/make_04_estesa.py (notte del 16/11).")
