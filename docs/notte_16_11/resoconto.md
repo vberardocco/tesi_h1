@@ -93,3 +93,11 @@ seme migliore tocca il tetto.
 - Disco: 3,7 GB liberi alle 21:32. I modelli nuovi scritti finora in cache_04 pesano 1,5 GB; lo swap è a 11 GB e il
   kernel del notebook ne tiene circa 5. Rischio di disco pieno prima della fine: il comando di attesa ora mi sveglia
   anche sotto i 2,2 GB liberi.
+- **Figure del 04 esteso già salvate (§1-§14a, 16 figure)**: `_en` rese durante il run (figures/ e
+  rep/19250108T110520/figures/). Le 12 gemelle italiane delle figure che c'erano anche nella replica del 29/10 sono
+  **identiche al pixel** a rep/19250108T110520/figures: altra conferma che il 04 esteso rifà gli stessi numeri. Nel
+  controllo visivo: **04_summary** (§8) ha nella legenda tre numeri scritti a mano nel codice del notebook, del primo
+  binning ("42.2%", "44.9%", "48.5%"), mentre le linee sono calcolate (con i bin di FALCON 41.4, 43.6 e 50.1, da
+  04_rep.out.ipynb celle 10, 39 e 63): nella `_en` le etichette dicono i valori delle linee; l'italiana (in
+  figures_estesa) ha ancora i numeri vecchi. Da correggere nel sorgente del 04 (cella 97, righe 2761-2763 di
+  .src_04_deep.py), se si vuole.
