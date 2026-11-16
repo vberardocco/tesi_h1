@@ -177341,3 +177341,14 @@ soglia,GPFA,25,knn10,,falcon,cv5_trial,3_orologio_online_R7,,,,,R7_si_esatto,1.0
 soglia,GPFA,25,knn10,,falcon,cv5_trial,3_orologio_online_R7,,,,,n_sessioni_ok_esatto,3.0,2026-11-07T12:43:00,a67b819,~/tesi_h1_git/scripts/slide10_online_registro.py
 replica_04_estesa,spettro_popolazione,,,S1_set_1,falcon,,11_picco_spettro,,,,,picco_hz,18.078149268372435,2026-11-16T17:07:34,e790496,~/tesi_h1_work/rep/notte_16_11/picco_18hz.py
 replica_04_estesa,spettro_popolazione,,,S1_set_1,falcon,,11_picco_spettro,,,,,canali_attivi,160.0,2026-11-16T17:07:34,e790496,~/tesi_h1_work/rep/notte_16_11/picco_18hz.py
+replica_04_estesa,gpfa_alla_pari,,,S1_set_1,falcon,,14d_12+16_trial,,,,,fase_tetto_pct,51.2,2026-11-17T00:53:23,d4f15c5,~/tesi_h1_work/rep/notte_16_11/registro_04_estesa.py
+replica_04_estesa,lfads,,,S1_set_1,falcon,,14d_12+16_trial,,,,,fase_tetto_pct,50.6,2026-11-17T00:53:23,d4f15c5,~/tesi_h1_work/rep/notte_16_11/registro_04_estesa.py
+replica_04_estesa,lfads,,,S1_set_1,falcon,,14d_12+16_trial,,,,,bps_nascosti,0.0448,2026-11-17T00:53:23,d4f15c5,~/tesi_h1_work/rep/notte_16_11/registro_04_estesa.py
+replica_04_estesa,gpfa_alla_pari,,,S1_set_1,falcon,,14d_12+16_trial,,,,,bps_nascosti,0.0451,2026-11-17T00:53:23,d4f15c5,~/tesi_h1_work/rep/notte_16_11/registro_04_estesa.py
+replica_04_estesa,smoothing_glm,,,S1_set_1,falcon,,14d_12+16_trial,,,,,bps_nascosti,0.0496,2026-11-17T00:53:23,d4f15c5,~/tesi_h1_work/rep/notte_16_11/registro_04_estesa.py
+replica_04_estesa,lfads_controller,,,S1_set_1,falcon,,14b_controller,,,,,bps_nascosti,0.0649,2026-11-17T00:53:23,d4f15c5,~/tesi_h1_work/rep/notte_16_11/registro_04_estesa.py
+replica_04_estesa,lfads_controller,,,S1_set_1,falcon,,14b_controller,,,,,fase_tetto_pct,39.6,2026-11-17T00:53:24,d4f15c5,~/tesi_h1_work/rep/notte_16_11/registro_04_estesa.py
+replica_04_estesa,vae_per_bin,,,S1_set_1,falcon,,14.5_vae_per_bin,,,,,fase_tetto_pct,17.1,2026-11-17T00:53:24,d4f15c5,~/tesi_h1_work/rep/notte_16_11/registro_04_estesa.py
+replica_04_estesa,vae_per_bin,,,S1_set_1,falcon,,14.5_vae_per_bin,,,,,fase_primi3_pct,12.1,2026-11-17T00:53:24,d4f15c5,~/tesi_h1_work/rep/notte_16_11/registro_04_estesa.py
+replica_04_estesa,vae_per_bin,,,S1_set_1,falcon,,14.5_vae_per_bin,,,,,bps_nascosti,0.0345,2026-11-17T00:53:24,d4f15c5,~/tesi_h1_work/rep/notte_16_11/registro_04_estesa.py
+replica_04_estesa,vae_per_bin,,,S1_set_1,falcon,,14.5_vae_per_bin,,,,,nuovi_su_visti,0.53,2026-11-17T00:53:24,d4f15c5,~/tesi_h1_work/rep/notte_16_11/registro_04_estesa.py

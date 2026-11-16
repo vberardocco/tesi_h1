@@ -5,9 +5,23 @@ all'utente.
 
 ## In cima: frasi della stesura che non reggono
 
-(Passo 4, da fare.) Già noto prima dei calcoli: nel cap. 5.3 "None of them exceeds the 42.2%† of the 25 PCs" era
-falsa con i numeri vecchi (UMAP 42.6 > 42.2); con i bin di FALCON UMAP 40.9 (40.3-41.5) < 41.4 sulla media, ma il
-seme migliore tocca il tetto.
+Esiti secondo docs/notte_16_11/regole.md; dettagli in mappa_dagger.md e verdetti_04_estesa.md.
+
+1. **Cap. 5.4, "More data and inferred inputs" (L `.14945`) e cap. 6.1 (L `.1172`): non reggono.** Con i bin di
+   FALCON i 16 trial in più **non portano LFADS sopra la GPFA**: fase 50.6% (49.7-52.0 tra i semi) contro 51.2%
+   (1 seme su 3 sopra; la media ora è sotto), nascosti 0.0448 (0.0441-0.0452) contro 0.0451 (2 semi su 3 sopra). Per
+   la regola del §14 è un **pareggio**, non più "passes GPFA with 3 seeds of 3". Restano: il controller sopra la GPFA
+   sui nascosti con 3 semi su 3 (12 trial 0.0649, 28 trial 0.0748). Frasi proposte nella mappa (A16-A18, C10).
+2. **Novità della stessa regola**: con i **pezzi da 400 ms** (§14b, 12 trial, senza controller) LFADS supera la GPFA
+   sugli stessi pezzi sui nascosti con **3 semi su 3** (0.0435, 0.0431-0.0438, contro 0.0422); prima 2 su 3. La tesi
+   non ne parla (Tabella C.3 ha la riga, 46.2 e 0.0423 †): proposta nella mappa.
+3. **Cap. 5.3 "None of them exceeds the 42.2%† of the 25 PCs"**: era falsa con i numeri vecchi (UMAP 42.6 > 42.2);
+   con i bin di FALCON UMAP 40.9 (40.3-41.5) contro 41.4: regge sulla media, ma il seme migliore tocca il tetto
+   (terzo esito, A7).
+4. **Notebook 04, conclusioni su CEBRA che non reggono** (non sono nella stesura, sì nelle Letture del 04): "allenare
+   di più peggiora" (5000 passi ora +2.7 con 3 semi su 3), "CEBRA vale UMAP" a 15 coordinate (ora +3.8 sopra),
+   "distanza euclidea pari a CEBRA a 4 dimensioni" (ora 2.6 sotto); §13.6 "LFADS sopra la GPFA in 1 caso su 15 a
+   12 trial" (ora 3 su 15).
 
 ## Macchina
 
@@ -56,6 +70,48 @@ seme migliore tocca il tetto.
   è ripartita da sola sul file di fine).
 
 ## Passo 1 · Il run lungo
+
+- **Finito alle 00:49:57** (7 h 09). Nessun errore. Due allarmi del disco: 22:11 (2,10 GB) e 00:01 (1,19 GB, swap
+  salito da 12 a 13 GB); la seconda volta ho scelto di **non fermarlo** (mancavano ~40 minuti; fermarlo voleva dire
+  rifare tutto il notebook con la stessa memoria) e ho abbassato la soglia d'emergenza a 0,6 GB. Il controllo dopo
+  (rep/notte_16_11/controlla_cache.py: CRC di ogni archivio .npz e .pt scritto stanotte) non trova **nessun file
+  troncato** su 2.055. Il pkl completo non è stato scritto (2,8 GB liberi, ne servivano 3); c'è il pkl dei numeri
+  (04_rep_estesa_numeri.pkl, 698 MB, 86 numeri, 17 tabelle, 114 dizionari; esclusi 10 dizionari sopra 50 MB:
+  traiettorie e previsioni, non numeri citati).
+- Tempi: §7-§8 e celle fino al §13.4 entro le 18:55; §13.5 45 min; §14a 1 h 29; §14b 1 h 07; controlli 14 min; §14c
+  22 min; §14d 1 h 54 (60 allenamenti LFADS e 5 GPFA).
+- Alle 00:50 la coda è passata al 03 (nb03).
+
+## Passo 2 · Confronti, tabelle, verdetti, registro (00:50 → )
+
+- **2a**. Celle fino al §13.4 uguali alla replica del 29/10 (80 su 80 con lo stesso codice; le 13 con codice diverso
+  danno le stesse uscite, a parte una frase scritta a mano nel sorgente). Basi a 12 trial = Tabelle 5.2-5.4 della tesi
+  (colonna "rif. S1" di confronto.csv): nessuna differenza da spiegare. **Da sapere**: con i bin di FALCON cambiano
+  anche i trial di test dei 5 blocchi (GroupKFold sui punti di valutazione, 1106 → 1099), quindi ogni confronto
+  originale → nuovo somma binning e divisione dei trial (era già così il 29/10).
+- **2b**. rep/tabelle/19250108T110520_estesa.md (`python rep/tabelle.py --estesa`): §7, §8, §13.5-§15, originale →
+  rif. S1. Limite: la tabella del §13.6 (indice a due livelli) esce con le sole righe della FA; i valori di GPFA e
+  LFADS sono nel testo stampato e in verdetti_04_estesa.md.
+- **2c**. Verdetti in docs/notte_16_11/verdetti_04_estesa.md. §7: 12 regge, 3 non reggono (7a.2 "vale UMAP" a 15
+  coordinate, 7a.3 "pari a CEBRA 4 dim", 7a.6 "allenare di più peggiora"). §8: punti 6 e 8 reggono, 1 e 7 terzo esito,
+  3 non regge (per il §7a). §13: tutto regge tranne 13.6b (i conteggi dei casi sopra la GPFA: 3 su 15 a 12 trial).
+  §14: stesse categorie tranne due: pezzi da 400 ms pareggio → **cambia**, 28 trial nascosti **cambia → pareggio**.
+- **2d**. Registro (rep/notte_16_11/registro_04_estesa.py, dalla copia di lavoro, commit d4f15c5 senza "-dirty"): 11
+  righe, esperimento replica_04_estesa, S1_set_1, bin falcon (righe del registro vivo 177.676 → 177.687; copia nel
+  repo +11 con sync_registro.py). `ctrl_hz` era già scritto (picco_18hz.py, 18,08 Hz con entrambi i bin).
+
+| chiave | vecchio (bin legacy) | nuovo (bin di FALCON) |
+|---|---|---|
+| `l28_fase_gpfa` | 51,1 | 51,2 |
+| `l28_fase_lfads` | 51,7 | 50,6 |
+| `l28_bps_lfads` | 0,0460 | 0,0448 |
+| `l28_bps_gpfa` | 0,0449 | 0,0451 |
+| `l28_bps_smooth` | 0,0495 | 0,0496 |
+| `ctrl_bps` | 0,0631 | 0,0649 |
+| `ctrl_fase` | 41,8 | 39,6 |
+| `ctrl_hz` | 18 | 18 (18,08) |
+| VAE §14.5: fase tetto / primi 3 / bit per spike / nuovi su visti | 17,1 / 12,8 / 0,0348 / 0,54 | 17,1 / 12,1 / 0,0345 / 0,53 |
+
 
 - Lanciato verso le 17:41 nella coda di stanotte, dopo la prova (in anticipo sull'orario del prompt, 18:30). Dopo il
   04 la coda esegue: nb03, rep02_S1, rep02_S2, rep02_S5, rep04_S2, rep04_S5, nb01, nb02, nb04leg (Passi 3c-3d, in
