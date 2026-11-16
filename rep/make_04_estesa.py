@@ -97,7 +97,34 @@ SMOKE_CEBRA = '''if SMOKE:                                                   # P
         jobs = [dict(j, cfg=dict(j["cfg"], max_iterations=min(j["cfg"].get("max_iterations", 20), 20))) for j in jobs]
         return _run_cebra_cached_full(jobs, fn)'''
 
+# Memoria (aggiunto il 16/11 dopo la prima prova): i processi del gruppo di CEBRA (POOL, 2) e di LFADS (POOL_LF, 6)
+# restano vivi per tutto il notebook e crescono a ogni allenamento (nella prova ~3 GB ciascuno per CEBRA, finiti nello
+# swap, che sta sullo stesso disco). Qui si rinnovano a blocchi: stessi allenamenti, stesso ordine dei risultati,
+# stesse impronte (run_cebra e run_lfads_cached non entrano in job_key / lf_key).
+POOL_CEBRA_RENEW = """# REPLICA ESTESA (notte del 16/11): i 2 processi di CEBRA si rinnovano ogni 30 allenamenti (memoria)
+_run_cebra_pool = run_cebra
+def run_cebra(jobs, fn=None):
+    global POOL
+    out = []
+    for i_ in range(0, len(jobs), 30):
+        out += _run_cebra_pool(jobs[i_:i_ + 30], fn)
+        POOL.shutdown(wait=True)
+        POOL = ProcessPoolExecutor(max_workers=2)
+    return out"""
+POOL_LF_RENEW = """# REPLICA ESTESA (notte del 16/11): i 6 processi di LFADS si rinnovano ogni 60 allenamenti (memoria)
+_run_lfads_cached_pool = run_lfads_cached
+def run_lfads_cached(jobs):
+    global POOL_LF
+    out = []
+    for i_ in range(0, len(jobs), 60):
+        out += _run_lfads_cached_pool(jobs[i_:i_ + 60])
+        POOL_LF.shutdown(wait=True)
+        POOL_LF = ProcessPoolExecutor(max_workers=6)
+    return out"""
+
 ins = {3: [HEADER],
+       27: [POOL_CEBRA_RENEW],
+       135: [POOL_LF_RENEW],
        51: ["N_ITER = 20 if SMOKE else 1000                            # REPLICA: il numero di passi del §3.2"],
        76: ["N_ITER_BEH = 20 if SMOKE else 1000                        # REPLICA: il numero di passi del §6.2"],
        85: [SMOKE_CEBRA],
