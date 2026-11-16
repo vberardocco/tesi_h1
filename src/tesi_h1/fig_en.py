@@ -117,6 +117,25 @@ def _log(name, rec):
         pass
 
 
+_RC_SKIP = ("backend", "interactive", "webagg.", "keymap.", "toolbar", "savefig.directory", "figure.max_open_warning",
+            "timezone", "date.", "animation.", "_internal")
+
+
+def _rc_snapshot():
+    """I parametri di stile attivi (rcParams) che si possono salvare in JSON: dal font.size dipendono anche i tick."""
+    import matplotlib as mpl
+    out = {}
+    for k, v in mpl.rcParams.items():
+        if k.startswith(_RC_SKIP):
+            continue
+        try:
+            json.dumps(v)
+            out[k] = v
+        except TypeError:
+            pass
+    return out
+
+
 def _after_save(fig, fname, kwargs):
     import matplotlib as mpl
     if not isinstance(fname, (str, os.PathLike)):
@@ -132,7 +151,8 @@ def _after_save(fig, fname, kwargs):
         dpi = fig.dpi
     meta = {"orig": str(path), "dpi": float(dpi), "time": time.strftime("%Y-%m-%d %H:%M:%S"),
             "kwargs": {k: (v if isinstance(v, (int, float, str, bool, type(None))) else repr(v))
-                       for k, v in kwargs.items() if k != "dpi"}}
+                       for k, v in kwargs.items() if k != "dpi"},
+            "rc": _rc_snapshot()}                           # lo stile attivo al salvataggio: il render lo rimette
     try:
         strings = strings_of(fig)
     except Exception as e:                                  # pragma: no cover
@@ -197,6 +217,14 @@ def decimal_point(s: str) -> str:
     return _DEC.sub(r"\1.\2", s)
 
 
+_MATH_CMD = re.compile(r"\\(mathdefault|mathregular|times|cdot|minus|mathrm|mathit|,|;|!)")
+
+
+def has_words(s: str) -> bool:
+    """Vero se la stringa contiene lettere fuori dai comandi di formato del mathtext ($\\mathdefault{10^{2}}$: no)."""
+    return bool(re.search(r"[A-Za-zÀ-ÿ]", _MATH_CMD.sub("", s)))
+
+
 class Translator:
     """Traduce una stringa: prima il dizionario sulla stringa intera, poi la virgola decimale, poi riga per riga."""
 
@@ -218,11 +246,11 @@ class Translator:
             self.decimals.append((s, s2))
             if s2 in self.d:
                 return self.d[s2]
-        if not re.search(r"[A-Za-zÀ-ÿ]", s2):
+        if not has_words(s2):
             return s2                                       # solo numeri e simboli
         if "\n" in s2:
             parts = s2.split("\n")
-            if all((p in self.d) or not re.search(r"[A-Za-zÀ-ÿ]", p) for p in parts):
+            if all((p in self.d) or not has_words(p) for p in parts):
                 return "\n".join(self.d.get(p, p) for p in parts)
         self.missing.add(s)
         return s2
@@ -298,7 +326,15 @@ def render(run: str, dictionary, dest=None, names=None, base=None, suffix="_en")
             if kw.get("bbox_inches") not in (None, "tight"):
                 kw.pop("bbox_inches", None)
             target.parent.mkdir(parents=True, exist_ok=True)
-            fig.savefig(target, dpi=meta["dpi"], **kw)
+            rc = {}
+            for k, v in meta.get("rc", {}).items():           # lo stile del salvataggio originale (font, tick, griglie)
+                try:
+                    matplotlib.rcParams.validate[k](v)
+                    rc[k] = v
+                except Exception:
+                    pass
+            with matplotlib.rc_context(rc):
+                fig.savefig(target, dpi=meta["dpi"], **kw)
             plt.close(fig)
             rec.update(ok=True, out=str(target), missing=sorted(tr.missing), decimals=tr.decimals)
         except Exception as e:

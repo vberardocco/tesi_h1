@@ -6,6 +6,8 @@
   lo è.
 - unisci FILE.json: aggiunge al dizionario le voci di FILE.json (stringa -> traduzione non vuota); non sovrascrive.
 - render RUN DEST [NOMI...]: rende le _en del run; DEST = "accanto" (accanto all'originale), oppure una cartella.
+- render_map RUN RADICE_ORIGINALI RADICE_USCITE [NOMI...]: come render, con l'uscita in RADICE_USCITE/<percorso relativo
+  dell'originale sotto RADICE_ORIGINALI>/<nome>_en.png (per le figure rifatte in una cartella temporanea).
 - provini OUT.png FILE...: foglio di provini (3 × 3) delle immagini date, con il nome sotto ciascuna.
 """
 import json
@@ -32,13 +34,13 @@ def save_dic(d):
 
 
 def covered(s, d):
-    if s in d or not LETTER.search(s):
+    if s in d or not fig_en.has_words(s):
         return True
     s2 = fig_en.decimal_point(s)
-    if s2 in d or not LETTER.search(s2):
+    if s2 in d or not fig_en.has_words(s2):
         return True
     if "\n" in s2:
-        return all(p in d or not LETTER.search(p) for p in s2.split("\n"))
+        return all(p in d or not fig_en.has_words(p) for p in s2.split("\n"))
     return False
 
 
@@ -73,6 +75,8 @@ def render(run, dest, names=None):
     d = load_dic()
     if dest == "accanto":
         dest = None
+    elif isinstance(dest, str):
+        dest = Path(dest)
     recs = fig_en.render(run, d, dest=dest, names=names)
     bad = [r for r in recs if not r["ok"] or r.get("missing")]
     for r in recs:
@@ -112,6 +116,12 @@ if __name__ == "__main__":
         unisci(args[0])
     elif cmd == "render":
         render(args[0], args[1], args[2:] or None)
+    elif cmd == "render_map":                           # render_map RUN RADICE_ORIGINALI RADICE_USCITE [NOMI...]
+        src_root, dst_root = Path(args[1]).resolve(), Path(args[2])
+        def _dest(orig, src_root=src_root, dst_root=dst_root):
+            rel = Path(orig).resolve().relative_to(src_root)
+            return dst_root / rel.parent / f"{rel.stem}_en{rel.suffix}"
+        render(args[0], _dest, args[3:] or None)
     elif cmd == "provini":
         provini(args[0], args[1:])
     else:
