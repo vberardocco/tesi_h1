@@ -143,13 +143,13 @@ Per ognuna delle 9 figure del doc X: immagine (`_en`), didascalia e testo che la
 | fig. | file | didascalia (L) | testo che la cita | esito del confronto |
 |---|---|---|---|---|
 | 5.1 | 02new_pca_phase_averages.png | `.2114` | `.1458` | |
-| 5.2 | step10_isomap_singolo.png | `.9777` | `.9276` | |
+| 5.2 | step10_isomap_singolo.png | `.9777` | `.9276` | Numeri e oggetti coincidono (S1, S2, S5; 5 gemelli gaussiani; titoli S1 +5.3 contro −9.2, S2 +6.2 contro −9.7, S5 +0.9 contro −9.0). Differenza: la didascalia dice "at d = 3", la figura mostra d da 1 a 10 (d = 3 solo nei titoli). Proposta: "…Isomap over PCA for d from 1 to 10 (values at d = 3 in the panel titles) on the single-trial points…". Bin di FALCON già nella figura (titolo). |
 | 5.3 | 04_lfads_nodynamics.png | `.14577` | `.13960` ("Look at the left panel", "right panel") | |
 | 5.4 | r2_vs_components.png | `.20060` | `.19605` ("Look first at the curve of the largest PCs") | |
 | 5.5 | fig_A_conditions_by_days.png | `.22717` | `.23421` | |
 | 5.6 | fig_E_stability_by_days_k15.png | `.29557` | `.28741` ("Look at the medians") | |
-| C.1 | step1_saturazione.png | `.5224` | `.4952` | |
-| C.2 | step10_tme.png | `.6390` | `.10073` | |
+| C.1 | step1_saturazione.png | `.5224` | `.4952` | Numeri e oggetti coincidono (10 estrazioni, mediana e intervallo, tre adattamenti di R6, da 20 a 160 canali). Due differenze: l'ordine delle misure nella didascalia (FA, 80%, primi 12 PC) non è quello dei pannelli (80%, primi 12 PC, FA); la figura ha anche i riferimenti di letteratura (Silvernagel 2026, Gallego 2018, Degenhart 2020, Oby 2019) che la didascalia non nomina (Degenhart 2020 è "non verificata" in letteratura.md). Proposta: elencare le misure nell'ordine dei pannelli e aggiungere "Grey marks: values reported in the literature for the channel counts shown." |
+| C.2 | step10_tme.png | `.6390` | `.10073` | Coincide: 16 × 50 bin, 100 surrogati TME, S1/S2/S5, p = 0.495, 0.614, 0.950 nei titoli. La linea tratteggiata (95° percentile del nullo) non è in didascalia: si può aggiungere "Dotted line: 95th percentile of the null." |
 | C.3 | r2_vs_channels.png | `.7634` | `.20359` | |
 
 ## F · `\includegraphics` e file `_en` (da completare dall'ELENCO del Passo 3f)
