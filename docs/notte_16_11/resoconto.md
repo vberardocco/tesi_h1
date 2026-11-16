@@ -65,3 +65,9 @@ seme migliore tocca il tetto.
   Le tre figure della tesi (step1_saturazione, step10_tme, step10_isomap_singolo) sono anche in docs/figures_en/tesi/.
 - **Già in inglese** (nessuna `_en`): results/crosssession fig_A-fig_D, stability fig_E (k5, k15) e fig_F,
   curva_componenti r2_vs_channels e r2_vs_components, replica/fig_latent_structure (controllate sui provini).
+- **rep/angles (7), rep/fasi, rep/kin** (rep/notte_16_11/fig_en_rep.py, commit 8c75f2e): angles dal pickle
+  rep/angles/angles.pkl (l'intestazione di angles.py esegue falcon_patch.py, superato, che con io.py nuovo si ferma:
+  nel wrapper quella riga si salta, i dati vengono dal pickle); fasi dal pickle fasi_04.pkl, con lo stile del notebook
+  (figure.dpi 110); kin_check.py non salva le curve della figura, quindi l'ho rieseguito tutto (correlazioni sulla
+  cinematica, pochi secondi, nessun registro) con `bins="legacy"` come il 29/10: la tabella kin_check.csv rifatta è
+  identica all'originale. Le 9 figure italiane rifatte sono identiche al pixel alle originali.
