@@ -134,6 +134,32 @@ def main(render=False):
                 nota = "non confrontabile"
         rel = orig.relative_to(GIT)
         lines.append(f"| `{rel}` | `{rel.with_name(rel.stem + '_en.png').name}` | {run or '—'} | {r['bins']} | {nota} | {stato} |")
+    # figure degli script e delle analisi delle repliche (rifatte dai dati salvati, render già fatti) e figure già in inglese
+    extra = [("results/soglia", "soglia", "FALCON"), ("results/soglia/slide", "soglia", "FALCON"),
+             ("rep/angles/figures", "rep_varie", "FALCON"), ("rep/fasi/figures", "rep_varie", "legacy"),
+             ("rep/kin", "rep_varie", "legacy (solo cinematica)")]
+    for d, run, bins in extra:
+        for p in sorted((GIT / d).glob("*.png")):
+            if p.stem.endswith("_en"):
+                continue
+            m = meta(run, p.stem)
+            en = p.with_name(f"{p.stem}_en.png")
+            if m is None:
+                continue
+            same = uguali(Path(m["orig"]), p)
+            nota = "no (la figura italiana rifatta è identica all'originale)" if same else \
+                "no, ma la figura italiana rifatta differisce dall'originale (vedi resoconto)"
+            rel = p.relative_to(GIT)
+            lines.append(f"| `{rel}` | `{en.name}` | {run} (dai dati salvati) | {bins} | {nota} | "
+                         f"{'ok' if en.exists() else 'da rendere'} |")
+    for p in ["results/crosssession/fig_A_conditions_by_days.png", "results/crosssession/fig_B_fewshot_by_days.png",
+              "results/crosssession/fig_C_lambda_curves.png", "results/crosssession/fig_D_moment_matching_diagnostic.png",
+              "results/crosssession/stability/fig_E_stability_by_days_k15.png",
+              "results/crosssession/stability/fig_E_stability_by_days_k5.png",
+              "results/crosssession/stability/fig_F_alignment_vs_zero_shot.png",
+              "results/curva_componenti/r2_vs_channels.png", "results/curva_componenti/r2_vs_components.png",
+              "results/replica/fig_latent_structure.png"]:
+        lines.append(f"| `{p}` | — (già in inglese) | — | FALCON | — | nessuna _en |")
     head = ["# Figure in inglese: elenco", "",
             "Generato da `rep/notte_16_11/elenco_figure.py`. Una riga per figura: originale → `_en` (accanto "
             "all'originale), esecuzione di stanotte da cui viene (cartella dei pickle in ~/tesi_h1_work/fig_en/), bin, "
