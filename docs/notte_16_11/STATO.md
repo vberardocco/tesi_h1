@@ -54,6 +54,15 @@ permessi l'ha negato, non ho insistito. Li può chiudere l'utente con `kill 2047
 | 1 run lungo (04_rep_estesa) | ~17:41 | | coda 70539 | logs/04_rep_estesa.log, .celle.log |
 | 1.1 figure tesi da results/soglia (3 _en) | 16:47 | 16:55 | - | - |
 
+## Dove sono (00:03)
+
+- 00:01:34 allarme disco: 1,19 GB liberi (swap passato da 12 a 13 GB con un file nuovo), poi di nuovo 2,2 GB. Run al
+  §14d, 45 dei 60 allenamenti fatti. **Scelta: non fermarlo.** Fermarlo vorrebbe dire rieseguire tutto il notebook
+  (i modelli si rileggono, ma il kernel arriverebbe di nuovo allo stesso punto con la stessa memoria); mancano circa
+  30-40 minuti. Nuova attesa con soglia d'emergenza 0,6 GB. Alla fine: controllo che nessun .npz/.pt scritto stanotte
+  in cache_04 sia troncato (caricamento di ognuno).
+- Niente di grande da cancellare tra i file di stanotte (fig_en 21 MB, figures_estesa 2 MB, notebook di prova 3 MB).
+
 ## Dove sono (23:45)
 
 - §14b finito alle 22:18 (1 h 07), controlli del controller 22:19-22:33, §14c 22:33-22:55, §14d dalle 22:55 (cella
