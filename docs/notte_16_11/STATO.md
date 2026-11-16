@@ -52,3 +52,14 @@ permessi l'ha negato, non ho insistito. Li può chiudere l'utente con `kill 2047
 | 0d prova 1 (04_prova_estesa) | 16:46 | 16:56 fermata da me al §12.2 (disco a 2,2 GB: swap) | coda 70539 | logs/04_prova_estesa.log; notebook in 04_prova1_estesa_fermata.out.ipynb |
 | 0d prova 2 (04_prova2_estesa), con il rinnovo dei processi | 16:57 | | coda 70539 | logs/04_prova2_estesa.log, .celle.log |
 | 1.1 figure tesi da results/soglia (3 _en) | 16:47 | 16:55 | - | - |
+
+## Dove sono (17:15)
+
+- Prova 2 in coda (04_prova2_estesa, dalle 16:57); comando di attesa in background su `fine/04_prova2_estesa.*`.
+- Quando finisce: controllare log e uscite; cancellare cache_prova_estesa, 04_prova_estesa.pkl, figures_prova_estesa e
+  ~/tesi_h1_work/fig_en/prova_04_estesa (tutti di stanotte; le traduzioni delle loro stringhe sono già nel
+  dizionario); poi aggiungere a ~/tesi_h1_work/rep/notte_16_11/queue.txt le righe pronte in
+  scratchpad/coda_run.txt (04_rep_estesa, nb03, rep02_S1, rep02_S2, rep02_S5, rep04_S2, rep04_S5, nb01, nb02, nb04leg)
+  e lanciare il comando di attesa su 04_rep_estesa (5400 s, da rilanciare se scade).
+- Strumenti pronti: rep/tabelle.py --estesa (Passo 2b), rep/notte_16_11/confronta_uscite.py (2a, 3c),
+  sync_registro.py (copia del registro), elenco_figure.py (3f), traduzioni.py e fig_en_tools.py (3a, 3e).
