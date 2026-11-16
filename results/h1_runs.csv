@@ -177339,3 +177339,5 @@ soglia,GPFA,25,knn10,,falcon,cv5_trial,3_orologio_online_R7,,,,,R7_si,1.0,2026-1
 soglia,GPFA,25,knn10,,falcon,cv5_trial,3_orologio_online_R7,,,,,n_sessioni_ok,3.0,2026-11-07T12:43:00,a67b819,~/tesi_h1_git/scripts/slide10_online_registro.py
 soglia,GPFA,25,knn10,,falcon,cv5_trial,3_orologio_online_R7,,,,,R7_si_esatto,1.0,2026-11-07T12:43:00,a67b819,~/tesi_h1_git/scripts/slide10_online_registro.py
 soglia,GPFA,25,knn10,,falcon,cv5_trial,3_orologio_online_R7,,,,,n_sessioni_ok_esatto,3.0,2026-11-07T12:43:00,a67b819,~/tesi_h1_git/scripts/slide10_online_registro.py
+replica_04_estesa,spettro_popolazione,,,S1_set_1,falcon,,11_picco_spettro,,,,,picco_hz,18.078149268372435,2026-11-16T17:07:34,e790496,~/tesi_h1_work/rep/notte_16_11/picco_18hz.py
+replica_04_estesa,spettro_popolazione,,,S1_set_1,falcon,,11_picco_spettro,,,,,canali_attivi,160.0,2026-11-16T17:07:34,e790496,~/tesi_h1_work/rep/notte_16_11/picco_18hz.py
