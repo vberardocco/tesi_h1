@@ -1,0 +1,3 @@
+# Coda della notte del 16/11: nome|variabili|comando (dalla cartella rep/). Aggiungere righe in fondo; '#FINE' chiude la coda.
+04_verifica_cache|OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMBA_THREADING_LAYER=workqueue|/opt/miniconda3/envs/tesi-manifolds/bin/python run_nb.py 19250108T110520/04_verifica_cache.ipynb 19250108T110520/04_verifica_cache.out.ipynb notte_16_11/logs/04_verifica_cache.celle.log
+04_prova_estesa|OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMBA_THREADING_LAYER=workqueue|/opt/miniconda3/envs/tesi-manifolds/bin/python run_nb.py 19250108T110520/04_prova_estesa.ipynb 19250108T110520/04_prova_estesa.out.ipynb notte_16_11/logs/04_prova_estesa.celle.log
