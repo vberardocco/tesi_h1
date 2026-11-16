@@ -423,5 +423,80 @@ def main():
     print("valori non trovati:", empty if empty else "nessuno")
 
 
+# ---------- 04 esteso (notte del 16/11): originale (bin di io.py) contro rif. S1 (bin di FALCON), §7-§8 e §13.5-§15
+
+def _cell_rows(t):                                            # {(riga, colonna): valore} di una tabella letta da parse_table
+    return {(r, c): v for r, vals in t["rows"] for c, v in zip(t["cols"], vals)}
+
+
+def _merge(ta, tb):
+    """Una tabella con le colonne dell'originale: "a → b" dove i valori differiscono, "a" dove coincidono."""
+    a, b = _cell_rows(ta), _cell_rows(tb)
+    rows = list(dict.fromkeys([r for r, _ in ta["rows"]] + [r for r, _ in tb["rows"]]))
+    cols = list(dict.fromkeys(ta["cols"] + tb["cols"]))
+    out = []
+    for r in rows:
+        line = {"": r}
+        for c in cols:
+            x, y = a.get((r, c)), b.get((r, c))
+            line[c] = (x if x == y else f"{x if x is not None else '—'} → {y if y is not None else '—'}") if (x or y) else ""
+        out.append(line)
+    return pd.DataFrame(out, columns=["", *cols])
+
+
+def estesa(sid="19250108T110520"):
+    """rep/tabelle/<sid>_estesa.md: per ogni cella di codice del §7, §8 e §13.5-§15, le tabelle e il testo stampato
+    del 04 originale (notebooks/04_deep.ipynb del repo, bins="legacy") e del 04 esteso (rep/<sid>/04_rep_estesa.out.ipynb,
+    bin di FALCON), affiancati: in ogni cella delle tabelle "originale → rif. S1" dove differiscono."""
+    import sys
+    sys.path.insert(0, str(Path(__file__).parent))
+    from build_nb import parse
+    src = Path.home() / "tesi_h1_git" / "notebooks" / ".src_04_deep.py"
+    orig = outputs(Path.home() / "tesi_h1_git" / "notebooks" / "04_deep.ipynb")
+    new = outputs(REP / sid / "04_rep_estesa.out.ipynb")
+    cells = parse(src)
+    keep = set(range(84, 99)) | set(range(189, len(cells)))
+    title, text = "", [f"# 04 esteso: originale contro rif. S1 ({sid})\n",
+                       "Generato da `rep/tabelle.py --estesa`. Per ogni cella di codice del §7, §8 e §13.5-§15: le tabelle "
+                       "del notebook originale (`notebooks/04_deep.ipynb`, bin di io.py prima del 30/10, `bins=\"legacy\"`) e "
+                       "del 04 esteso (`rep/" + sid + "/04_rep_estesa.out.ipynb`, bin di FALCON), con gli stessi semi e gli "
+                       "stessi iperparametri. Nelle tabelle: \"originale → rif. S1\" dove i valori differiscono, un valore "
+                       "solo dove coincidono. Sotto, le righe stampate che differiscono.\n"]
+    missing = []
+    for i, (kind, body) in enumerate(cells):
+        if kind == "md":
+            h = [l for l in body.split("\n") if re.match(r"^# #{2,4} ", l)]
+            if h:
+                title = re.sub(r"^# #+ ", "", h[0]).strip()
+                if i in keep:
+                    text.append(f"\n## {title}\n")
+            continue
+        if i not in keep or not body.strip():
+            continue
+        key = body.split("\n")[0].strip()
+        a, b = orig.get(key), new.get(key)
+        if a is None or b is None:
+            missing.append((i, key[:60], a is None, b is None)); continue
+        if not a["tabs"] and not a["text"] and not b["tabs"] and not b["text"]:
+            continue
+        text.append(f"\n**Cella {i}** (`{key[:70]}`)\n")
+        for j in range(max(len(a["tabs"]), len(b["tabs"]))):
+            ta = a["tabs"][j] if j < len(a["tabs"]) else dict(cols=[], rows=[])
+            tb = b["tabs"][j] if j < len(b["tabs"]) else dict(cols=[], rows=[])
+            text.append("\n" + md(_merge(ta, tb)))
+        la, lb = a["text"].strip().split("\n"), b["text"].strip().split("\n")
+        if la != lb:
+            text.append("\nTesto stampato, originale:\n\n```\n" + "\n".join(l for l in la if l not in lb)[:6000] +
+                        "\n```\n\nrif. S1:\n\n```\n" + "\n".join(l for l in lb if l not in la)[:6000] + "\n```\n")
+    out = OUT / f"{sid}_estesa.md"
+    out.write_text("".join(t if t.endswith("\n") else t + "\n" for t in text), encoding="utf-8")
+    print(f"{out}: celle senza corrispondente {missing if missing else 'nessuna'}")
+    return out
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    if "--estesa" in sys.argv:
+        estesa()
+    else:
+        main()
