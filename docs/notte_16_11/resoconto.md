@@ -157,3 +157,44 @@ Esiti secondo docs/notte_16_11/regole.md; dettagli in mappa_dagger.md e verdetti
   04_rep.out.ipynb celle 10, 39 e 63): nella `_en` le etichette dicono i valori delle linee; l'italiana (in
   figures_estesa) ha ancora i numeri vecchi. Da correggere nel sorgente del 04 (cella 97, righe 2761-2763 di
   .src_04_deep.py), se si vuole.
+
+## Passo 3 · Figure in inglese, dopo il run (01:05 → )
+
+- **03 rieseguito** (copia del .ipynb con l'aggancio fig_en, bin di FALCON per default di io.py): 8 minuti, nessun
+  errore. Numeri nel registro (replica_03, 22 righe, rep/notte_16_11/registro_03.py, commit dc45d19): fase d = 3 PCA
+  30.9 e Isomap 36.8 (uguali al 04_rep del 29/10), d = 10 Isomap 38.1 contro PCA 38.5 (prima 38.9 e 41.7), d = 25 39.4
+  e 41.4; vicini conservati a d = 3 PCA 11.8, Isomap 14.9, UMAP 38.9 (gemelli 9.8, 10.4, 32.8).
+- **02_rep di S1, S2, S5 e 04_rep di S2 rieseguiti per le figure**: uscite identiche a quelle del 29/10 (02_rep: 30
+  celle su 30 in ogni sessione; 04_rep S2: 109 su 109), quindi le `_en` hanno gli stessi numeri delle figure italiane.
+- **Traduzioni**: 154 stringhe nuove (03, 02_rep, 04_rep), tradotte a mano con i termini già nel dizionario (unseen
+  trials, smoothed, raw counts, twins, phase recognised, ceiling, held-out/hidden channels); dizionario 491 voci,
+  nessuna stringa mancante.
+- **Render** (elenco_figure.py --render): 98 `_en` pronte all'01:08; mancano quelle delle esecuzioni ancora in coda
+  (04_rep S5, copie di 01, 02_new e 04 originale). Le gemelle italiane rifatte sono identiche al pixel agli originali
+  in 66 casi; differiscono, come atteso, le figure di figures/03_* e figures/04_* (originali con i bin vecchi, `_en`
+  con quelli di FALCON): l'ELENCO lo dice riga per riga.
+- **Controllo visivo** sui provini (fogli da 9) di tutte le `_en` del 03, del 04 esteso e dei 02_rep/04_rep di S1 e S2;
+  a grandezza piena le figure della tesi 5.1 (02new_pca_phase_averages_en, dal 02_rep di S1) e 5.3
+  (04_lfads_nodynamics_en, dal 04 esteso), copiate in docs/figures_en/tesi/ con le altre tre (step1_saturazione,
+  step10_tme, step10_isomap_singolo). Trovato un secondo numero scritto a mano nel sorgente del 04 (r. 1632):
+  il titolo di 04_twin_maps dice "1106 punti di valutazione" anche con i bin di FALCON (1099) e per S2 e S5; nella
+  traduzione il numero è tolto ("the evaluation points"), le `_en` si rifanno al render finale.
+
+## Passo 4 · Mappa dei † e suggerimenti nei due doc (01:00 → 01:13)
+
+- **Mappa** (docs/notte_16_11/mappa_dagger.md): A1-A28 tutte con valore vecchio → nuovo, fonte, esito e frase proposta;
+  B (note sul †), C (17 frasi senza † che dipendono dagli stessi calcoli), D (stesse grandezze in più punti, fonti delle
+  Tabelle 5.2-5.3 verificate: sono le stesse misure del §12), E (9 figure contro didascalie), F (`\includegraphics` →
+  `_en`, compresi i capitoli 2-4 del .tex), G (ogni suggerimento con il suo id).
+- **Esiti**: non reggono A16-A18 (28 trial) e C10 (cap. 6.1, stessa frase), C11 (cap. 6.4, "with our first binning");
+  terzo esito A7 (il seme migliore di UMAP tocca il tetto); tutte le altre reggono con i numeri nuovi. Novità: i pezzi
+  da 400 ms (frase nuova proposta).
+- **Suggerimenti** (sempre `"suggest": true`; nessuna modifica diretta, nessun commento, nessuno accettato), una scheda
+  per paragrafo o per riga di tabella. Doc di lettura: 33 schede (cap. 5, cap. 6, App., Checks). Doc LaTeX: il primo
+  suggerimento dentro un blocco di codice (A1, 5.1) è stato accettato dal doc, quindi ho proseguito con i suggerimenti
+  anche lì: 45 schede (cap. 5, cap. 6, App., Sources). Riletti con `sinceRev` (L) o con una ricerca nel blocco (X):
+  `<ins>`/`<del>` al posto giusto; nel doc X ogni scheda è stata accettata con il numero di parti atteso (una frase non
+  trovata l'avrebbe fatta rifiutare).
+- **Conteggio del registro** (Appendice A, per ultimo): 177.340 → 177.375 righe (+13 replica_04_estesa, +22
+  replica_03). Il registro vivo ha 333 righe in più che non sono su questo branch (76 canali_sottospazio, 257 soglia
+  dei controlli R9 a posteriori del 5/11): se la frase deve contarle, il totale è 177.632 (da decidere).
