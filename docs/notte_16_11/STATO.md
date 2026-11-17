@@ -29,7 +29,7 @@ permessi l'ha negato, non ho insistito. Li può chiudere l'utente con `kill 2047
 - [x] 0d prova breve: codice arrivato in fondo (§15) senza errori; fermata dal disco pieno (cache di prova 2,6 GB + pkl); il comando di attesa ha risvegliato la sessione da solo
 - [x] 0e cache: 0 allenamenti nelle celle già nella replica (209 CEBRA, 89 LFADS, 16 GPFA riletti); uscite identiche al 04_rep del 29/10 in tutte le 108 celle di codice in comune, tranne i conteggi degli allenamenti
 - [x] 0f commit e copia in ~/tesi_h1_work (ultimo 0e7badc)
-- [ ] 1 run lungo (04 esteso): in coda dalle ~17:41, poi nb03, rep02 (S1, S2, S5), rep04 (S2, S5), nb01, nb02, nb04leg
+- [x] 1 run lungo (04 esteso): 17:41 → 00:49:57, nessun errore, cache integra; poi nb03 (fatto 00:58), rep02 S1/S2/S5 (fatti), rep04 S2 (fatto 01:08), rep04 S5, nb01, nb02, nb04leg in coda
 - [x] 1.1 figure della tesi da results/soglia (3) e le altre 6 figure italiane di results/soglia (commit c16f1bd)
 - [x] 1.2 copie pronte: nb03, rep02 (3 sessioni), rep04 S2/S5, nb01, nb02, nb04leg (rep/notte_16_11/make_copie.py); righe di coda pronte
 - [x] 1.3 scheletro della mappa (docs/notte_16_11/mappa_dagger.md)
@@ -37,10 +37,10 @@ permessi l'ha negato, non ho insistito. Li può chiudere l'utente con `kill 2047
 - [x] 1.5 letteratura (docs/notte_16_11/letteratura.md): 4 reggono (una "nella sostanza"), Degenhart non verificata
 - [x] 1.6 slide 7 e 9 nella proposta (docs/notte_16_11/proposta_slide_dossier.md)
 - [x] picco dello spettro (ctrl_hz): 18,08 Hz con i bin di FALCON e con quelli vecchi (rep/notte_16_11/picco_18hz.py; registro al Passo 2d)
-- [ ] 2 risultati del 04 esteso (a-f)
-- [ ] 3 figure in inglese (a-g)
-- [ ] 4 mappa dei † e suggerimenti
-- [ ] fine: resoconto, commit, memoria
+- [x] 2 risultati del 04 esteso (a-f): verdetti_04_estesa.md, tabelle estese, registro (11 righe), proposta (commit f087c31)
+- [ ] 3 figure in inglese (a-g): 98 `_en` rese e controllate (03, 04 esteso, 02_rep ×3, 04_rep S2); restano 04_rep S5, 01, 02_new, 04 originale (dopo la coda)
+- [x] 4 mappa dei † e suggerimenti: A1-A28, B, C, D, E, F; 32 schede nel doc L, 46 nel doc X; conteggio del registro (177.375) per ultimo
+- [ ] fine: resoconto (scritto fino al Passo 4), memoria (tesi-notte-16-11-esiti, binning aggiornato); manca la chiusura dopo la coda
 
 ## Passi (inizio, fine, PID, log)
 
