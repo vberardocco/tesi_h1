@@ -261,3 +261,10 @@ della fig. 5.3, dopo il controllo della `_en`), F (`\includegraphics` → `_en`)
 | fig. 5.1, 5.2, 5.3, C.1, C.2 | X | `\includegraphics` in cap.5 `.1083`, `.11434`, `.14125`, App. `.4466` (2) | `sg_phfuuxaq2w`, `sg_o691i5evkn`, `sg_7xsmepnh8l`, `sg_hyyzvs0ey4`, `sg_dmwunbwrri` | "_en" dopo il nome del file |
 | B11 | X | Sources, tabella delle figure `.9778`, righe 5.1, 5.2, 5.3, C.1, C.2 | `sg_cngxyyqoah`, `sg_95zl9p0p2l`, `sg_dr3r7hxel7`, `sg_dhtmw9la7m`, `sg_auxprmzrmd` | file `_en`, "docs/figures_en/tesi/ e … accanto all'italiana", "inglese" |
 | fig. 5.1, 5.2, 5.3, C.1, C.2 | L | didascalie `.2114`, `.9777`, `.14577`, App. `.5224`, `.6390` | `sg_u4ipxcjikt`, `sg_pqc4nxsjud`, `sg_ky2scqcwod`, `sg_u5cp5uezkn`, `sg_y1tvgbdh0o` | "_en" nel nome del file |
+| B14 | L | App. A `.2657` | `sg_5v6b4zc8cb` | 177,340 → 177,375; "…, 22 for the rerun of the geometric analyses and 13 for the extended replication of the deep models with the FALCON bins" |
+| B14 | X | App. `.2217` | `sg_cx0rqebgfz` | stesso testo |
+
+Conteggio B14 (fatto per ultimo, 17/11 01:12, dopo replica_04_estesa e replica_03): la copia del registro su questo
+branch ha 177.375 righe (177.340 + 13 + 22), con le stesse categorie della frase. Il registro vivo
+(~/tesi_h1_work/results/h1_runs.csv) ne ha 177.708: in più 76 righe canali_sottospazio e 257 soglia, scritte sui branch
+canali_sottospazio e della curva dei componenti, non su questo.
