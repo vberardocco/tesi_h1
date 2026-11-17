@@ -28,23 +28,23 @@ Generato da `rep/notte_16_11/elenco_figure.py`. Una riga per figura: originale �
 | `figures/02new_smoothing.png` | `02new_smoothing_en.png` | run_02new | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
 | `figures/02new_threshold_sketch.png` | `02new_threshold_sketch_en.png` | run_02new | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
 | `figures/02new_window_length.png` | `02new_window_length_en.png` | run_02new | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `figures/03_alternatives.png` | `03_alternatives_en.png` | run_03 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `figures/03_geodesic_vs_euclidean.png` | `03_geodesic_vs_euclidean_en.png` | run_03 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `figures/03_isomap_vs_pca.png` | `03_isomap_vs_pca_en.png` | run_03 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `figures/03_kept_vs_k.png` | `03_kept_vs_k_en.png` | run_03 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `figures/03_neighbor_mix.png` | `03_neighbor_mix_en.png` | run_03 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `figures/03_phase_decoding.png` | `03_phase_decoding_en.png` | run_03 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `figures/03_residual_variance.png` | `03_residual_variance_en.png` | run_03 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `figures/03_sensitivity_k.png` | `03_sensitivity_k_en.png` | run_03 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `figures/03_swiss_roll.png` | `03_swiss_roll_en.png` | run_03 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `figures/03_trajectories.png` | `03_trajectories_en.png` | run_03 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `figures/03_umap_maps.png` | `03_umap_maps_en.png` | run_03 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `figures/03_umap_sensitivity.png` | `03_umap_sensitivity_en.png` | run_03 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
+| `figures/03_alternatives.png` | `03_alternatives_en.png` | run_03 | FALCON | possibile: la gemella italiana rifatta differisce dall'originale; gemella con gli stessi numeri: `/Users/valerio/tesi_h1_work/fig_en/run_03/03_alternatives.png` | ok |
+| `figures/03_geodesic_vs_euclidean.png` | `03_geodesic_vs_euclidean_en.png` | run_03 | FALCON | possibile: la gemella italiana rifatta differisce dall'originale; gemella con gli stessi numeri: `/Users/valerio/tesi_h1_work/fig_en/run_03/03_geodesic_vs_euclidean.png` | ok |
+| `figures/03_isomap_vs_pca.png` | `03_isomap_vs_pca_en.png` | run_03 | FALCON | possibile: la gemella italiana rifatta differisce dall'originale; gemella con gli stessi numeri: `/Users/valerio/tesi_h1_work/fig_en/run_03/03_isomap_vs_pca.png` | ok |
+| `figures/03_kept_vs_k.png` | `03_kept_vs_k_en.png` | run_03 | FALCON | possibile: la gemella italiana rifatta differisce dall'originale; gemella con gli stessi numeri: `/Users/valerio/tesi_h1_work/fig_en/run_03/03_kept_vs_k.png` | ok |
+| `figures/03_neighbor_mix.png` | `03_neighbor_mix_en.png` | run_03 | FALCON | possibile: la gemella italiana rifatta differisce dall'originale; gemella con gli stessi numeri: `/Users/valerio/tesi_h1_work/fig_en/run_03/03_neighbor_mix.png` | ok |
+| `figures/03_phase_decoding.png` | `03_phase_decoding_en.png` | run_03 | FALCON | possibile: la gemella italiana rifatta differisce dall'originale; gemella con gli stessi numeri: `/Users/valerio/tesi_h1_work/fig_en/run_03/03_phase_decoding.png` | ok |
+| `figures/03_residual_variance.png` | `03_residual_variance_en.png` | run_03 | FALCON | possibile: la gemella italiana rifatta differisce dall'originale; gemella con gli stessi numeri: `/Users/valerio/tesi_h1_work/fig_en/run_03/03_residual_variance.png` | ok |
+| `figures/03_sensitivity_k.png` | `03_sensitivity_k_en.png` | run_03 | FALCON | possibile: la gemella italiana rifatta differisce dall'originale; gemella con gli stessi numeri: `/Users/valerio/tesi_h1_work/fig_en/run_03/03_sensitivity_k.png` | ok |
+| `figures/03_swiss_roll.png` | `03_swiss_roll_en.png` | run_03 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
+| `figures/03_trajectories.png` | `03_trajectories_en.png` | run_03 | FALCON | possibile: la gemella italiana rifatta differisce dall'originale; gemella con gli stessi numeri: `/Users/valerio/tesi_h1_work/fig_en/run_03/03_trajectories.png` | ok |
+| `figures/03_umap_maps.png` | `03_umap_maps_en.png` | run_03 | FALCON | possibile: la gemella italiana rifatta differisce dall'originale; gemella con gli stessi numeri: `/Users/valerio/tesi_h1_work/fig_en/run_03/03_umap_maps.png` | ok |
+| `figures/03_umap_sensitivity.png` | `03_umap_sensitivity_en.png` | run_03 | FALCON | possibile: la gemella italiana rifatta differisce dall'originale; gemella con gli stessi numeri: `/Users/valerio/tesi_h1_work/fig_en/run_03/03_umap_sensitivity.png` | ok |
 | `figures/04_behavior_maps.png` | `04_behavior_maps_en.png` | 04_rep_estesa_S1 | FALCON | possibile: la gemella italiana rifatta differisce dall'originale; gemella con gli stessi numeri: `/Users/valerio/tesi_h1_work/rep/19250108T110520/figures_estesa/04_behavior_maps.png` | ok |
 | `figures/04_cebra_time_map.png` | `04_cebra_time_map_en.png` | run_04_legacy | legacy |  | manca il pickle (esecuzione non fatta o figura non salvata) |
 | `figures/04_contrastive_pairs.png` | `04_contrastive_pairs_en.png` | run_04_legacy | sintetica |  | manca il pickle (esecuzione non fatta o figura non salvata) |
 | `figures/04_convergence.png` | `04_convergence_en.png` | run_04_legacy | legacy |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `figures/04_final.png` | `04_final_en.png` | 04_rep_estesa_S1 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
+| `figures/04_final.png` | `04_final_en.png` | 04_rep_estesa_S1 | FALCON | possibile: la gemella italiana rifatta differisce dall'originale; gemella con gli stessi numeri: `/Users/valerio/tesi_h1_work/rep/19250108T110520/figures_estesa/04_final.png` | ok |
 | `figures/04_folds.png` | `04_folds_en.png` | 04_rep_estesa_S1 | FALCON | possibile: la gemella italiana rifatta differisce dall'originale; gemella con gli stessi numeri: `/Users/valerio/tesi_h1_work/rep/19250108T110520/figures_estesa/04_folds.png` | ok |
 | `figures/04_lfads_beta.png` | `04_lfads_beta_en.png` | run_04_legacy | legacy |  | manca il pickle (esecuzione non fatta o figura non salvata) |
 | `figures/04_lfads_cobps.png` | `04_lfads_cobps_en.png` | 04_rep_estesa_S1 | FALCON | possibile: la gemella italiana rifatta differisce dall'originale; gemella con gli stessi numeri: `/Users/valerio/tesi_h1_work/rep/19250108T110520/figures_estesa/04_lfads_cobps.png` | ok |
@@ -52,8 +52,8 @@ Generato da `rep/notte_16_11/elenco_figure.py`. Una riga per figura: originale �
 | `figures/04_lfads_generated.png` | `04_lfads_generated_en.png` | run_04_legacy | legacy |  | manca il pickle (esecuzione non fatta o figura non salvata) |
 | `figures/04_lfads_grid.png` | `04_lfads_grid_en.png` | run_04_legacy | legacy |  | manca il pickle (esecuzione non fatta o figura non salvata) |
 | `figures/04_lfads_hidden_example.png` | `04_lfads_hidden_example_en.png` | 04_rep_estesa_S1 | FALCON | possibile: la gemella italiana rifatta differisce dall'originale; gemella con gli stessi numeri: `/Users/valerio/tesi_h1_work/rep/19250108T110520/figures_estesa/04_lfads_hidden_example.png` | ok |
-| `figures/04_lfads_moredata.png` | `04_lfads_moredata_en.png` | 04_rep_estesa_S1 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `figures/04_lfads_nodynamics.png` | `04_lfads_nodynamics_en.png` | 04_rep_estesa_S1 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
+| `figures/04_lfads_moredata.png` | `04_lfads_moredata_en.png` | 04_rep_estesa_S1 | FALCON | possibile: la gemella italiana rifatta differisce dall'originale; gemella con gli stessi numeri: `/Users/valerio/tesi_h1_work/rep/19250108T110520/figures_estesa/04_lfads_moredata.png` | ok |
+| `figures/04_lfads_nodynamics.png` | `04_lfads_nodynamics_en.png` | 04_rep_estesa_S1 | FALCON | possibile: la gemella italiana rifatta differisce dall'originale; gemella con gli stessi numeri: `/Users/valerio/tesi_h1_work/rep/19250108T110520/figures_estesa/04_lfads_nodynamics.png` | ok |
 | `figures/04_lfads_overfit.png` | `04_lfads_overfit_en.png` | 04_rep_estesa_S1 | FALCON | possibile: la gemella italiana rifatta differisce dall'originale; gemella con gli stessi numeri: `/Users/valerio/tesi_h1_work/rep/19250108T110520/figures_estesa/04_lfads_overfit.png` | ok |
 | `figures/04_lfads_phase.png` | `04_lfads_phase_en.png` | 04_rep_estesa_S1 | FALCON | possibile: la gemella italiana rifatta differisce dall'originale; gemella con gli stessi numeri: `/Users/valerio/tesi_h1_work/rep/19250108T110520/figures_estesa/04_lfads_phase.png` | ok |
 | `figures/04_lfads_real_rates.png` | `04_lfads_real_rates_en.png` | run_04_legacy | legacy |  | manca il pickle (esecuzione non fatta o figura non salvata) |
@@ -64,7 +64,7 @@ Generato da `rep/notte_16_11/elenco_figure.py`. Una riga per figura: originale �
 | `figures/04_lfads_trajectories.png` | `04_lfads_trajectories_en.png` | 04_rep_estesa_S1 | FALCON | possibile: la gemella italiana rifatta differisce dall'originale; gemella con gli stessi numeri: `/Users/valerio/tesi_h1_work/rep/19250108T110520/figures_estesa/04_lfads_trajectories.png` | ok |
 | `figures/04_lfads_trials.png` | `04_lfads_trials_en.png` | 04_rep_estesa_S1 | FALCON | possibile: la gemella italiana rifatta differisce dall'originale; gemella con gli stessi numeri: `/Users/valerio/tesi_h1_work/rep/19250108T110520/figures_estesa/04_lfads_trials.png` | ok |
 | `figures/04_lfads_variants_a.png` | `04_lfads_variants_a_en.png` | 04_rep_estesa_S1 | FALCON | possibile: la gemella italiana rifatta differisce dall'originale; gemella con gli stessi numeri: `/Users/valerio/tesi_h1_work/rep/19250108T110520/figures_estesa/04_lfads_variants_a.png` | ok |
-| `figures/04_lfads_variants_b.png` | `04_lfads_variants_b_en.png` | 04_rep_estesa_S1 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
+| `figures/04_lfads_variants_b.png` | `04_lfads_variants_b_en.png` | 04_rep_estesa_S1 | FALCON | possibile: la gemella italiana rifatta differisce dall'originale; gemella con gli stessi numeri: `/Users/valerio/tesi_h1_work/rep/19250108T110520/figures_estesa/04_lfads_variants_b.png` | ok |
 | `figures/04_phase_decoding.png` | `04_phase_decoding_en.png` | 04_rep_estesa_S1 | FALCON | possibile: la gemella italiana rifatta differisce dall'originale; gemella con gli stessi numeri: `/Users/valerio/tesi_h1_work/rep/19250108T110520/figures_estesa/04_phase_decoding.png` | ok |
 | `figures/04_sensitivity.png` | `04_sensitivity_en.png` | 04_rep_estesa_S1 | FALCON | possibile: la gemella italiana rifatta differisce dall'originale; gemella con gli stessi numeri: `/Users/valerio/tesi_h1_work/rep/19250108T110520/figures_estesa/04_sensitivity.png` | ok |
 | `figures/04_summary.png` | `04_summary_en.png` | 04_rep_estesa_S1 | FALCON | possibile: la gemella italiana rifatta differisce dall'originale; gemella con gli stessi numeri: `/Users/valerio/tesi_h1_work/rep/19250108T110520/figures_estesa/04_summary.png` | ok |
@@ -72,16 +72,16 @@ Generato da `rep/notte_16_11/elenco_figure.py`. Una riga per figura: originale �
 | `figures/04_time_chain.png` | `04_time_chain_en.png` | 04_rep_estesa_S1 | FALCON | possibile: la gemella italiana rifatta differisce dall'originale; gemella con gli stessi numeri: `/Users/valerio/tesi_h1_work/rep/19250108T110520/figures_estesa/04_time_chain.png` | ok |
 | `figures/04_trajectories.png` | `04_trajectories_en.png` | 04_rep_estesa_S1 | FALCON | possibile: la gemella italiana rifatta differisce dall'originale; gemella con gli stessi numeri: `/Users/valerio/tesi_h1_work/rep/19250108T110520/figures_estesa/04_trajectories.png` | ok |
 | `figures/04_twin_maps.png` | `04_twin_maps_en.png` | 04_rep_estesa_S1 | FALCON | possibile: la gemella italiana rifatta differisce dall'originale; gemella con gli stessi numeri: `/Users/valerio/tesi_h1_work/rep/19250108T110520/figures_estesa/04_twin_maps.png` | ok |
-| `rep/19250108T110520/figures/02new_active_channels.png` | `02new_active_channels_en.png` | 02_rep_19250108T110520 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `rep/19250108T110520/figures/02new_fa_shared.png` | `02new_fa_shared_en.png` | 02_rep_19250108T110520 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `rep/19250108T110520/figures/02new_gpfa_plane.png` | `02new_gpfa_plane_en.png` | 02_rep_19250108T110520 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `rep/19250108T110520/figures/02new_gpfa_repetitions.png` | `02new_gpfa_repetitions_en.png` | 02_rep_19250108T110520 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `rep/19250108T110520/figures/02new_gpfa_timescales.png` | `02new_gpfa_timescales_en.png` | 02_rep_19250108T110520 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `rep/19250108T110520/figures/02new_normalization.png` | `02new_normalization_en.png` | 02_rep_19250108T110520 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `rep/19250108T110520/figures/02new_pca_phase_averages.png` | `02new_pca_phase_averages_en.png` | 02_rep_19250108T110520 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `rep/19250108T110520/figures/02new_pca_scree.png` | `02new_pca_scree_en.png` | 02_rep_19250108T110520 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `rep/19250108T110520/figures/02new_pca_timecourse.png` | `02new_pca_timecourse_en.png` | 02_rep_19250108T110520 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `rep/19250108T110520/figures/02new_smoothing.png` | `02new_smoothing_en.png` | 02_rep_19250108T110520 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
+| `rep/19250108T110520/figures/02new_active_channels.png` | `02new_active_channels_en.png` | 02_rep_19250108T110520 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
+| `rep/19250108T110520/figures/02new_fa_shared.png` | `02new_fa_shared_en.png` | 02_rep_19250108T110520 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
+| `rep/19250108T110520/figures/02new_gpfa_plane.png` | `02new_gpfa_plane_en.png` | 02_rep_19250108T110520 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
+| `rep/19250108T110520/figures/02new_gpfa_repetitions.png` | `02new_gpfa_repetitions_en.png` | 02_rep_19250108T110520 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
+| `rep/19250108T110520/figures/02new_gpfa_timescales.png` | `02new_gpfa_timescales_en.png` | 02_rep_19250108T110520 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
+| `rep/19250108T110520/figures/02new_normalization.png` | `02new_normalization_en.png` | 02_rep_19250108T110520 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
+| `rep/19250108T110520/figures/02new_pca_phase_averages.png` | `02new_pca_phase_averages_en.png` | 02_rep_19250108T110520 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
+| `rep/19250108T110520/figures/02new_pca_scree.png` | `02new_pca_scree_en.png` | 02_rep_19250108T110520 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
+| `rep/19250108T110520/figures/02new_pca_timecourse.png` | `02new_pca_timecourse_en.png` | 02_rep_19250108T110520 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
+| `rep/19250108T110520/figures/02new_smoothing.png` | `02new_smoothing_en.png` | 02_rep_19250108T110520 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
 | `rep/19250108T110520/figures/04_behavior_maps.png` | `04_behavior_maps_en.png` | 04_rep_estesa_S1 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
 | `rep/19250108T110520/figures/04_folds.png` | `04_folds_en.png` | 04_rep_estesa_S1 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
 | `rep/19250108T110520/figures/04_lfads_cobps.png` | `04_lfads_cobps_en.png` | 04_rep_estesa_S1 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
@@ -94,37 +94,37 @@ Generato da `rep/notte_16_11/elenco_figure.py`. Una riga per figura: originale �
 | `rep/19250108T110520/figures/04_time_chain.png` | `04_time_chain_en.png` | 04_rep_estesa_S1 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
 | `rep/19250108T110520/figures/04_trajectories.png` | `04_trajectories_en.png` | 04_rep_estesa_S1 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
 | `rep/19250108T110520/figures/04_twin_maps.png` | `04_twin_maps_en.png` | 04_rep_estesa_S1 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
-| `rep/19250113T120811/figures/02new_active_channels.png` | `02new_active_channels_en.png` | 02_rep_19250113T120811 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `rep/19250113T120811/figures/02new_fa_shared.png` | `02new_fa_shared_en.png` | 02_rep_19250113T120811 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `rep/19250113T120811/figures/02new_gpfa_plane.png` | `02new_gpfa_plane_en.png` | 02_rep_19250113T120811 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `rep/19250113T120811/figures/02new_gpfa_repetitions.png` | `02new_gpfa_repetitions_en.png` | 02_rep_19250113T120811 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `rep/19250113T120811/figures/02new_gpfa_timescales.png` | `02new_gpfa_timescales_en.png` | 02_rep_19250113T120811 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `rep/19250113T120811/figures/02new_normalization.png` | `02new_normalization_en.png` | 02_rep_19250113T120811 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `rep/19250113T120811/figures/02new_pca_phase_averages.png` | `02new_pca_phase_averages_en.png` | 02_rep_19250113T120811 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `rep/19250113T120811/figures/02new_pca_scree.png` | `02new_pca_scree_en.png` | 02_rep_19250113T120811 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `rep/19250113T120811/figures/02new_pca_timecourse.png` | `02new_pca_timecourse_en.png` | 02_rep_19250113T120811 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `rep/19250113T120811/figures/02new_smoothing.png` | `02new_smoothing_en.png` | 02_rep_19250113T120811 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `rep/19250113T120811/figures/04_folds.png` | `04_folds_en.png` | 04_rep_19250113T120811 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
+| `rep/19250113T120811/figures/02new_active_channels.png` | `02new_active_channels_en.png` | 02_rep_19250113T120811 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
+| `rep/19250113T120811/figures/02new_fa_shared.png` | `02new_fa_shared_en.png` | 02_rep_19250113T120811 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
+| `rep/19250113T120811/figures/02new_gpfa_plane.png` | `02new_gpfa_plane_en.png` | 02_rep_19250113T120811 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
+| `rep/19250113T120811/figures/02new_gpfa_repetitions.png` | `02new_gpfa_repetitions_en.png` | 02_rep_19250113T120811 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
+| `rep/19250113T120811/figures/02new_gpfa_timescales.png` | `02new_gpfa_timescales_en.png` | 02_rep_19250113T120811 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
+| `rep/19250113T120811/figures/02new_normalization.png` | `02new_normalization_en.png` | 02_rep_19250113T120811 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
+| `rep/19250113T120811/figures/02new_pca_phase_averages.png` | `02new_pca_phase_averages_en.png` | 02_rep_19250113T120811 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
+| `rep/19250113T120811/figures/02new_pca_scree.png` | `02new_pca_scree_en.png` | 02_rep_19250113T120811 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
+| `rep/19250113T120811/figures/02new_pca_timecourse.png` | `02new_pca_timecourse_en.png` | 02_rep_19250113T120811 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
+| `rep/19250113T120811/figures/02new_smoothing.png` | `02new_smoothing_en.png` | 02_rep_19250113T120811 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
+| `rep/19250113T120811/figures/04_folds.png` | `04_folds_en.png` | 04_rep_19250113T120811 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
 | `rep/19250113T120811/figures/04_lfads_cobps.png` | `04_lfads_cobps_en.png` | 04_rep_19250113T120811 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `rep/19250113T120811/figures/04_lfads_data.png` | `04_lfads_data_en.png` | 04_rep_19250113T120811 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
+| `rep/19250113T120811/figures/04_lfads_data.png` | `04_lfads_data_en.png` | 04_rep_19250113T120811 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
 | `rep/19250113T120811/figures/04_lfads_hidden_example.png` | `04_lfads_hidden_example_en.png` | 04_rep_19250113T120811 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
 | `rep/19250113T120811/figures/04_lfads_overfit.png` | `04_lfads_overfit_en.png` | 04_rep_19250113T120811 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
 | `rep/19250113T120811/figures/04_lfads_phase.png` | `04_lfads_phase_en.png` | 04_rep_19250113T120811 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
 | `rep/19250113T120811/figures/04_lfads_trajectories.png` | `04_lfads_trajectories_en.png` | 04_rep_19250113T120811 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `rep/19250113T120811/figures/04_phase_decoding.png` | `04_phase_decoding_en.png` | 04_rep_19250113T120811 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `rep/19250113T120811/figures/04_time_chain.png` | `04_time_chain_en.png` | 04_rep_19250113T120811 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `rep/19250113T120811/figures/04_trajectories.png` | `04_trajectories_en.png` | 04_rep_19250113T120811 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `rep/19250113T120811/figures/04_twin_maps.png` | `04_twin_maps_en.png` | 04_rep_19250113T120811 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `rep/19250120T115044/figures/02new_active_channels.png` | `02new_active_channels_en.png` | 02_rep_19250120T115044 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `rep/19250120T115044/figures/02new_fa_shared.png` | `02new_fa_shared_en.png` | 02_rep_19250120T115044 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `rep/19250120T115044/figures/02new_gpfa_plane.png` | `02new_gpfa_plane_en.png` | 02_rep_19250120T115044 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `rep/19250120T115044/figures/02new_gpfa_repetitions.png` | `02new_gpfa_repetitions_en.png` | 02_rep_19250120T115044 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `rep/19250120T115044/figures/02new_gpfa_timescales.png` | `02new_gpfa_timescales_en.png` | 02_rep_19250120T115044 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `rep/19250120T115044/figures/02new_normalization.png` | `02new_normalization_en.png` | 02_rep_19250120T115044 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `rep/19250120T115044/figures/02new_pca_phase_averages.png` | `02new_pca_phase_averages_en.png` | 02_rep_19250120T115044 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `rep/19250120T115044/figures/02new_pca_scree.png` | `02new_pca_scree_en.png` | 02_rep_19250120T115044 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `rep/19250120T115044/figures/02new_pca_timecourse.png` | `02new_pca_timecourse_en.png` | 02_rep_19250120T115044 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
-| `rep/19250120T115044/figures/02new_smoothing.png` | `02new_smoothing_en.png` | 02_rep_19250120T115044 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
+| `rep/19250113T120811/figures/04_phase_decoding.png` | `04_phase_decoding_en.png` | 04_rep_19250113T120811 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
+| `rep/19250113T120811/figures/04_time_chain.png` | `04_time_chain_en.png` | 04_rep_19250113T120811 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
+| `rep/19250113T120811/figures/04_trajectories.png` | `04_trajectories_en.png` | 04_rep_19250113T120811 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
+| `rep/19250113T120811/figures/04_twin_maps.png` | `04_twin_maps_en.png` | 04_rep_19250113T120811 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
+| `rep/19250120T115044/figures/02new_active_channels.png` | `02new_active_channels_en.png` | 02_rep_19250120T115044 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
+| `rep/19250120T115044/figures/02new_fa_shared.png` | `02new_fa_shared_en.png` | 02_rep_19250120T115044 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
+| `rep/19250120T115044/figures/02new_gpfa_plane.png` | `02new_gpfa_plane_en.png` | 02_rep_19250120T115044 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
+| `rep/19250120T115044/figures/02new_gpfa_repetitions.png` | `02new_gpfa_repetitions_en.png` | 02_rep_19250120T115044 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
+| `rep/19250120T115044/figures/02new_gpfa_timescales.png` | `02new_gpfa_timescales_en.png` | 02_rep_19250120T115044 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
+| `rep/19250120T115044/figures/02new_normalization.png` | `02new_normalization_en.png` | 02_rep_19250120T115044 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
+| `rep/19250120T115044/figures/02new_pca_phase_averages.png` | `02new_pca_phase_averages_en.png` | 02_rep_19250120T115044 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
+| `rep/19250120T115044/figures/02new_pca_scree.png` | `02new_pca_scree_en.png` | 02_rep_19250120T115044 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
+| `rep/19250120T115044/figures/02new_pca_timecourse.png` | `02new_pca_timecourse_en.png` | 02_rep_19250120T115044 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
+| `rep/19250120T115044/figures/02new_smoothing.png` | `02new_smoothing_en.png` | 02_rep_19250120T115044 | FALCON | no (la gemella italiana rifatta è identica all'originale) | ok |
 | `rep/19250120T115044/figures/04_folds.png` | `04_folds_en.png` | 04_rep_19250120T115044 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
 | `rep/19250120T115044/figures/04_lfads_cobps.png` | `04_lfads_cobps_en.png` | 04_rep_19250120T115044 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
 | `rep/19250120T115044/figures/04_lfads_data.png` | `04_lfads_data_en.png` | 04_rep_19250120T115044 | FALCON |  | manca il pickle (esecuzione non fatta o figura non salvata) |
