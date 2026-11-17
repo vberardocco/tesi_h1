@@ -198,3 +198,39 @@ Esiti secondo docs/notte_16_11/regole.md; dettagli in mappa_dagger.md e verdetti
 - **Conteggio del registro** (Appendice A, per ultimo): 177.340 → 177.375 righe (+13 replica_04_estesa, +22
   replica_03). Il registro vivo ha 333 righe in più che non sono su questo branch (76 canali_sottospazio, 257 soglia
   dei controlli R9 a posteriori del 5/11): se la frase deve contarle, il totale è 177.632 (da decidere).
+
+## Scelte fatte da solo
+
+- Prove brevi fermate da me per il disco (prova 1 e terzo tentativo della prova 2); rinnovo dei processi di CEBRA e
+  LFADS a blocchi e salvataggio finale a due pkl (commit 3771e62, 0e7badc). Stessi allenamenti, stesse impronte.
+- Allarme del disco alle 00:01 (1,19 GB): run lasciato andare invece di fermarlo (mancavano ~40 minuti); controllo dopo:
+  nessun archivio troncato.
+- Lanciato il run lungo alle 17:41, prima delle 18:30 del prompt, appena finita la prova.
+- Regola del rumore per le frasi "conta poco" (regole.md §3) e lettura dei tre esiti fissate prima dei numeri.
+- Valori della Tabella C.3 per LFADS + Poisson con 3 semi (0.0408), come dice la didascalia ("range over 3 seeds"); con
+  5 semi è 0.0407 (prima le due versioni coincidevano: 0.0404).
+- Frase nuova proposta sui pezzi da 400 ms (non c'era nella stesura): la regola del §14 ora la fa scattare.
+- Nella traduzione di 04_twin_maps tolto il numero di punti scritto a mano ("1106"); nella `_en` di 04_summary le
+  etichette dicono i valori delle linee (41.4, 43.6, 50.1) invece dei numeri vecchi scritti a mano.
+- Suggerimenti anche per `\includegraphics` → `_en` (doc X) e per i nomi dei file nelle didascalie (doc L).
+
+## Cosa è fallito o non è stato fatto
+
+- Prova 1 e prova 2 fermate dal disco (vedi Passo 0); nessun fallimento nel run vero.
+- Il pkl completo del 04 esteso non è stato scritto (spazio); c'è quello dei numeri. Per rifarlo serve rieseguire il
+  notebook dalla cache (i modelli ci sono tutti).
+- Uccidere i 12 processi orfani del 27/10 (PID 20457 20458 20631-20634 20936 20937 21065-21068) è stato negato dal
+  sistema di permessi; non ho insistito. Tengono swap, cioè disco.
+- Degenhart 2020 "non verificata" (letteratura.md: PMC con captcha, Europe PMC in errore).
+- Le slide 7 e 9 segnalate non corrispondono al .pptx del repo: probabilmente la versione su Canva (proposta).
+
+## Cosa resta all'utente
+
+1. Leggere "In cima" e decidere sui suggerimenti nei due doc (id nella mappa, §G). Il paragrafo 5.4 "More data and
+   inferred inputs" e la frase del 6.1 sono le modifiche di sostanza.
+2. Slide 10 e dossier: proposta in proposta_slide_dossier.md (il messaggio "LFADS supera la GPFA sui nascosti con 28
+   trial" non regge più).
+3. Conteggio del registro nell'Appendice A: includere o no le 333 righe che non sono su questo branch.
+4. Se correggere nel sorgente del 04 i numeri scritti a mano (04_summary r. 2761-2763, titolo di 04_twin_maps r. 1632)
+   e la riga stampata del §4 (consistenza "per versione") già corretta nel sorgente di lavoro.
+5. Unire il branch notte_16_11 (nessun file originale toccato; tag esperimenti-2026-11-02 non spostato).
