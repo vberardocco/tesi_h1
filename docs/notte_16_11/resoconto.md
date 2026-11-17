@@ -190,9 +190,9 @@ Esiti secondo docs/notte_16_11/regole.md; dettagli in mappa_dagger.md e verdetti
   terzo esito A7 (il seme migliore di UMAP tocca il tetto); tutte le altre reggono con i numeri nuovi. Novità: i pezzi
   da 400 ms (frase nuova proposta).
 - **Suggerimenti** (sempre `"suggest": true`; nessuna modifica diretta, nessun commento, nessuno accettato), una scheda
-  per paragrafo o per riga di tabella. Doc di lettura: 33 schede (cap. 5, cap. 6, App., Checks). Doc LaTeX: il primo
+  per paragrafo o per riga di tabella. Doc di lettura: 32 schede (cap. 5, cap. 6, App., Checks). Doc LaTeX: il primo
   suggerimento dentro un blocco di codice (A1, 5.1) è stato accettato dal doc, quindi ho proseguito con i suggerimenti
-  anche lì: 45 schede (cap. 5, cap. 6, App., Sources). Riletti con `sinceRev` (L) o con una ricerca nel blocco (X):
+  anche lì: 46 schede (cap. 5, cap. 6, App., Sources). Riletti con `sinceRev` (L) o con una ricerca nel blocco (X):
   `<ins>`/`<del>` al posto giusto; nel doc X ogni scheda è stata accettata con il numero di parti atteso (una frase non
   trovata l'avrebbe fatta rifiutare).
 - **Conteggio del registro** (Appendice A, per ultimo): 177.340 → 177.375 righe (+13 replica_04_estesa, +22
