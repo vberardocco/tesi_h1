@@ -70,6 +70,13 @@ def run_lfads_cached(jobs):
     if miss:
         raise RuntimeError(f"GUARDIA: {len(miss)} allenamenti LFADS da fare")
     return _run_lfads_cached_guard(jobs)"""
+# Per la copia del 02_new (nb02): l'ultima cella indicizza la durata delle fasi con round(start_time / BIN_S), che è
+# l'indice di io.phase_windows solo con i bin vecchi; con i bin di FALCON le finestre cominciano un bin più avanti e la
+# cella si ferma con KeyError (3 tentativi della notte, 01:33-02:12). io.time_to_bin è la funzione che usa
+# io.phase_windows: con i bin vecchi dà lo stesso indice di prima, con quelli di FALCON quello giusto.
+DUR_OLD = "dur_at = {int(round(e.start_time / BIN_S)): e.dur"
+DUR_NEW = "dur_at = {io.time_to_bin(s, e.start_time): e.dur"
+DUR_NOTE = "# COPIA (notte del 16/11): indice del bin di inizio con io.time_to_bin, come in io.phase_windows (bin di FALCON)\n"
 GP_OLD = "fits = Parallel(n_jobs=3)(delayed(gpfa_fit_whole)(seg_sets[i], x_dim, iters) for i in todo)"
 GP_NEW = "assert not todo, f'GUARDIA: {len(todo)} GPFA da stimare'; fits = []"
 
@@ -101,6 +108,10 @@ def nb_copy(name, src, run, guards=False):
                 raise SystemExit(f"{name}: RETRAIN = True nel notebook")
         assert hits == 1, hits
         assert sum("niente allenamenti LFADS dalla cache" in c.source for c in new) == 1 and sum("niente allenamenti CEBRA dalla cache" in c.source for c in new) == 1
+    if name == "02_new_figen":
+        hit = [c for c in new if c.cell_type == "code" and DUR_OLD in c.source]
+        assert len(hit) == 1, len(hit)
+        hit[0].source = DUR_NOTE + hit[0].source.replace(DUR_OLD, DUR_NEW)
     for c in new:
         if c.cell_type == "code":
             c.outputs, c.execution_count = [], None
