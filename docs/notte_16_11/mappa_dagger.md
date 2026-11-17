@@ -137,7 +137,7 @@ del §12) ha 0.0426: sono la stessa misura con i due binning. "GPFA and Poisson 
 | C11 | cap.6 `.7540` (6.4) | "The LFADS variants, the phase decoding from Isomap and UMAP and the data-efficiency curves exist only for S1 and with our first binning." | resta "only for S1"; al posto del primo binning: gli iperparametri fissati (scelte del §3 e griglia del §11b) sono stati scelti con il primo binning | **non regge** nella seconda metà: ora tutto è con i bin di FALCON; restano "only for S1" e gli iperparametri scelti con il primo binning | da rileggere il blocco: "…exist only for S1. They use the FALCON bins, but the hyperparameters of CEBRA and the grid of LFADS were chosen with our first binning and were not chosen again." |
 | C12 | cap.6 `.11000` (6.6) | "For LFADS a next step would be to train one model with the controller on the 13 held-in sessions and to measure whether its gain on the held-out channels becomes a gain in velocity decoding." | §14b (il controller resta sopra?) | **regge** (il controller resta il migliore sui nascosti) | nessuna |
 | C13 | cap.6 `.11191` (6.6) | "The rhythm at 18 Hz remains unexplained. …" | §14b controllo 2 e §11 (ritmo a 18 Hz) | **regge** | nessuna |
-| C14 | L `.14577` didascalia fig. 5.3 | "Figure 5.3 (file 04_lfads_nodynamics.png). Time against nonlinearity in S1. Left: … Right: bits per spike on the 40 held-out channels…" | §14.5 e figura nuova | da controllare sulla figura `_en` del 04 esteso (Passo 3) |  |
+| C14 | L `.14577` didascalia fig. 5.3 | "Figure 5.3 (file 04_lfads_nodynamics.png). Time against nonlinearity in S1. Left: … Right: bits per spike on the 40 held-out channels…" | §14.5 e figura nuova | **regge**: la `_en` dal 04 esteso (docs/figures_en/tesi/04_lfads_nodynamics_en.png) ha a sinistra le quattro barre (21.2, 17.1, 49.9, 45.3) con le linee dei semi, a destra gli 8 modelli; "Bars: mean over seeds. Lines: range over seeds." corrisponde. Nota: a destra LFADS è con 5 semi (0.0389), il testo del 2 × 2 usa 3 semi (0.0388), come prima (0.0388 contro 0.0387) | nessuna |
 | C15 | L `.6639` didascalia Tab. C.3 | "LFADS variants in S1, with our first binning. …" | vedi B13 | **cambia**: valori nuovi, didascalia senza "with our first binning" | Tabella C.3 nuova sotto (B13) |
 | C16 | cap.5 `.13134` | "With the 12 training trials of one session LFADS does not improve on GPFA. On the phase it is below GPFA by 4.2 points in S1…" | già con i bin di FALCON (Tabella 5.3, 5 semi): non cambia, ma vedi "stesso confronto in più punti" | **regge** (già bin di FALCON) | nessuna |
 | C17 | Abstract `.1170` | "With 12 training trials LFADS does not improve on GPFA." | già FALCON (Tabelle 5.3-5.4) | **regge** (già bin di FALCON) | nessuna |
@@ -170,9 +170,9 @@ Per ognuna delle 9 figure del doc X: immagine (`_en`), didascalia e testo che la
 
 | fig. | file | didascalia (L) | testo che la cita | esito del confronto |
 |---|---|---|---|---|
-| 5.1 | 02new_pca_phase_averages.png | `.2114` | `.1458` | |
+| 5.1 | 02new_pca_phase_averages.png | `.2114` | `.1458` | Coincide: da 50.1 a 20.6 con le finestre allineate, finestre casuali tra 49.5 e 52.1 ("near 51" regge). `_en` dal 02_rep di S1 rieseguito (numeri identici al 29/10) in docs/figures_en/tesi/ |
 | 5.2 | step10_isomap_singolo.png | `.9777` | `.9276` | Numeri e oggetti coincidono (S1, S2, S5; 5 gemelli gaussiani; titoli S1 +5.3 contro −9.2, S2 +6.2 contro −9.7, S5 +0.9 contro −9.0). Differenza: la didascalia dice "at d = 3", la figura mostra d da 1 a 10 (d = 3 solo nei titoli). Proposta: "…Isomap over PCA for d from 1 to 10 (values at d = 3 in the panel titles) on the single-trial points…". Bin di FALCON già nella figura (titolo). |
-| 5.3 | 04_lfads_nodynamics.png | `.14577` | `.13960` ("Look at the left panel", "right panel") | |
+| 5.3 | 04_lfads_nodynamics.png | `.14577` | `.13960` ("Look at the left panel", "right panel") | Vedi C14: regge. `_en` dal 04 esteso (bin di FALCON) in docs/figures_en/tesi/ |
 | 5.4 | r2_vs_components.png | `.20060` | `.19605` ("Look first at the curve of the largest PCs") | Coincide: scala logaritmica, PC più grandi, più piccoli, fattori FA, 175 PC = 0.448 (linea "ridge on all channels"). In figura c'è anche la linea del decoder di esempio di FALCON (0.195), non nominata in didascalia. Già in inglese e con i bin di FALCON: nessuna `_en`, nessun cambiamento. |
 | 5.5 | fig_A_conditions_by_days.png | `.22717` | `.23421` | Coincide (14 sessioni held-out, giorni dall'ultima held-in, media dei due file del giorno, R² sui tre fold concatenati). La figura dice anche "dots = sessions; seed-averaged" e ha la linea tratteggiata ridge_rates (2 trial), non in didascalia; la legenda usa i nomi del codice (zero_shot, fewshot_gain, fa_native, "05 decoder"). Già in inglese, bin di FALCON: nessun cambiamento dai bin. |
 | 5.6 | fig_E_stability_by_days_k15.png | `.29557` | `.28741` ("Look at the medians") | La didascalia descrive solo il pannello di sinistra (indice di allineamento); la figura ha anche quello di destra (angolo principale medio, Mantel secondario ρ = +0.60). Il resto coincide (K = 15, blocchi di 3 trial, banda IQR delle coppie nella stessa sessione con la mediana, livelli del caso come percentili di sottospazi casuali: 95° a sinistra, 5° a destra). Proposta: aggiungere "Right: mean principal angle, same layout." Già in inglese, bin di FALCON. |
@@ -180,13 +180,30 @@ Per ognuna delle 9 figure del doc X: immagine (`_en`), didascalia e testo che la
 | C.2 | step10_tme.png | `.6390` | `.10073` | Coincide: 16 × 50 bin, 100 surrogati TME, S1/S2/S5, p = 0.495, 0.614, 0.950 nei titoli. La linea tratteggiata (95° percentile del nullo) non è in didascalia: si può aggiungere "Dotted line: 95th percentile of the null." |
 | C.3 | r2_vs_channels.png | `.7634` | `.20359` | Coincide: sottoinsiemi casuali, 10 estrazioni, media ± DS, 0.073 con 20 canali, 0.448 con 176. In legenda resta il nome del codice "ridge_h50" (= 1000 ms di storia). Già in inglese, bin di FALCON, non committata (results/curva_componenti non tracciata). |
 
-## F · `\includegraphics` e file `_en` (da completare dall'ELENCO del Passo 3f)
+## F · `\includegraphics` e file `_en`
 
-Doc X (9): vedi E. Capitoli 2-4 del .tex (TESI 2/tesi_magistrale.tex, sola lettura), figure che vengono dal repo:
-02new_threshold_sketch (r. 663), 01_task_phases (r. 723), 01_kinematics_trial0 (r. 758), 01_task_modulation (r. 767),
-02new_smoothing (r. 879), 02new_normalization (r. 900), 02new_gpfa_cv (r. 1010), 03_swiss_roll (r. 1059),
-04_contrastive_pairs (r. 1098); in appendice (r. 1462) 02new_active_channels. Le altre (papers/…, logo) non vengono
-dal repo.
+**Doc X (9 figure).** Le 5 figure con testo italiano hanno la `_en` in docs/figures_en/tesi/ (e accanto all'originale):
+02new_pca_phase_averages_en (dal 02_rep di S1), step10_isomap_singolo_en, 04_lfads_nodynamics_en (dal 04 esteso),
+step1_saturazione_en, step10_tme_en. Suggerimenti posati: `\includegraphics{…}` → `{…_en}` nel doc X (5 schede), il
+nome del file nelle didascalie del doc L (5 schede) e la tabella delle figure di Sources (5 righe: file, dove si trova,
+"inglese"). Le altre 4 (r2_vs_components, fig_A, fig_E k15, r2_vs_channels) sono già in inglese: nessuna `_en`.
+
+**Capitoli 2-4 del .tex** (TESI 2/tesi_magistrale.tex, sola lettura: niente suggerimenti, solo la corrispondenza).
+
+| r. del .tex | figura | `_en` | da |
+|---|---|---|---|
+| 663 | 02new_threshold_sketch | figures/02new_threshold_sketch_en.png | copia del 02_new (run_02new), dopo la coda |
+| 723 | 01_task_phases | figures/01_task_phases_en.png | copia del 01 (run_01), dopo la coda |
+| 758 | 01_kinematics_trial0 | figures/01_kinematics_trial0_en.png | run_01 |
+| 767 | 01_task_modulation | figures/01_task_modulation_en.png | run_01 |
+| 879 | 02new_smoothing | figures/02new_smoothing_en.png | run_02new (per S1 anche rep/19250108T110520/figures/02new_smoothing_en.png, già fatta) |
+| 900 | 02new_normalization | figures/02new_normalization_en.png | run_02new (S1: rep/…/02new_normalization_en.png, già fatta) |
+| 1010 | 02new_gpfa_cv | figures/02new_gpfa_cv_en.png | run_02new |
+| 1059 | 03_swiss_roll | figures/03_swiss_roll_en.png | run_03 (fatta) |
+| 1098 | 04_contrastive_pairs | figures/04_contrastive_pairs_en.png | copia del 04 originale (run_04_legacy, §2: dati sintetici) |
+| 1462 | 02new_active_channels | figures/02new_active_channels_en.png | run_02new (S1: rep/…/02new_active_channels_en.png, già fatta) |
+
+Lo stato di ogni `_en` è in docs/figures_en/ELENCO.md.
 
 ## G · Suggerimenti posati nei due doc (Passo 4c)
 
@@ -241,3 +258,6 @@ Verifica del doc X: ogni scheda è stata accettata con il numero di parti atteso
 cancellazione: una frase non trovata avrebbe fatto rifiutare la scheda); riletti i blocchi 5.1 (A1), 5.5 (A24-A27) e il
 paragrafo iniziale di Sources. Restano da posare: B11 (tabella delle figure di Sources, dopo il Passo 3), C14 (didascalia
 della fig. 5.3, dopo il controllo della `_en`), F (`\includegraphics` → `_en`), B14 (conteggio del registro, per ultimo).
+| fig. 5.1, 5.2, 5.3, C.1, C.2 | X | `\includegraphics` in cap.5 `.1083`, `.11434`, `.14125`, App. `.4466` (2) | `sg_phfuuxaq2w`, `sg_o691i5evkn`, `sg_7xsmepnh8l`, `sg_hyyzvs0ey4`, `sg_dmwunbwrri` | "_en" dopo il nome del file |
+| B11 | X | Sources, tabella delle figure `.9778`, righe 5.1, 5.2, 5.3, C.1, C.2 | `sg_cngxyyqoah`, `sg_95zl9p0p2l`, `sg_dr3r7hxel7`, `sg_dhtmw9la7m`, `sg_auxprmzrmd` | file `_en`, "docs/figures_en/tesi/ e … accanto all'italiana", "inglese" |
+| fig. 5.1, 5.2, 5.3, C.1, C.2 | L | didascalie `.2114`, `.9777`, `.14577`, App. `.5224`, `.6390` | `sg_u4ipxcjikt`, `sg_pqc4nxsjud`, `sg_ky2scqcwod`, `sg_u5cp5uezkn`, `sg_y1tvgbdh0o` | "_en" nel nome del file |
