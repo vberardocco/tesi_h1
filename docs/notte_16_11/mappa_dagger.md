@@ -201,4 +201,16 @@ dentro il blocco e il doc lo accetta). Riletti dopo la scrittura (L: `sinceRev`;
 | A1 | X | cap.5 `.1083` | `sg_uvjh77j5z2` | "51.6$^\dagger$" → stesso testo |
 | A2-A3 | L | cap.5 `.7955` | `sg_bwinhie1hc` | "6.9 and 7.09†" → "6.95 and 7.09 (6.72 and 6.73 in S2, 5.78 and 5.74 in S5)"; "0.012†" → "0.012 (0.012 and 0.010 in S2 and S5)" |
 | A2-A3 | X | cap.5 `.8219` | `sg_aclcrnryrk` | stessi due cambi |
-| A4-A8 | L, X | cap.5 `.10554` / `.11434` | (in attesa del 03: A8 sta nello stesso paragrafo) | |
+| A4-A8 | L | cap.5 `.10554` | `sg_hetx1oqd1c` | 30.9, 36.8, 40.9 (40.3 to 41.5); "exceeds on average the 41.4%" + "; the best UMAP seed reaches it (41.5%)"; 38.1 contro 38.5 |
+| A9-A10 | L | cap.5 `.10995` | `sg_uyopyvl2kg` | 38.9 / 11.8 / 14.9; 32.8 / 9.8 |
+| A11-A15 | L | cap.5 `.13960` | `sg_mfvynr8irl` | 21.2, 17.1, 49.9, 45.3; 0.0357 / 0.0345 / 0.0426 / 0.0388 |
+| A16-A18 | L | cap.5 `.14945` | `sg_zqj4o8ke0q` | "We tried two changes…"; "LFADS then reaches GPFA without passing it: 50.6% … against 51.2%, and 0.0448 against 0.0451 …, with 1 and 2 seeds of 3 above GPFA."; "GPFA gains little from the extra trials, 1.3 points on the phase." |
+| A19-A23 | L | cap.5 `.15358` | `sg_crr4wx27fs` | 0.0649, 39.6, −0.0197, 32.4, 0.1 |
+| nuovo (400 ms) | L | dopo cap.5 `.15358` (blocco nuovo `.35341`) | `sg_mqpbypswor` | paragrafo sui pezzi da 400 ms (3 semi su 3, 0.0435 contro 0.0422; fase 45.4 contro 47.3) |
+| A24-A27 | L | cap.5 `.17952` | `sg_opav13skhq` | 7.3, 5.3, 4.5, 4.6; 0.0106 → 0.0037; "near its level … 49.9% with 12 and 51.2% with 28"; 0.0357 / 0.0359 |
+| A28 | L | cap.6 `.682` | `sg_f6e2q53nug` | 4.1 e 4.6 punti |
+| C10 | L | cap.6 `.1172` | `sg_26scky063u` | "it reaches GPFA on both measures without passing it" |
+| C11 | L | cap.6 `.7540` | `sg_ectse5ee2b` | "…only for S1. They use the FALCON bins, but the hyperparameters of CEBRA and of LFADS were chosen with our first binning and were not chosen again." |
+| B1 | L | cap.5 `.188` | `sg_fcw997z09s` | togliere "A dagger (†) marks a value computed on S1 with our first binning (Appendix A)." |
+| C15 | L | App. `.6638` (didascalia Tab. C.3) | `sg_lsm54nvyjb` | togliere ", with our first binning" |
+| B13 | L | App. Tabella C.3 `.6906`, una scheda per riga (11) | `sg_imm8075fio`, `sg_pp3dqfq5es`, `sg_fw9obd6e5z`, `sg_f6icjdejfq`, `sg_1aj9kf0w2u`, `sg_bgplbrz448`, `sg_qjti7jo384`, `sg_k4qo5362x3`, `sg_gqfvwltvnt`, `sg_oxxvc4r80c`, `sg_k325mcsdqr` | valori della "Tabella C.3, valori nuovi" sopra (LFADS + Poisson con 3 semi: 0.0408, 0.0401 to 0.0413, come dice la didascalia; con 5 semi 0.0407) |
