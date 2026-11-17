@@ -266,5 +266,7 @@ della fig. 5.3, dopo il controllo della `_en`), F (`\includegraphics` → `_en`)
 
 Conteggio B14 (fatto per ultimo, 17/11 01:12, dopo replica_04_estesa e replica_03): la copia del registro su questo
 branch ha 177.375 righe (177.340 + 13 + 22), con le stesse categorie della frase. Il registro vivo
-(~/tesi_h1_work/results/h1_runs.csv) ne ha 177.708: in più 76 righe canali_sottospazio e 257 soglia, scritte sui branch
-canali_sottospazio e della curva dei componenti, non su questo.
+(~/tesi_h1_work/results/h1_runs.csv) ne ha 177.708: in più 76 righe canali_sottospazio (branch canali_sottospazio) e 257 soglia
+del 5/11 alle 22:48-22:49, condizioni 9c_* (i controlli R9 a posteriori, che la stesura cita: "A control added after the
+results…"), che non sono nella copia del registro di questo branch. Se la frase deve contarle, il totale diventa
+177.632 (e "22,236 for the comparison with the literature" 22,493): da decidere.
