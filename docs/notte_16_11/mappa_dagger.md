@@ -214,3 +214,30 @@ dentro il blocco e il doc lo accetta). Riletti dopo la scrittura (L: `sinceRev`;
 | B1 | L | cap.5 `.188` | `sg_fcw997z09s` | togliere "A dagger (†) marks a value computed on S1 with our first binning (Appendix A)." |
 | C15 | L | App. `.6638` (didascalia Tab. C.3) | `sg_lsm54nvyjb` | togliere ", with our first binning" |
 | B13 | L | App. Tabella C.3 `.6906`, una scheda per riga (11) | `sg_imm8075fio`, `sg_pp3dqfq5es`, `sg_fw9obd6e5z`, `sg_f6icjdejfq`, `sg_1aj9kf0w2u`, `sg_bgplbrz448`, `sg_qjti7jo384`, `sg_k4qo5362x3`, `sg_gqfvwltvnt`, `sg_oxxvc4r80c`, `sg_k325mcsdqr` | valori della "Tabella C.3, valori nuovi" sopra (LFADS + Poisson con 3 semi: 0.0408, 0.0401 to 0.0413, come dice la didascalia; con 5 semi 0.0407) |
+| A4-A8 | X | cap.5 `.11434` (5.3) | `sg_hum8kxduuf` | come L (LaTeX: `\%`, `$^\dagger$` tolto) |
+| A9-A10 | X | cap.5 `.11434` | `sg_j2b9c9j3lx` | come L |
+| A11-A15 | X | cap.5 `.14125` (5.4) | `sg_cymzqfn68q` | come L |
+| A16-A18 | X | cap.5 `.14125` | `sg_v5crue4t2i` | come L |
+| A19-A23 | X | cap.5 `.14125` | `sg_iaqtiudwb9` | come L (`$-0.0181^\dagger$` → `$-0.0197$`) |
+| nuovo (400 ms) | X | cap.5 `.14125`, dopo "We do not know the origin of this rhythm." | `sg_a6lv8b8758` | paragrafo nuovo, con `Table~\ref{tab:supp-lfads}` |
+| A24-A27 | X | cap.5 `.19880` (5.5) | `sg_61h9axlcvm` | come L (riletto: `<ins>`/`<del>` al posto giusto) |
+| B1 | X | cap.5 `.230` | `sg_hal9i3fgwy` | togliere la frase del † |
+| A28 | X | cap.6 `.900` | `sg_tbw1xghorb` | come L |
+| C10 | X | cap.6 `.900` | `sg_0w4zfhuth8` | come L |
+| C11 | X | cap.6 `.7360` | `sg_2b53mbf54p` | come L |
+| C15 + B13 | X | App. `.4466` (Tabella C.3: didascalia + 11 righe del `tabular`, una scheda per riga) | `sg_buf996inmt` (didascalia), `sg_g1382odcdf`, `sg_zpgmomoa09`, `sg_rfsyo3banl`, `sg_qit4tcixs8`, `sg_75yzejj3g9`, `sg_rzojggdy2j`, `sg_nyn0ftt7c6`, `sg_0rq3rhvy1f`, `sg_slk8q45hvr`, `sg_t4yo80lb2q`, `sg_w36kbgp6go` | come L |
+| B3 | X | Sources `.18` | `sg_vs66da1vu8` | frase iniziale: i valori con † rifatti con i bin di FALCON il 16-17/11; iperparametri del primo binning |
+| B4 | X | Sources riga `.559` | `sg_3044ptkr3s` | 49.5-52.1; fonte 02_rep.out.ipynb cella 39 |
+| B5 | X | Sources riga `.1778` | `sg_p2lgccwxuq` | 6.95, 7.09, 0.012; fonte 02_rep.out.ipynb cella 66 |
+| B6 | X | Sources riga `.2175` | `sg_ua5m05u8tg` | valori nuovi; fonte 04_rep.out.ipynb cella 10 e 03 rieseguito (registro replica_03) |
+| B7 | X | Sources riga `.2613` | `sg_dnk1h41sl4` | 2 × 2 nuovo; fonte 04_rep_estesa.out.ipynb cella 184 |
+| B8 | X | Sources riga `.2733` | `sg_zbqj075zbp` | 28 trial nuovi; fonte cella 193 |
+| B9 | X | Sources riga `.2841` | `sg_brsxgvxs05` | controller e Poisson nuovi; fonte celle 172-180, 184, 186 |
+| B10 | X | Sources riga `.3588` | `sg_rsajkc8u1t` (valori), `sg_j3t6oik3li` (fonte: celle 159, 161, 193) | curva dei trial nuova |
+| B12 | X | Sources `.11487` (nota "LFADS in S1") | `sg_ai7aj11ser` | 45.3% con 3 semi; figura 5.3 e Tabella C.3 usano 45.3 |
+| B2 | L | Checks `.2288` | `sg_pnvhgl8b89` | "Valori con †": rifatti tutti con i bin di FALCON il 16-17/11 |
+
+Verifica del doc X: ogni scheda è stata accettata con il numero di parti atteso (2 per sostituzione, 1 per inserimento o
+cancellazione: una frase non trovata avrebbe fatto rifiutare la scheda); riletti i blocchi 5.1 (A1), 5.5 (A24-A27) e il
+paragrafo iniziale di Sources. Restano da posare: B11 (tabella delle figure di Sources, dopo il Passo 3), C14 (didascalia
+della fig. 5.3, dopo il controllo della `_en`), F (`\includegraphics` → `_en`), B14 (conteggio del registro, per ultimo).
