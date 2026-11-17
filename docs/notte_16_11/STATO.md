@@ -38,7 +38,7 @@ permessi l'ha negato, non ho insistito. Li può chiudere l'utente con `kill 2047
 - [x] 1.6 slide 7 e 9 nella proposta (docs/notte_16_11/proposta_slide_dossier.md)
 - [x] picco dello spettro (ctrl_hz): 18,08 Hz con i bin di FALCON e con quelli vecchi (rep/notte_16_11/picco_18hz.py; registro al Passo 2d)
 - [x] 2 risultati del 04 esteso (a-f): verdetti_04_estesa.md, tabelle estese, registro (11 righe), proposta (commit f087c31)
-- [ ] 3 figure in inglese (a-g): 98 `_en` rese e controllate (03, 04 esteso, 02_rep ×3, 04_rep S2); restano 04_rep S5, 01, 02_new, 04 originale (dopo la coda)
+- [x] 3 figure in inglese (a-g): coda finita (02_new corretto e rieseguito come nb02b); 36 `_en` nuove rese alle 07:11, il loro controllo visivo NON è fatto; manca 02new_threshold_sketch_en
 - [x] 4 mappa dei † e suggerimenti: A1-A28, B, C, D, E, F; 32 schede nel doc L, 46 nel doc X; conteggio del registro (177.375) per ultimo
 - [ ] fine: resoconto (scritto fino al Passo 4), memoria (tesi-notte-16-11-esiti, binning aggiornato); manca la chiusura dopo la coda
 
@@ -87,3 +87,5 @@ permessi l'ha negato, non ho insistito. Li può chiudere l'utente con `kill 2047
 - Disco 3,7 GB liberi alle 21:32 (7,0 alle 19:10): 1,5 GB di modelli nuovi in cache_04 finora (1603 file), swap a
   11 GB. Il kernel del notebook tiene ~5 GB. I sei processi orfani del 27/10 segnalati prima non ci sono più; ce ne
   sono altri 12 dello stesso 27/10 (PID 20457 20458 20631-20634 20936 20937 21065-21068, ~3,6 GB).
+
+- 07:15: coda finita; nb02 corretto (ba3b9f9) e rieseguito; ultime _en rese; resoconto aggiornato ("Aggiornamento delle 07:15")

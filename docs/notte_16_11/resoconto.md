@@ -234,3 +234,15 @@ Esiti secondo docs/notte_16_11/regole.md; dettagli in mappa_dagger.md e verdetti
 4. Se correggere nel sorgente del 04 i numeri scritti a mano (04_summary r. 2761-2763, titolo di 04_twin_maps r. 1632)
    e la riga stampata del §4 (consistenza "per versione") già corretta nel sorgente di lavoro.
 5. Unire il branch notte_16_11 (nessun file originale toccato; tag esperimenti-2026-11-02 non spostato).
+
+## Aggiornamento delle 07:15 (fine della coda)
+
+- **Coda finita.** rep04_S5 01:08-01:14, nb01 01:14, nb04leg (04 originale, bin vecchi, dalla cache) 02:12-02:28, tutti senza errori. Il 04_rep di S5 coincide con quello del 29/10 in **109 celle su 109** (`confronta_uscite.py`).
+- **02_new: fallito 3 volte, poi corretto e rieseguito.** Tre tentativi (01:14-02:12) fermi tutti nell'ultima cella di codice (MIN_PHASE_S, esclusione delle fasi corte) con `KeyError: 70`. La cella indicizza la durata delle fasi con `round(start_time / BIN_S)`, che coincide con l'inizio delle finestre di `io.phase_windows` solo con i bin vecchi; con quelli di FALCON le finestre cominciano un bin più avanti. Nella **sola copia** ho usato `io.time_to_bin(s, e.start_time)`, la funzione di `io.phase_windows` (commit ba3b9f9, `make_copie.py`). Verifica su S1: 119 finestre su 119 trovate (con l'indice vecchio 5 su 119), escluse le stesse 12 fasi corte. Rieseguita come `nb02b` 05:20-05:47, finita. **Il notebook originale notebooks/02_new.ipynb ha lo stesso problema** se lo si riesegue con il default di FALCON: non l'ho toccato; la correzione è una riga (decidi tu).
+- **Disco alle 02:25: 0,45 GB liberi.** Causa: lo swap di sistema a 13 GB (i processi loky orfani delle esecuzioni precedenti, ~3,9 GB, che non ho potuto chiudere, più la macchina virtuale di Claude). Non ho cancellato niente; lo spazio è tornato da solo (6,6 GB alle 05:19, 4,9 GB alle 06:10). Il 04 originale non ne ha risentito.
+- **Tempo perso.** Tra le 02:40 e le 05:19 gli strumenti sono rimasti fermi in attesa (timeout di un hook): circa tre ore senza lavoro.
+- **Figure inglesi, ultime.** 242 stringhe nuove tradotte (dizionario: 733 voci, nessuna stringa senza traduzione). Nuove `_en`: 7 del 01, 16 del 02_new (bin di FALCON), 12 del 04 per le sezioni con i bin vecchi (§2, §3, §10, §11, dalla copia nb04leg), e le `_en` delle repliche di S2 e S5. `04_twin_maps_en` è stata rifatta senza il "1106" scritto a mano nel titolo. ELENCO rigenerato (160 righe).
+- **Non fatto.**
+  - Manca la `_en` di `02new_threshold_sketch`: l'esecuzione non l'ha prodotta e non ho avuto il tempo di capire perché.
+  - Il **controllo visivo** di queste ultime 36 figure non è stato fatto (rese alle 07:11). Le 98 controllate prima restano controllate.
+  - Da verificare nel dizionario: la voce `"l'orologio da solo (48.5%)"` è tradotta con "(50.1%)", cioè con un numero diverso. Può essere una correzione voluta di un numero scritto a mano, come il 1106, ma va ricontrollata.
