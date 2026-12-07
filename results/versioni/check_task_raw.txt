@@ -1,0 +1,38 @@
+file: 40 | descrizione della cinematica nel file: tx,ty,tz,rx,g1,g2,g3
+
+1. Cue mancanti (riferimento)
+  Presentation2 manca nei trial [2, 4, 9, 10, 13]; bin di Orient in quei trial: [1, 1, 1, 1, 3]; trial con Orient <= 3 bin: [2, 4, 9, 10, 13]
+  Presentation6 manca nei trial [3, 5, 7]; bin di Orient2 in quei trial: [1, 2, 1]; trial con Orient2 <= 3 bin: [3, 5, 7]
+
+2. Epoch Release a cavallo del confine di trial (riferimento): bin nel proprio trial + bin nel successivo
+   ['39+4', '38+4', '38+3', '37+3', '41+4', '39+4', '37+4', '38+5', '38+4', '38+4', '38+5', '40+3', '39+2', '38+4']
+
+3. Movimento dentro i cue
+  riferimento: bin di cue 6672; con un DoF sopra il 10% del suo picco di velocita': 14.7%
+  riferimento: quota della velocita' al quadrato (bin con eval_mask) nei bin di cue: 10.6%; per DoF {'tx': 2.1, 'ty': 1.1, 'tz': 0.8, 'rx': 2.3, 'g1': 12.6, 'g2': 12.9, 'g3': 11.2}
+  tutti i file: bin di cue con un DoF sopra il 10% del picco: 14.5%; velocita' al quadrato nei cue: 10.3%
+  tutti i file: epoch Release 202, di cui a cavallo 198; bin nel trial successivo: mediana 4
+
+4. Target dei trial e code dei movimenti: sessione di riferimento (15 trial)
+  reach con traslazione: 13 in 11 direzioni (segni di tx, ty, tz; soglia 0,05); senza traslazione: 2
+  rotazione netta del polso (da inizio Orient a inizio Shape): nessuna in 5 su 15; modulo delle altre: {0.6: 5, 0.7: 2, 1.4: 3}
+  fasi di al piu' 3 bin: Orient 5 su 15; Orient2 3 su 15; Reach 2; Carry 2
+  tipo di presa (g1, g2 > 0,5 alla fine di Carry): {'g2': 5, 'g1': 5, 'g1+g2': 5}
+  quota del movimento di g3 dopo la fine di Shape: mediana 16% (IQR 15-19%, n = 15)
+  quota del movimento di g1 dopo la fine di Grasp: mediana 24% (IQR 24-27%, n = 10)
+  quota del movimento di g2 dopo la fine di Grasp: mediana 21% (IQR 15-25%, n = 10)
+  quota della traslazione dopo la fine di Reach: mediana 4% (n = 20)
+  trial dispari: g3 a inizio e fine Shape 0.899 -> 0.142; media di g3 in Grasp 0.047, in Release 0.102; g1 e g2 a inizio Release 0.68, 0.44, a fine Release 0.06, 0.02
+  trial pari: g3 a inizio e fine Shape 0.101 -> 0.843; media di g3 in Grasp 0.955, in Release 0.899; g1 e g2 a inizio Release 0.55, 0.78, a fine Release 0.03, 0.02
+
+4. Target dei trial e code dei movimenti: tutti i file (238 trial)
+  reach con traslazione: 221 in 24 direzioni (segni di tx, ty, tz; soglia 0,05); senza traslazione: 17
+  rotazione netta del polso (da inizio Orient a inizio Shape): nessuna in 88 su 236; modulo delle altre: {0.1: 1, 0.2: 1, 0.5: 2, 0.6: 69, 0.7: 27, 0.8: 9, 1.2: 1, 1.3: 7, 1.4: 30, 1.5: 1}
+  fasi di al piu' 3 bin: Orient 90 su 236; Orient2 80 su 238; Reach 17; Carry 27
+  tipo di presa (g1, g2 > 0,5 alla fine di Carry): {'g1+g2': 80, 'g2': 76, 'g1': 81}
+  quota del movimento di g3 dopo la fine di Shape: mediana 17% (IQR 15-19%, n = 238)
+  quota del movimento di g1 dopo la fine di Grasp: mediana 24% (IQR 22-26%, n = 161)
+  quota del movimento di g2 dopo la fine di Grasp: mediana 20% (IQR 14-24%, n = 156)
+  quota della traslazione dopo la fine di Reach: mediana 4% (n = 388)
+  trial dispari: g3 a inizio e fine Shape 0.802 -> 0.237; media di g3 in Grasp 0.158, in Release 0.206; g1 e g2 a inizio Release 0.65, 0.61, a fine Release 0.04, 0.02
+  trial pari: g3 a inizio e fine Shape 0.204 -> 0.759; media di g3 in Grasp 0.834, in Release 0.794; g1 e g2 a inizio Release 0.62, 0.67, a fine Release 0.04, 0.02
